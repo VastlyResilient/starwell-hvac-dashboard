@@ -128,6 +128,25 @@ button{font:inherit;cursor:pointer}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--emerald)}
 .dot.wait{background:var(--taupe)}
 
+
+/* A–Z LIST */
+.list{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--stone-200);border-radius:16px;overflow:hidden}
+.litem{display:grid;grid-template-columns:28px 72px minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;padding:14px 16px;background:none;border:0;border-top:1px solid var(--stone-200);text-align:left;color:var(--stone-800);transition:background .2s}
+.litem:first-child{border-top:0}
+.litem:hover{background:var(--inner)}
+.litem.sel{background:var(--beige)}
+.l-letter{font-family:var(--cooper-m);font-size:1.25rem;color:var(--green);text-align:center}
+.l-thumb{width:72px;height:54px;border-radius:8px;object-fit:cover;object-position:top;background:var(--beige);display:block}
+.l-main{min-width:0}
+.l-name{display:block;font-family:var(--cooper);font-size:1.2rem;line-height:1.2;color:var(--green)}
+.l-town{display:block;font-size:13px;color:var(--stone-500);margin-top:2px}
+.l-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.l-arrow{color:var(--stone-500);display:grid;place-items:center}
+.l-arrow svg{width:18px;height:18px}
+.lchip{font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--inner);color:var(--stone-700);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.litem.sel .lchip,.litem:hover .lchip{background:var(--white)}
+@media(min-width:768px){.litem{grid-template-columns:36px 96px minmax(0,1fr) auto auto;gap:20px;padding:16px 24px}.l-thumb{width:96px;height:64px}.l-chips{margin-top:0;grid-column:4}.l-main{display:contents}.l-text{min-width:0}.l-name{font-size:1.4rem}}
+
 /* OPEN FOLDER */
 .open{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
 @media(min-width:768px){.open{grid-template-columns:3fr 2fr;gap:64px}}
@@ -232,15 +251,15 @@ button{font:inherit;cursor:pointer}
   <div class="wrap"><div class="inner">
     <div class="sec-head">
       <div class="fu">
-        <h2>One folder for every company</h2>
-        <p>Pick a company. Its folder opens below with the links.</p>
+        <h2>Every company, A to Z</h2>
+        <p>Pick a company from the list. Its folder opens below with the links.</p>
       </div>
       <button class="btn btn-dark fu" style="--d:.1s" id="copy-all-2" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
         Copy all site links
       </button>
     </div>
-    <div class="grid" id="grid"></div>
+    <div class="list fu" id="grid"></div>
   </div></div>
 </section>
 
@@ -278,6 +297,7 @@ button{font:inherit;cursor:pointer}
     {id:'newera',name:'NewEra Mechanical LLC',short:'NewEra',town:'New Britain, CT',site:G+'newera-website/',old:'https://www.neweramechanicalct.com',voice:null},
     {id:'masters',name:'Masters Heating & Air Conditioning',short:'Masters',town:'Wallingford, CT',site:null,old:'https://www.mastersheatingandair.com',voice:null}
   ];
+  CO.sort(function(a,b){return a.name.toLowerCase().localeCompare(b.name.toLowerCase())});
   var I={
     folder:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
     globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
@@ -309,18 +329,19 @@ button{font:inherit;cursor:pointer}
   bars('bars-voice','axis-voice',CO.map(function(c){return {h:100,c:c.voice?'dark':'off',l:c.short.slice(0,3)}}));
 
   /* folder grid */
-  $('grid').innerHTML=CO.map(function(c,i){
-    return '<button type="button" class="folder fu" style="--d:'+(0.05+(i%4)*0.1)+'s" data-id="'+c.id+'" aria-label="Open the '+esc(c.name)+' folder">'+
-      '<img src="assets/'+c.id+'.jpg" alt="">'+
-      '<span class="f-top">'+I.folder+'<span>'+esc(c.town)+'</span></span>'+
-      '<span class="f-bot"><span class="f-name" style="display:block">'+esc(c.name)+'</span>'+
-      '<span class="f-meta"><span class="chip"><span class="dot'+(c.site?'':' wait')+'"></span>'+(c.site?'Site live':'Site not published')+'</span>'+
-      '<span class="chip"><span class="dot'+(c.voice?'':' wait')+'"></span>'+(c.voice?'Voice agent':'Voice link needed')+'</span></span></span></button>';
+  $('grid').innerHTML=CO.map(function(c){
+    return '<button type="button" class="litem folder-btn" data-id="'+c.id+'" aria-label="Open the '+esc(c.name)+' folder">'+
+      '<span class="l-letter">'+esc(c.name.charAt(0).toUpperCase())+'</span>'+
+      '<img class="l-thumb" src="assets/'+c.id+'.jpg" alt="">'+
+      '<span class="l-main"><span class="l-text"><span class="l-name">'+esc(c.name)+'</span><span class="l-town">'+esc(c.town)+'</span></span>'+
+      '<span class="l-chips"><span class="lchip"><span class="dot'+(c.site?'':' wait')+'"></span>'+(c.site?'Site live':'Site not published')+'</span>'+
+      '<span class="lchip"><span class="dot'+(c.voice?'':' wait')+'"></span>'+(c.voice?'Voice agent':'Voice link needed')+'</span></span></span>'+
+      '<span class="l-arrow">'+I.out+'</span></button>';
   }).join('');
 
   function open(id,scroll){
     var c=CO.filter(function(x){return x.id===id})[0]||CO[0];
-    [].forEach.call(document.querySelectorAll('.folder'),function(b){b.classList.toggle('sel',b.dataset.id===c.id)});
+    [].forEach.call(document.querySelectorAll('.folder-btn'),function(b){b.classList.toggle('sel',b.dataset.id===c.id)});
     $('o-tile').textContent=c.name.charAt(0).toUpperCase();
     $('o-town').textContent=c.town;
     $('o-name').textContent=c.name;
@@ -339,7 +360,7 @@ button{font:inherit;cursor:pointer}
     if(scroll){$('open-folder').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
   }
   document.addEventListener('click',function(e){
-    var f=e.target.closest('.folder');
+    var f=e.target.closest('.folder-btn');
     if(f){open(f.dataset.id,true);try{history.replaceState(null,'','#'+f.dataset.id)}catch(_){}return}
     var cp=e.target.closest('[data-copy]');
     if(cp){copy(cp.dataset.copy,'Link copied')}
