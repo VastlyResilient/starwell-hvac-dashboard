@@ -139,7 +139,7 @@ button{font:inherit;cursor:pointer}
 
 /* A–Z LIST */
 .list{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--stone-200);border-radius:16px;overflow:hidden}
-.litem{display:grid;grid-template-columns:28px 72px minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;padding:14px 16px;background:none;border:0;border-top:1px solid var(--stone-200);text-align:left;color:var(--stone-800);transition:background .2s}
+.litem{display:grid;grid-template-columns:28px 72px minmax(0,1fr);align-items:center;gap:14px;width:100%;padding:14px 16px;background:none;border:0;border-top:1px solid var(--stone-200);text-align:left;color:var(--stone-800);transition:background .2s}
 .litem:first-child{border-top:0}
 .litem:hover{background:var(--inner)}
 .litem.sel{background:var(--beige)}
@@ -153,7 +153,7 @@ button{font:inherit;cursor:pointer}
 .l-arrow svg{width:18px;height:18px}
 .lchip{font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--inner);color:var(--stone-700);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .litem.sel .lchip,.litem:hover .lchip{background:var(--white)}
-@media(min-width:768px){.litem{grid-template-columns:36px 96px minmax(0,1fr) auto auto;gap:20px;padding:16px 24px}.l-thumb{width:96px;height:64px}.l-chips{margin-top:0;grid-column:4}.l-main{display:contents}.l-text{min-width:0}.l-name{font-size:1.4rem}}
+@media(min-width:768px){.litem{grid-template-columns:36px 96px minmax(0,1fr) auto;gap:20px;padding:16px 24px}.l-thumb{width:96px;height:64px}.l-chips{margin-top:0;grid-column:4}.l-main{display:contents}.l-text{min-width:0}.l-name{font-size:1.4rem}}
 
 
 /* SIGN-IN + CLAIMS */
@@ -524,7 +524,7 @@ html.gated,html.gated body{overflow:hidden}
         '<img class="l-thumb" src="assets/'+c.id+'.jpg" alt="">'+
         '<span class="l-main"><span class="l-text"><span class="l-name">'+esc(c.name)+'</span><span class="l-town">'+(c.owner?esc(c.role)+' '+esc(c.owner)+' · ':'')+esc(c.town)+'</span></span>'+
         '<span class="l-chips">'+claimChip(c)+statusIcons(c)+'</span></span>'+
-        '<span class="l-arrow">'+I.out+'</span></button>';
+        '</button>';
     }).join('');
   }
   renderList();
