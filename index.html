@@ -195,11 +195,8 @@ html.gated,html.gated body{overflow:hidden}
 .claim-btn{position:relative}
 .claim-btn .cnt{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--emerald);color:var(--green);font-size:11px;font-weight:700;display:inline-grid;place-items:center}
 .claim-btn.mode{box-shadow:0 0 0 3px rgba(16,185,129,.35)}
-.claim-btn.float{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:45;transform:translateX(-50%);padding:14px 28px;font-size:15px;box-shadow:0 16px 40px rgba(8,21,12,.35),0 0 0 3px rgba(16,185,129,.4);animation:hoverdown .55s cubic-bezier(.25,.1,.25,1)}
-@keyframes hoverdown{from{opacity:0;transform:translate(-50%,-60vh) scale(.9)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
-@media(prefers-reduced-motion:reduce){.claim-btn.float{animation:none}}
-html.claiming .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
-html.claiming #folders{padding-bottom:120px}
+.claim-btn.float{position:fixed;z-index:45;right:var(--gxr);box-shadow:0 10px 30px rgba(8,21,12,.28),0 0 0 3px rgba(16,185,129,.4)}
+.claim-ph{display:inline-block;flex:none}
 .nav-links a[hidden],.menu a[hidden]{display:none}
 .hist{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--stone-600)}
 .hist time{color:var(--stone-500);font-variant-numeric:tabular-nums}
@@ -274,6 +271,7 @@ html.claiming #folders{padding-bottom:120px}
     </nav>
     <div class="nav-right">
       <div class="who" id="who" hidden><span class="who-i" id="who-i"></span><span class="who-name"><b id="who-name"></b></span><button type="button" class="who-out" id="who-out">Sign out</button></div>
+      <span class="claim-ph" id="claim-ph" hidden></span>
       <button type="button" class="btn btn-dark claim-btn" id="claim-btn" hidden>Claim</button>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -432,7 +430,7 @@ html.claiming #folders{padding-bottom:120px}
     var mine=SESSION&&cl.by===SESSION.user;
     return '<span class="lchip claim'+(mine?' mine':'')+'"><span class="dot"></span>'+(mine?'Claimed by you':'Claimed by '+esc(cl.name))+'</span>';
   }
-  var VIEW='all', NAVON='overview', HISTORY=[], HEADER_GONE=false;
+  var VIEW='all', NAVON='overview', HISTORY=[];
   function renderList(){
     $('grid').classList.toggle('claiming',MODE);
     var my=SESSION?Object.keys(CLAIMS).filter(function(id){return CLAIMS[id].by===SESSION.user}):[];
@@ -572,11 +570,25 @@ html.claiming #folders{padding-bottom:120px}
   function mine(){ return Object.keys(CLAIMS).filter(function(id){return CLAIMS[id].by===SESSION.user}); }
   function updateClaimBtn(){
     var b=$('claim-btn'); if(!SESSION||SESSION.user==='admin'){b.hidden=true;return}
-    b.hidden=false; b.classList.toggle('mode',MODE); b.classList.toggle('float',MODE||HEADER_GONE);
+    b.hidden=false; b.classList.toggle('mode',MODE); floatClaim();
     var n=Object.keys(PICK).filter(function(k){return PICK[k]}).length;
     b.innerHTML=MODE?'Claim <span class="cnt">'+n+'</span>':'Claim';
     b.setAttribute('aria-label',MODE?'Claim the '+n+' selected companies':'Choose companies to claim');
   }
+  function floatClaim(){
+    var b=$('claim-btn'), ph=$('claim-ph');
+    if(MODE&&!b.hidden){
+      if(!b.classList.contains('float')){
+        var r=b.getBoundingClientRect();
+        ph.style.width=r.width+'px'; ph.style.height=r.height+'px'; ph.hidden=false;
+        b.style.top=Math.max(r.top,12)+'px'; b.style.right=getComputedStyle(document.documentElement).getPropertyValue('--gxr').trim()?'':'';
+        b.classList.add('float');
+      }
+    } else if(b.classList.contains('float')){
+      b.classList.remove('float'); b.style.top=''; b.style.right=''; ph.hidden=true;
+    }
+  }
+  window.addEventListener('resize',function(){ if(MODE){ var b=$('claim-btn'); b.classList.remove('float'); b.style.top=''; b.style.right=''; $('claim-ph').hidden=true; floatClaim(); } });
   function savePick(){ if(SESSION&&MODE) store('sw-pick-'+SESSION.user,PICK); }
   function enterMode(){
     MODE=true; PICK={}; mine().forEach(function(id){PICK[id]=true});
@@ -671,9 +683,6 @@ html.claiming #folders{padding-bottom:120px}
       showModal('Welcome, '+j.name+'.','Which companies did you connect with? Tap each one so it glows, then press Claim at the top right.','Choose companies',enterMode);
     }).catch(function(){ go.disabled=false; go.textContent='Sign in'; $('gate-err').textContent='Could not reach the sign-in service. Check your connection and try again.'; });
   });
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){ var gone=!es[0].isIntersecting; if(gone!==HEADER_GONE){ HEADER_GONE=gone; updateClaimBtn(); } }).observe(document.querySelector('.nav'));
-  }
   setSession(load('sw-session'));
   refresh();
   setInterval(function(){ if(!document.hidden&&!MODE) refresh(); },20000);
