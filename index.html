@@ -208,7 +208,7 @@ button{font:inherit;cursor:pointer}
   <div class="hero-main">
     <div class="hero-copy wrap">
       <h1 class="fu" data-now style="--d:.1s">Every HVAC site we built, filed in one calm place</h1>
-      <p class="hero-sub fu" data-now style="--d:.25s">Eight Connecticut heating and cooling companies, one folder each. Open a folder for its updated website link and its voice agent.</p>
+      <p class="hero-sub fu" data-now style="--d:.25s">Nine Connecticut heating, cooling and plumbing companies, one folder each. Open a folder for its updated website link and its voice agent.</p>
       <div class="hero-btns fu" data-now style="--d:.4s">
         <button class="btn btn-light" id="copy-all" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
@@ -224,25 +224,25 @@ button{font:inherit;cursor:pointer}
     <div class="cards wrap">
       <div class="card side fu" data-now style="--d:.55s">
         <div class="card-head"><span class="card-title">Websites</span><span class="pill">By company</span></div>
-        <div class="badges"><span class="badge b-green">7 live</span><span class="badge b-stone">1 on this Mac only</span></div>
-        <div class="bars" id="bars-sites" role="img" aria-label="Seven of eight sites have a live link. Masters is built on this Mac only."></div>
+        <div class="badges"><span class="badge b-green">7 live</span><span class="badge b-stone">2 not live yet</span></div>
+        <div class="bars" id="bars-sites" role="img" aria-label="Seven of nine sites have a live link. Masters is built on this Mac only and MVP is still in design."></div>
         <div class="axis" id="axis-sites"></div>
       </div>
       <div class="card fu" data-now style="--d:.65s">
         <div class="card-head"><span class="card-title">Folders</span><span class="pill">3 Dec 2026</span></div>
         <div class="stats">
-          <div class="stat"><b>8</b><span>Companies</span></div>
+          <div class="stat"><b>9</b><span>Companies</span></div>
           <div class="stat"><b>7</b><span>Site links</span></div>
-          <div class="stat"><b>0</b><span>Voice links</span></div>
+          <div class="stat"><b>5</b><span>Voice links</span></div>
         </div>
-        <div class="bars" id="bars-towns" role="img" aria-label="Companies by town: Trumbull 3, and one each in West Haven, Norwich, Niantic, New Britain and Wallingford."></div>
+        <div class="bars" id="bars-towns" role="img" aria-label="Companies by town: Trumbull 4, and one each in West Haven, Norwich, Niantic, New Britain and Wallingford."></div>
         <div class="axis" id="axis-towns"></div>
-        <p class="card-note">Companies by town. Trumbull has three.</p>
+        <p class="card-note">Companies by town. Trumbull has four.</p>
       </div>
       <div class="card side fu" data-now style="--d:.75s">
         <div class="card-head"><span class="card-title">Voice agents</span><span class="pill">By company</span></div>
-        <div class="badges"><span class="badge b-red">0 of 8 linked</span></div>
-        <div class="bars soft" id="bars-voice" role="img" aria-label="No voice agent links are saved yet for any of the eight companies."></div>
+        <div class="badges"><span class="badge b-green">5 of 9 linked</span></div>
+        <div class="bars soft" id="bars-voice" role="img" aria-label="Five of nine companies have a voice agent link: wtech22, Cisco, Essential Air, Irie Energy and MVP."></div>
         <div class="axis" id="axis-voice"></div>
       </div>
     </div>
@@ -291,13 +291,14 @@ button{font:inherit;cursor:pointer}
 (function(){
   var G='https://vastlyresilient.github.io/';
   var CO=[
-    {id:'wtech22',owner:'Wilson R. Sanchez',role:'Owner',name:'wtech22 Heating and Cooling',short:'wtech22',town:'Trumbull, CT',site:G+'wtech22-website/',old:'https://www.wtech22.com',voice:null,voiceNote:'Hope, the 24/7 phone receptionist, is built for wtech22. Her link is not saved in the project yet.'},
-    {id:'cisco',owner:'Francisco Poou Mo',role:'Owner',name:'Cisco Heating & Cooling Pros',short:'Cisco',town:'West Haven, CT',site:G+'cisco-website/',old:'https://www.ciscoheatingandcoolingpros.com',voice:null},
+    {id:'wtech22',owner:'Wilson R. Sanchez',role:'Owner',name:'wtech22 Heating and Cooling',short:'wtech22',town:'Trumbull, CT',site:G+'wtech22-website/',old:'https://www.wtech22.com',voice:'https://wtech22-hope.netlify.app'},
+    {id:'cisco',owner:'Francisco Poou Mo',role:'Owner',name:'Cisco Heating & Cooling Pros',short:'Cisco',town:'West Haven, CT',site:G+'cisco-website/',old:'https://www.ciscoheatingandcoolingpros.com',voice:'https://cisco-hvac-hope.netlify.app'},
     {id:'active-air',owner:'Andrew DeJesus',role:'Owner',name:'Active Air LLC',short:'Active Air',town:'Trumbull, CT',site:G+'active-air-website/',old:'https://www.activeairllc.com',voice:null},
-    {id:'essential-air',owner:null,role:'Owner',name:'Essential Air Systems',short:'Essential',town:'Trumbull, CT',site:G+'essential-air-systems-preview/',old:'https://www.essentialairsystems.net',voice:null},
+    {id:'essential-air',owner:null,role:'Owner',name:'Essential Air Systems',short:'Essential',town:'Trumbull, CT',site:G+'essential-air-systems-preview/',old:'https://www.essentialairsystems.net',voice:'https://essential-air-hope.netlify.app'},
     {id:'hvac-restorations',owner:'Drake',role:'Owner',name:'HVAC Restorations LLC',short:'Restorations',town:'Norwich, CT',site:G+'hvac-restorations-website/',old:null,voice:null},
-    {id:'irie',owner:'Ryan Corbo',role:'Owner',name:'Irie Energy Heating & Cooling',short:'Irie',town:'Niantic, CT',site:G+'irie-website/',old:'https://www.irieenergyhvac.com',voice:null},
+    {id:'irie',owner:'Ryan Corbo',role:'Owner',name:'Irie Energy Heating & Cooling',short:'Irie',town:'Niantic, CT',site:G+'irie-website/',old:'https://www.irieenergyhvac.com',voice:'https://irie-energy-hope.netlify.app'},
     {id:'newera',owner:'Steven Daniels',role:'Owner',name:'NewEra Mechanical LLC',short:'NewEra',town:'New Britain, CT',site:G+'newera-website/',old:'https://www.neweramechanicalct.com',voice:null},
+    {id:'mvp-plumbing',owner:'Matt Villegas',role:'Owner',name:'MVP Plumbing & Heating',short:'MVP',town:'Trumbull, CT',site:null,siteNote:'The new site is still being designed. A reference mock-up is waiting for your pick, so there is no link to share yet.',old:'https://mvpplumb.com',voice:'https://mvp-plumbing-hope.netlify.app'},
     {id:'masters',owner:'Thomas Dunkin',role:'President',name:'Masters Heating & Air Conditioning',short:'Masters',town:'Wallingford, CT',site:null,old:'https://www.mastersheatingandair.com',voice:null}
   ];
   CO.sort(function(a,b){return a.name.toLowerCase().localeCompare(b.name.toLowerCase())});
@@ -318,7 +319,7 @@ button{font:inherit;cursor:pointer}
   }
   function copyAll(){
     var lines=CO.map(function(c){return c.name+': '+(c.site||'no live link yet')});
-    copy(lines.join('\n'),'Copied 7 site links');
+    copy(lines.join('\n'),'Copied '+CO.filter(function(c){return c.site}).length+' site links');
   }
 
   /* hero charts */
@@ -328,7 +329,7 @@ button{font:inherit;cursor:pointer}
   }
   bars('bars-sites','axis-sites',CO.map(function(c){return {h:c.site?100:100,c:c.site?'dark':'off',l:c.short.slice(0,3)}}));
   var towns={};CO.forEach(function(c){var t=c.town.replace(', CT','');towns[t]=(towns[t]||0)+1});
-  bars('bars-towns','axis-towns',Object.keys(towns).map(function(t){return {h:towns[t]/3*100,c:towns[t]===3?'hot':'',l:t.replace('New ','N. ').replace('West ','W. ')}}));
+  bars('bars-towns','axis-towns',Object.keys(towns).map(function(t){return {h:towns[t]/4*100,c:towns[t]===4?'hot':'',l:t.replace('New ','N. ').replace('West ','W. ')}}));
   bars('bars-voice','axis-voice',CO.map(function(c){return {h:100,c:c.voice?'dark':'off',l:c.short.slice(0,3)}}));
 
   /* folder grid */
@@ -337,7 +338,7 @@ button{font:inherit;cursor:pointer}
       '<span class="l-letter">'+esc(c.name.charAt(0).toUpperCase())+'</span>'+
       '<img class="l-thumb" src="assets/'+c.id+'.jpg" alt="">'+
       '<span class="l-main"><span class="l-text"><span class="l-name">'+esc(c.name)+'</span><span class="l-town">'+(c.owner?esc(c.role)+' '+esc(c.owner)+' · ':'')+esc(c.town)+'</span></span>'+
-      '<span class="l-chips"><span class="lchip"><span class="dot'+(c.site?'':' wait')+'"></span>'+(c.site?'Site live':'Site not published')+'</span>'+
+      '<span class="l-chips"><span class="lchip"><span class="dot'+(c.site?'':' wait')+'"></span>'+(c.site?'Site live':(c.siteNote?'Site in design':'Site not published'))+'</span>'+
       '<span class="lchip"><span class="dot'+(c.voice?'':' wait')+'"></span>'+(c.voice?'Voice agent':'Voice link needed')+'</span></span></span>'+
       '<span class="l-arrow">'+I.out+'</span></button>';
   }).join('');
@@ -354,7 +355,7 @@ button{font:inherit;cursor:pointer}
     var site=c.site?
       '<div class="row"><span class="row-label">'+I.globe+'Updated website</span><a class="row-url" href="'+c.site+'" target="_blank" rel="noopener">'+esc(c.site.replace('https://',''))+'</a>'+
       '<div class="row-acts"><a class="btn btn-dark" href="'+c.site+'" target="_blank" rel="noopener">'+I.out+'Open website</a><button type="button" class="btn btn-light" data-copy="'+c.site+'">'+I.copy+'Copy link</button></div></div>':
-      '<div class="row empty"><span class="row-label">'+I.globe+'Updated website</span><p class="row-msg">The new site is finished on this Mac but has never been published, so there is no link to share yet.</p></div>';
+      '<div class="row empty"><span class="row-label">'+I.globe+'Updated website</span><p class="row-msg">'+esc(c.siteNote||'The new site is finished on this Mac but has never been published, so there is no link to share yet.')+'</p></div>';
     var voice=c.voice?
       '<div class="row"><span class="row-label">'+I.phone+'Voice agent</span><a class="row-url" href="'+c.voice+'" target="_blank" rel="noopener">'+esc(c.voice.replace('https://',''))+'</a>'+
       '<div class="row-acts"><a class="btn btn-dark" href="'+c.voice+'" target="_blank" rel="noopener">'+I.out+'Open voice agent</a><button type="button" class="btn btn-light" data-copy="'+c.voice+'">'+I.copy+'Copy link</button></div></div>':
