@@ -620,7 +620,7 @@ html.gated,html.gated body{overflow:hidden}
     }catch(_){}
     copy(text,msg);
   }
-  var SIGNERS={dan:'Dan Rivera',rj:'Onarjae'};
+  var SIGNERS={dan:'Dan Rivera',rj:'Onarjae Bonhometre'};
   function signerFor(c){
     var cl=CLAIMS[c.id]; if(cl&&SIGNERS[cl.by]) return {key:cl.by,locked:true,by:cl.name};
     var pick=load('sw-sign-'+c.id); if(pick&&SIGNERS[pick]) return {key:pick,locked:false};
