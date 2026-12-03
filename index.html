@@ -195,6 +195,14 @@ html.gated,html.gated body{overflow:hidden}
 .claim-btn{position:relative}
 .claim-btn .cnt{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--emerald);color:var(--green);font-size:11px;font-weight:700;display:inline-grid;place-items:center}
 .claim-btn.mode{box-shadow:0 0 0 3px rgba(16,185,129,.35)}
+.claim-btn.float{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:45;transform:translateX(-50%);padding:14px 28px;font-size:15px;box-shadow:0 16px 40px rgba(8,21,12,.35),0 0 0 3px rgba(16,185,129,.4);animation:hoverdown .55s cubic-bezier(.25,.1,.25,1)}
+@keyframes hoverdown{from{opacity:0;transform:translate(-50%,-60vh) scale(.9)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.claim-btn.float{animation:none}}
+html.claiming .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+html.claiming #folders{padding-bottom:120px}
+.nav-links a[hidden],.menu a[hidden]{display:none}
+.hist{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--stone-600)}
+.hist time{color:var(--stone-500);font-variant-numeric:tabular-nums}
 .claimbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:12px 14px;border-radius:14px;background:var(--emerald-bg);color:var(--emerald-ink);font-size:14px}
 .claimbar b{color:var(--green)}
 .claimbar .btn{padding:7px 14px;font-size:13px}
@@ -260,8 +268,9 @@ html.gated,html.gated body{overflow:hidden}
       <span class="brand-name">StarWell</span>
     </a>
     <nav class="nav-links" aria-label="Sections">
-      <a href="#overview" class="on">Overview</a>
-      <a href="#folders">Companies</a>
+      <a href="#overview" class="on" data-view="overview">Overview</a>
+      <a href="#folders" data-view="all">Companies</a>
+      <a href="#folders" data-view="mine" class="nav-mine" hidden>My companies</a>
     </nav>
     <div class="nav-right">
       <div class="who" id="who" hidden><span class="who-i" id="who-i"></span><span class="who-name"><b id="who-name"></b></span><button type="button" class="who-out" id="who-out">Sign out</button></div>
@@ -271,7 +280,7 @@ html.gated,html.gated body{overflow:hidden}
     </button>
     </div>
     <div class="menu wrap" id="menu" hidden>
-      <a href="#overview">Overview</a><a href="#folders">Companies</a>
+      <a href="#overview" data-view="overview">Overview</a><a href="#folders" data-view="all">Companies</a><a href="#folders" data-view="mine" class="nav-mine" hidden>My companies</a>
       <button type="button" class="menu-out" id="menu-out" hidden>Sign out <b id="menu-who"></b></button>
     </div>
   </header>
@@ -316,8 +325,8 @@ html.gated,html.gated body{overflow:hidden}
   <div class="wrap"><div class="inner">
     <div class="sec-head">
       <div class="fu">
-        <h2>Every company, A to Z</h2>
-        <p>Pick a company from the list. Its folder opens below with the links.</p>
+        <h2 id="list-title">Every company, A to Z</h2>
+        <p id="list-sub">Pick a company from the list. Its folder opens below with the links.</p>
       </div>
       <button class="btn btn-dark fu" style="--d:.1s" id="copy-all-2" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
@@ -423,9 +432,16 @@ html.gated,html.gated body{overflow:hidden}
     var mine=SESSION&&cl.by===SESSION.user;
     return '<span class="lchip claim'+(mine?' mine':'')+'"><span class="dot"></span>'+(mine?'Claimed by you':'Claimed by '+esc(cl.name))+'</span>';
   }
+  var VIEW='all', NAVON='overview', HISTORY=[], HEADER_GONE=false;
   function renderList(){
     $('grid').classList.toggle('claiming',MODE);
-    $('grid').innerHTML=CO.map(function(c){
+    var my=SESSION?Object.keys(CLAIMS).filter(function(id){return CLAIMS[id].by===SESSION.user}):[];
+    var showMine=VIEW==='mine'&&!MODE&&my.length>0;
+    [].forEach.call(document.querySelectorAll('.nav-mine'),function(a){a.hidden=!my.length||!SESSION||SESSION.user==='admin'});
+    [].forEach.call(document.querySelectorAll('[data-view]'),function(a){a.classList.toggle('on',a.closest('.nav-links')&&a.dataset.view===NAVON)});
+    $('list-title').textContent=showMine?'My companies':'Every company, A to Z';
+    $('list-sub').textContent=showMine?'The '+(my.length===1?'company':my.length+' companies')+' you claimed. Open one for its links.':(MODE?'Tap every company you connected with so it glows.':'Pick a company from the list. Its folder opens below with the links.');
+    $('grid').innerHTML=CO.filter(function(c){return !showMine||my.indexOf(c.id)>=0}).map(function(c){
       var cl=CLAIMS[c.id], taken=MODE&&cl&&(!SESSION||cl.by!==SESSION.user), glow=MODE&&PICK[c.id];
       var cls='litem folder-btn'+(c.id===CUR&&!MODE?' sel':'')+(glow?' glow':'')+(taken?' taken':'');
       var label=MODE?(taken?esc(c.name)+' is claimed by '+esc(cl.name):(glow?'Unselect ':'Select ')+esc(c.name)):'Open the '+esc(c.name)+' folder';
@@ -440,6 +456,12 @@ html.gated,html.gated body{overflow:hidden}
   }
   renderList();
 
+  function histFor(id){
+    if(!SESSION||SESSION.user!=='admin') return '';
+    var h=(typeof HISTORY!=='undefined'?HISTORY:[]).filter(function(x){return x.id===id}).slice(-6).reverse();
+    if(!h.length) return '';
+    return '<ul class="hist" aria-label="Claim history">'+h.map(function(x){return '<li><time>'+esc(new Date(x.at).toLocaleDateString('en-US',{month:'short',day:'numeric'}))+'</time> \u00B7 '+esc(x.name)+' '+esc(x.action)+'</li>'}).join('')+'</ul>';
+  }
   function open(id,scroll){
     var c=CO.filter(function(x){return x.id===id})[0]||CO[0]; CUR=c.id;
     [].forEach.call(document.querySelectorAll('.folder-btn'),function(b){b.classList.toggle('sel',b.dataset.id===c.id&&!MODE)});
@@ -459,8 +481,8 @@ html.gated,html.gated body{overflow:hidden}
       '<div class="row empty"><span class="row-label">'+I.phone+'Voice agent</span><p class="row-msg">'+esc(c.voiceNote||'No voice agent link is saved for this company yet.')+' Send the link to Claude and it goes here.</p></div>';
     var cl=CLAIMS[c.id], when=cl?new Date(cl.at).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
     var claimRow=cl?
-      '<div class="row"><span class="row-label">'+I.flag+'Claim</span><p class="row-msg">Claimed by <b>'+esc(cl.name)+'</b> on '+esc(when)+'.</p>'+(SESSION&&SESSION.user==='admin'?'<div class="row-acts"><button type="button" class="btn btn-ghost" data-release="'+c.id+'">Release claim</button></div>':'')+'</div>':
-      '<div class="row empty"><span class="row-label">'+I.flag+'Claim</span><p class="row-msg">Nobody has claimed this company yet.</p></div>';
+      '<div class="row"><span class="row-label">'+I.flag+'Claim</span><p class="row-msg">Claimed by <b>'+esc(cl.name)+'</b> on '+esc(when)+'.</p>'+(SESSION&&SESSION.user==='admin'?'<div class="row-acts"><button type="button" class="btn btn-ghost" data-release="'+c.id+'">Release claim</button></div>':'')+histFor(c.id)+'</div>':
+      '<div class="row empty"><span class="row-label">'+I.flag+'Claim</span><p class="row-msg">Nobody has claimed this company yet.</p>'+histFor(c.id)+'</div>';
     $('o-rows').innerHTML=claimRow+site+voice;
     $('o-small').innerHTML=c.old?'Their current site, for comparison: <a href="'+c.old+'" target="_blank" rel="noopener">'+esc(c.old.replace('https://www.',''))+'</a>':'This company had no working website before this build.';
     if(scroll){$('open-folder').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
@@ -470,7 +492,7 @@ html.gated,html.gated body{overflow:hidden}
     if(f&&MODE){
       var id=f.dataset.id, cl=CLAIMS[id];
       if(cl&&cl.by!==SESSION.user){toast(cl.name+' already claimed this company.');return}
-      PICK[id]=!PICK[id]; renderList(); updateClaimBtn();
+      PICK[id]=!PICK[id]; savePick(); renderList(); updateClaimBtn();
       var nb=document.querySelector('.folder-btn[data-id="'+id+'"]'); if(nb) nb.focus({preventScroll:true});
       return;
     }
@@ -526,6 +548,13 @@ html.gated,html.gated body{overflow:hidden}
   })();
 
   /* SIGN-IN + CLAIMS */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('[data-view]'); if(!a) return;
+    var v=a.dataset.view; NAVON=v;
+    if(v==='mine'||v==='all'){ if(MODE&&v==='mine') exitMode(true); VIEW=v; if(SESSION) store('sw-view-'+SESSION.user,v); }
+    renderList();
+    if(v==='mine'&&SESSION){ var my=Object.keys(CLAIMS).filter(function(id){return CLAIMS[id].by===SESSION.user}); if(my.length&&my.indexOf(CUR)<0){ var first=CO.filter(function(c){return my.indexOf(c.id)>=0})[0]; if(first) open(first.id,false); } }
+  });
   var API='https://claims-production-d9a04782.up.railway.app';
   var NAMES={dan:'Dan',rj:'RJ',admin:'Starwell'};
   function store(k,v){try{if(v===undefined)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(_){}}
@@ -536,24 +565,28 @@ html.gated,html.gated body{overflow:hidden}
     return fetch(API+path,{method:opts.method||'GET',headers:h,body:opts.body?JSON.stringify(opts.body):undefined})
       .then(function(r){return r.json().catch(function(){return {}}).then(function(j){j._status=r.status;return j})});
   }
-  function applyClaims(j){ if(j&&j.claims){CLAIMS=j.claims; renderList(); if(CUR) open(CUR,false);} }
+  function applyClaims(j){ if(j&&j.claims){CLAIMS=j.claims; if(j.history) HISTORY=j.history; renderList(); if(CUR) open(CUR,false);} }
   function refresh(){ return api('/claims').then(applyClaims).catch(function(){}); }
   function names(list){ list=list.map(function(id){return CO.filter(function(c){return c.id===id})[0].name});
     return list.length<2?list.join(''):list.slice(0,-1).join(', ')+' and '+list[list.length-1]; }
   function mine(){ return Object.keys(CLAIMS).filter(function(id){return CLAIMS[id].by===SESSION.user}); }
   function updateClaimBtn(){
     var b=$('claim-btn'); if(!SESSION||SESSION.user==='admin'){b.hidden=true;return}
-    b.hidden=false; b.classList.toggle('mode',MODE);
+    b.hidden=false; b.classList.toggle('mode',MODE); b.classList.toggle('float',MODE||HEADER_GONE);
     var n=Object.keys(PICK).filter(function(k){return PICK[k]}).length;
     b.innerHTML=MODE?'Claim <span class="cnt">'+n+'</span>':'Claim';
     b.setAttribute('aria-label',MODE?'Claim the '+n+' selected companies':'Choose companies to claim');
   }
+  function savePick(){ if(SESSION&&MODE) store('sw-pick-'+SESSION.user,PICK); }
   function enterMode(){
     MODE=true; PICK={}; mine().forEach(function(id){PICK[id]=true});
+    var draft=load('sw-pick-'+SESSION.user);
+    if(draft&&typeof draft==='object'){ Object.keys(draft).forEach(function(id){ var cl=CLAIMS[id]; if(!cl||cl.by===SESSION.user) PICK[id]=!!draft[id]; }); }
+    document.documentElement.classList.add('claiming');
     $('claimbar').hidden=false; renderList(); updateClaimBtn();
     $('folders').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
   }
-  function exitMode(){ MODE=false; PICK={}; $('claimbar').hidden=true; renderList(); updateClaimBtn(); }
+  function exitMode(keepDraft){ if(SESSION&&!keepDraft) store('sw-pick-'+SESSION.user); MODE=false; PICK={}; document.documentElement.classList.remove('claiming'); $('claimbar').hidden=true; renderList(); updateClaimBtn(); }
   var PRAISE=[
     ['Respect, {name}.','You reached out to {co} and turned a name on a list into a real conversation. That takes nerve, and you did it.'],
     ['That is how it is done.','{co} did not find StarWell on their own. You picked up the phone and made it happen.'],
@@ -591,11 +624,12 @@ html.gated,html.gated body{overflow:hidden}
     api('/claim',{method:'POST',body:{add:add,remove:remove}}).then(function(j){
       b.disabled=false;
       if(j._status===401){signOut();return}
-      if(j._status===409){applyClaims(j);(j.taken||[]).forEach(function(id){delete PICK[id]});renderList();updateClaimBtn();
+      if(j._status===409){applyClaims(j);(j.taken||[]).forEach(function(id){delete PICK[id]});savePick();renderList();updateClaimBtn();
         toast(names(j.taken||[])+(j.taken&&j.taken.length>1?' were':' was')+' just claimed by someone else.');return}
       if(j._status!==200){updateClaimBtn();toast('Claiming did not go through. Check your connection and press Claim again.');return}
       applyClaims(j); exitMode();
       if(add.length) praise(add); else toast('Released '+names(remove)+'.');
+      [].forEach.call(document.querySelectorAll('.nav-mine'),function(a){ if(!a.hidden){ a.animate&&a.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:500,easing:'ease-out'}); } });
     }).catch(function(){b.disabled=false;updateClaimBtn();toast('Claiming did not go through. Check your connection and press Claim again.')});
   }
   $('claim-btn').addEventListener('click',function(){ MODE?commit():enterMode(); });
@@ -610,9 +644,10 @@ html.gated,html.gated body{overflow:hidden}
     $('who').hidden=false; $('who-name').textContent=s.user==='admin'?'Starwell admin':s.name;
     $('menu-out').hidden=false; $('menu-who').textContent=s.user==='admin'?'Starwell admin':s.name;
     $('who-i').innerHTML=s.user==='admin'?'<img src="assets/starwell-mark.png" alt="">':esc(s.name.charAt(0));
+    var v=load('sw-view-'+s.user); VIEW=(v==='mine')?'mine':'all';
     updateClaimBtn(); renderList(); if(CUR) open(CUR,false);
   }
-  function signOut(){ store('sw-session'); exitMode(); setSession(null); resetGate(); }
+  function signOut(){ exitMode(true); VIEW='all'; NAVON='overview'; store('sw-session'); setSession(null); resetGate(); }
   $('who-out').addEventListener('click',signOut);
   $('menu-out').addEventListener('click',function(){ $('menu').hidden=true; $('burger').setAttribute('aria-expanded','false'); signOut(); });
   var pickUser=null;
@@ -636,6 +671,9 @@ html.gated,html.gated body{overflow:hidden}
       showModal('Welcome, '+j.name+'.','Which companies did you connect with? Tap each one so it glows, then press Claim at the top right.','Choose companies',enterMode);
     }).catch(function(){ go.disabled=false; go.textContent='Sign in'; $('gate-err').textContent='Could not reach the sign-in service. Check your connection and try again.'; });
   });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ var gone=!es[0].isIntersecting; if(gone!==HEADER_GONE){ HEADER_GONE=gone; updateClaimBtn(); } }).observe(document.querySelector('.nav'));
+  }
   setSession(load('sw-session'));
   refresh();
   setInterval(function(){ if(!document.hidden&&!MODE) refresh(); },20000);
