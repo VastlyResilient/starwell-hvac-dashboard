@@ -409,7 +409,7 @@ html.gated,html.gated body{overflow:hidden}
         Copy all site links
       </button>
     </div>
-    <div class="claimbar" id="claimbar" hidden><span><b>Claim mode.</b> <span id="claimbar-msg">Tap every company you connected with so it glows, then press Claim at the top.</span></span><button type="button" class="btn btn-light" id="claim-cancel">Cancel</button></div>
+    <div class="claimbar" id="claimbar" hidden><span><b>Claim mode.</b> <span id="claimbar-msg">Claiming gives each company one owner who sees its setup through and takes care of it, so nothing slips. Tap every company you connected with, then press Claim at the top.</span></span><button type="button" class="btn btn-light" id="claim-cancel">Cancel</button></div>
     <div class="list fu" id="grid"></div>
   </div></div>
 </section>
@@ -917,7 +917,7 @@ html.gated,html.gated body{overflow:hidden}
       go.disabled=false; go.textContent='Sign in';
       if(j._status!==200){ $('gate-err').textContent=j.error||'Sign-in did not work. Try again.'; $('gate-pass').select(); return }
       var s={user:j.user,name:j.name,token:j.token}; store('sw-session',s); applyClaims(j); setSession(s); resetGate();
-      showModal('Welcome, '+j.name+'.','Which companies did you connect with? Tap each one so it glows, then press Claim at the top right.','Choose companies',enterMode);
+      showModal('Welcome, '+j.name+'.','Which companies did you connect with? Claiming keeps us organized: each company gets one of us to see its setup through and look after it from there. Tap each one so it glows, then press Claim at the top right.','Choose companies',enterMode);
     }).catch(function(){ go.disabled=false; go.textContent='Sign in'; $('gate-err').textContent='Could not reach the sign-in service. Check your connection and try again.'; });
   });
   setSession(load('sw-session'));
