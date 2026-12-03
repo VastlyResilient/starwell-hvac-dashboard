@@ -169,7 +169,7 @@ html.gated,html.gated body{overflow:hidden}
 .opt{text-align:left;display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--stone-200);background:var(--white);color:var(--stone-800);transition:border-color .2s,box-shadow .2s,background .2s}
 .opt:hover{border-color:var(--stone-300);background:var(--inner)}
 .opt.on{border-color:var(--green);box-shadow:0 0 0 3px rgba(8,21,12,.08)}
-.opt-i{width:40px;height:40px;border-radius:12px;background:var(--beige);color:var(--green);display:grid;place-items:center;font-family:var(--cooper-m);font-size:18px;flex:none}
+.opt-i{width:40px;height:40px;border-radius:12px;background:var(--beige);color:var(--green);display:grid;place-items:center;font-family:var(--cooper-m);font-size:15px;flex:none}
 .opt-i.star{background:var(--green)}
 .opt-i.star img{width:26px;height:26px}
 .opt b{display:block;font-size:15px;font-weight:600;color:var(--green)}
@@ -433,8 +433,8 @@ html.gated,html.gated body{overflow:hidden}
     <h1 class="gate-title">Welcome to StarWell</h1>
     <p class="gate-sub">Choose who is signing in.</p>
     <div class="gate-opts">
-      <button type="button" class="opt" data-user="dan"><span class="opt-i">D</span><span><b>Dan</b><small>Password needed</small></span><span class="opt-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
-      <button type="button" class="opt" data-user="rj"><span class="opt-i">R</span><span><b>RJ</b><small>Password needed</small></span><span class="opt-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
+      <button type="button" class="opt" data-user="dan"><span class="opt-i">DR</span><span><b>Dan Rivera</b><small>Password needed</small></span><span class="opt-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
+      <button type="button" class="opt" data-user="rj"><span class="opt-i">OB</span><span><b>Onarjae Bonhometre</b><small>Password needed</small></span><span class="opt-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
       <button type="button" class="opt" data-user="admin"><span class="opt-i star"><img src="assets/starwell-mark.png" alt=""></span><span><b>Starwell</b><small>Admin, no password</small></span><span class="opt-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
     </div>
     <form class="gate-pw" id="gate-pw" hidden autocomplete="on">
@@ -756,7 +756,7 @@ html.gated,html.gated body{overflow:hidden}
     if(v==='mine'&&SESSION){ var my=Object.keys(CLAIMS).filter(function(id){return CLAIMS[id].by===SESSION.user}); if(my.length&&my.indexOf(CUR)<0){ var first=CO.filter(function(c){return my.indexOf(c.id)>=0})[0]; if(first) open(first.id,false); } }
   });
   var API='https://claims-production-d9a04782.up.railway.app';
-  var NAMES={dan:'Dan',rj:'RJ',admin:'Starwell'};
+  var NAMES={dan:'Dan Rivera',rj:'Onarjae Bonhometre',admin:'Starwell'};
   function store(k,v){try{if(v===undefined)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(_){}}
   function load(k){try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}}
   function api(path,opts){
