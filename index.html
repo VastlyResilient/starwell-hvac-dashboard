@@ -155,6 +155,67 @@ button{font:inherit;cursor:pointer}
 .litem.sel .lchip,.litem:hover .lchip{background:var(--white)}
 @media(min-width:768px){.litem{grid-template-columns:36px 96px minmax(0,1fr) auto auto;gap:20px;padding:16px 24px}.l-thumb{width:96px;height:64px}.l-chips{margin-top:0;grid-column:4}.l-main{display:contents}.l-text{min-width:0}.l-name{font-size:1.4rem}}
 
+
+/* SIGN-IN + CLAIMS */
+html.gated,html.gated body{overflow:hidden}
+.gate{position:fixed;inset:0;z-index:60;background:var(--cream);display:grid;place-items:center;overflow-y:auto;padding-block:max(24px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-bottom,0px));padding-left:var(--gx);padding-right:var(--gxr)}
+.gate::before{content:"";position:fixed;inset:0;background:url("assets/hero-poster.jpg") center bottom/cover no-repeat;opacity:.35;pointer-events:none}
+.gate-card{position:relative;width:100%;max-width:26rem;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--stone-200);border-radius:20px;padding:32px 24px;box-shadow:0 20px 60px rgba(8,21,12,.12);text-align:center}
+.gate-mark{width:52px;height:52px;border-radius:14px;background:var(--green);display:grid;place-items:center;margin:0 auto 18px}
+.gate-mark img{width:36px;height:36px}
+.gate-title{margin:0;font-family:var(--cooper);font-weight:400;font-size:2rem;line-height:1.15;color:var(--green);letter-spacing:-.015em}
+.gate-sub{margin:8px 0 24px;font-size:14px;color:var(--stone-600)}
+.gate-opts{display:flex;flex-direction:column;gap:10px;text-align:left}
+.opt{text-align:left;display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--stone-200);background:var(--white);color:var(--stone-800);transition:border-color .2s,box-shadow .2s,background .2s}
+.opt:hover{border-color:var(--stone-300);background:var(--inner)}
+.opt.on{border-color:var(--green);box-shadow:0 0 0 3px rgba(8,21,12,.08)}
+.opt-i{width:40px;height:40px;border-radius:12px;background:var(--beige);color:var(--green);display:grid;place-items:center;font-family:var(--cooper-m);font-size:18px;flex:none}
+.opt-i.star{background:var(--green)}
+.opt-i.star img{width:26px;height:26px}
+.opt b{display:block;font-size:15px;font-weight:600;color:var(--green)}
+.opt small{display:block;font-size:12px;color:var(--stone-500)}
+.opt-go{margin-left:auto;color:var(--stone-500);display:grid}
+.opt-go svg{width:18px;height:18px}
+.gate-pw{margin-top:18px;text-align:left}
+.gate-pw label{display:block;font-size:13px;font-weight:600;color:var(--stone-700);margin-bottom:8px}
+.pw-row{display:flex;gap:8px}
+.pw-row input{flex:1;min-width:0;font:inherit;font-size:15px;padding:10px 12px;border-radius:12px;border:1px solid var(--stone-300);background:var(--white);color:var(--stone-800)}
+.pw-row input:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+.gate-err{min-height:1.2em;margin:8px 0 0;font-size:13px;color:var(--red-ink)}
+.nav-right{display:flex;align-items:center;gap:8px}
+.who{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--stone-700);background:rgba(255,255,255,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--stone-200);border-radius:12px;padding:5px 6px 5px 6px}
+.who-i{width:26px;height:26px;border-radius:8px;background:var(--green);color:var(--white);display:grid;place-items:center;font-size:12px;font-weight:700}
+.who-i img{width:18px;height:18px}
+.who b{color:var(--green);font-weight:600}
+.who-out{background:none;border:0;font-size:12px;color:var(--stone-500);padding:4px 8px;border-radius:8px}
+.who-out:hover{color:var(--green);background:var(--inner)}
+@media(max-width:559px){.who{display:none!important}}
+.menu-out{background:none;border:0;padding:0;text-align:left;font-size:14px;color:var(--stone-700)}
+.menu-out b{color:var(--green)}
+.claim-btn{position:relative}
+.claim-btn .cnt{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--emerald);color:var(--green);font-size:11px;font-weight:700;display:inline-grid;place-items:center}
+.claim-btn.mode{box-shadow:0 0 0 3px rgba(16,185,129,.35)}
+.claimbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:12px 14px;border-radius:14px;background:var(--emerald-bg);color:var(--emerald-ink);font-size:14px}
+.claimbar b{color:var(--green)}
+.claimbar .btn{padding:7px 14px;font-size:13px}
+.litem.glow{background:rgba(209,250,229,.45);box-shadow:inset 0 0 0 2px var(--emerald),inset 0 0 22px rgba(16,185,129,.28)}
+.litem.taken{opacity:.55;cursor:not-allowed}
+.litem.taken:hover{background:none}
+.list.claiming .l-arrow{visibility:hidden}
+.lchip.claim{background:var(--green);color:var(--white)}
+.lchip.claim.mine{background:var(--emerald-bg);color:var(--emerald-ink)}
+.litem.sel .lchip.claim,.litem:hover .lchip.claim{background:var(--green)}
+.litem.sel .lchip.claim.mine,.litem:hover .lchip.claim.mine{background:var(--emerald-bg)}
+.modal{position:fixed;inset:0;z-index:55;background:rgba(8,21,12,.45);display:grid;place-items:center;padding-left:var(--gx);padding-right:var(--gxr);padding-block:24px}
+.modal-card{width:100%;max-width:28rem;background:var(--cream);border-radius:20px;padding:32px 26px 26px;text-align:center;box-shadow:0 30px 80px rgba(8,21,12,.3);animation:pop .45s cubic-bezier(.25,.1,.25,1)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.modal-mark{width:48px;height:48px;border-radius:14px;background:var(--green);display:grid;place-items:center;margin:0 auto 16px}
+.modal-mark img{width:32px;height:32px}
+.modal h2{margin:0;font-family:var(--cooper-m);font-weight:500;font-size:1.7rem;line-height:1.2;color:var(--green);text-wrap:balance}
+.modal p{margin:12px 0 22px;font-size:15px;line-height:1.6;color:var(--stone-700);text-wrap:pretty}
+@media(prefers-reduced-motion:reduce){.modal-card{animation:none}}
+.row-acts .btn-ghost{background:none;border-color:var(--stone-300);color:var(--stone-700)}
+
 /* OPEN FOLDER */
 .open{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
 @media(min-width:768px){.open{grid-template-columns:3fr 2fr;gap:64px}}
@@ -202,11 +263,16 @@ button{font:inherit;cursor:pointer}
       <a href="#overview" class="on">Overview</a>
       <a href="#folders">Companies</a>
     </nav>
+    <div class="nav-right">
+      <div class="who" id="who" hidden><span class="who-i" id="who-i"></span><span class="who-name"><b id="who-name"></b></span><button type="button" class="who-out" id="who-out">Sign out</button></div>
+      <button type="button" class="btn btn-dark claim-btn" id="claim-btn" hidden>Claim</button>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
+    </div>
     <div class="menu wrap" id="menu" hidden>
       <a href="#overview">Overview</a><a href="#folders">Companies</a>
+      <button type="button" class="menu-out" id="menu-out" hidden>Sign out <b id="menu-who"></b></button>
     </div>
   </header>
 
@@ -230,7 +296,7 @@ button{font:inherit;cursor:pointer}
         <div class="stats">
           <div class="stat"><b>9</b><span>Companies</span></div>
           <div class="stat"><b>7</b><span>Site links</span></div>
-          <div class="stat"><b>6</b><span>Voice links</span></div>
+          <div class="stat"><b>7</b><span>Voice links</span></div>
         </div>
         <div class="bars" id="bars-towns" role="img" aria-label="Companies by town: Trumbull 4, and one each in West Haven, Norwich, Niantic, New Britain and Wallingford."></div>
         <div class="axis" id="axis-towns"></div>
@@ -238,8 +304,8 @@ button{font:inherit;cursor:pointer}
       </div>
       <div class="card side fu" data-now style="--d:.75s">
         <div class="card-head"><span class="card-title">Voice agents</span><span class="pill">By company</span></div>
-        <div class="badges"><span class="badge b-green">6 of 9 linked</span></div>
-        <div class="bars soft" id="bars-voice" role="img" aria-label="Six of nine companies have a voice agent link: wtech22, Cisco, Essential Air, Irie Energy, MVP and NewEra."></div>
+        <div class="badges"><span class="badge b-green">7 of 9 linked</span></div>
+        <div class="bars soft" id="bars-voice" role="img" aria-label="Seven of nine companies have a voice agent link: wtech22, Cisco, Essential Air, HVAC Restorations, Irie Energy, MVP and NewEra."></div>
         <div class="axis" id="axis-voice"></div>
       </div>
     </div>
@@ -258,6 +324,7 @@ button{font:inherit;cursor:pointer}
         Copy all site links
       </button>
     </div>
+    <div class="claimbar" id="claimbar" hidden><span><b>Claim mode.</b> <span id="claimbar-msg">Tap every company you connected with so it glows, then press Claim at the top.</span></span><button type="button" class="btn btn-light" id="claim-cancel">Cancel</button></div>
     <div class="list fu" id="grid"></div>
   </div></div>
 </section>
@@ -282,6 +349,25 @@ button{font:inherit;cursor:pointer}
   </div></div>
 </section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title"><span class="modal-mark"><img src="assets/starwell-mark.png" alt=""></span><h2 id="modal-title"></h2><p id="modal-body"></p><button type="button" class="btn btn-dark" id="modal-ok"></button></div></div>
+<div class="gate" id="gate" hidden>
+  <div class="gate-card">
+    <span class="gate-mark"><img src="assets/starwell-mark.png" alt=""></span>
+    <h1 class="gate-title">Welcome to StarWell</h1>
+    <p class="gate-sub">Choose who is signing in.</p>
+    <div class="gate-opts">
+      <button type="button" class="opt" data-user="dan"><span class="opt-i">D</span><span><b>Dan</b><small>Password needed</small></span><span class="opt-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
+      <button type="button" class="opt" data-user="rj"><span class="opt-i">R</span><span><b>RJ</b><small>Password needed</small></span><span class="opt-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
+      <button type="button" class="opt" data-user="admin"><span class="opt-i star"><img src="assets/starwell-mark.png" alt=""></span><span><b>Starwell</b><small>Admin, no password</small></span><span class="opt-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
+    </div>
+    <form class="gate-pw" id="gate-pw" hidden autocomplete="on">
+      <input type="text" id="gate-user" name="username" autocomplete="username" hidden>
+      <label for="gate-pass">Password for <span id="pw-who"></span></label>
+      <div class="pw-row"><input id="gate-pass" name="password" type="password" autocomplete="current-password" required><button class="btn btn-dark" type="submit" id="gate-go">Sign in</button></div>
+      <p class="gate-err" id="gate-err" role="alert"></p>
+    </form>
+  </div>
+</div>
 </div>
 
 <script>
@@ -292,7 +378,7 @@ button{font:inherit;cursor:pointer}
     {id:'cisco',owner:'Francisco Poou Mo',role:'Owner',name:'Cisco Heating & Cooling Pros',short:'Cisco',town:'West Haven, CT',site:G+'cisco-website/',old:'https://www.ciscoheatingandcoolingpros.com',voice:'https://cisco-hvac-hope.netlify.app'},
     {id:'active-air',owner:'Andrew DeJesus',role:'Owner',name:'Active Air LLC',short:'Active Air',town:'Trumbull, CT',site:G+'active-air-website/',old:'https://www.activeairllc.com',voice:null},
     {id:'essential-air',owner:null,role:'Owner',name:'Essential Air Systems',short:'Essential',town:'Trumbull, CT',site:G+'essential-air-systems-preview/',old:'https://www.essentialairsystems.net',voice:'https://essential-air-hope.netlify.app'},
-    {id:'hvac-restorations',owner:'Drake',role:'Owner',name:'HVAC Restorations LLC',short:'Restorations',town:'Norwich, CT',site:G+'hvac-restorations-website/',old:null,voice:null},
+    {id:'hvac-restorations',owner:'Drake',role:'Owner',name:'HVAC Restorations LLC',short:'Restorations',town:'Norwich, CT',site:G+'hvac-restorations-website/',old:null,voice:'https://hvac-restorations-hope.netlify.app'},
     {id:'irie',owner:'Ryan Corbo',role:'Owner',name:'Irie Energy Heating & Cooling',short:'Irie',town:'Niantic, CT',site:G+'irie-website/',old:'https://www.irieenergyhvac.com',voice:'https://irie-energy-hope.netlify.app'},
     {id:'newera',owner:'Steven Daniels',role:'Owner',name:'NewEra Mechanical LLC',short:'NewEra',town:'New Britain, CT',site:G+'newera-website/',old:'https://www.neweramechanicalct.com',voice:'https://new-era-mechanical-hope.netlify.app'},
     {id:'mvp-plumbing',owner:'Matt Villegas',role:'Owner',name:'MVP Plumbing & Heating',short:'MVP',town:'Trumbull, CT',site:null,siteNote:'The new site is still being designed. A reference mock-up is waiting for your pick, so there is no link to share yet.',old:'https://mvpplumb.com',voice:'https://mvp-plumbing-hope.netlify.app'},
@@ -304,6 +390,7 @@ button{font:inherit;cursor:pointer}
     globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
     phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
     out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>',
+    flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>',
     copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>'
   };
   var $=function(id){return document.getElementById(id)};
@@ -330,19 +417,32 @@ button{font:inherit;cursor:pointer}
   bars('bars-voice','axis-voice',CO.map(function(c){return {h:100,c:c.voice?'dark':'off',l:c.short.slice(0,3)}}));
 
   /* folder grid */
-  $('grid').innerHTML=CO.map(function(c){
-    return '<button type="button" class="litem folder-btn" data-id="'+c.id+'" aria-label="Open the '+esc(c.name)+' folder">'+
-      '<span class="l-letter">'+esc(c.name.charAt(0).toUpperCase())+'</span>'+
-      '<img class="l-thumb" src="assets/'+c.id+'.jpg" alt="">'+
-      '<span class="l-main"><span class="l-text"><span class="l-name">'+esc(c.name)+'</span><span class="l-town">'+(c.owner?esc(c.role)+' '+esc(c.owner)+' · ':'')+esc(c.town)+'</span></span>'+
-      '<span class="l-chips"><span class="lchip"><span class="dot'+(c.site?'':' wait')+'"></span>'+(c.site?'Site live':(c.siteNote?'Site in design':'Site not published'))+'</span>'+
-      '<span class="lchip"><span class="dot'+(c.voice?'':' wait')+'"></span>'+(c.voice?'Voice agent':'Voice link needed')+'</span></span></span>'+
-      '<span class="l-arrow">'+I.out+'</span></button>';
-  }).join('');
+  var CLAIMS={},SESSION=null,MODE=false,PICK={},CUR=null;
+  function claimChip(c){
+    var cl=CLAIMS[c.id]; if(!cl) return '';
+    var mine=SESSION&&cl.by===SESSION.user;
+    return '<span class="lchip claim'+(mine?' mine':'')+'"><span class="dot"></span>'+(mine?'Claimed by you':'Claimed by '+esc(cl.name))+'</span>';
+  }
+  function renderList(){
+    $('grid').classList.toggle('claiming',MODE);
+    $('grid').innerHTML=CO.map(function(c){
+      var cl=CLAIMS[c.id], taken=MODE&&cl&&(!SESSION||cl.by!==SESSION.user), glow=MODE&&PICK[c.id];
+      var cls='litem folder-btn'+(c.id===CUR&&!MODE?' sel':'')+(glow?' glow':'')+(taken?' taken':'');
+      var label=MODE?(taken?esc(c.name)+' is claimed by '+esc(cl.name):(glow?'Unselect ':'Select ')+esc(c.name)):'Open the '+esc(c.name)+' folder';
+      return '<button type="button" class="'+cls+'" data-id="'+c.id+'" aria-label="'+label+'"'+(MODE&&!taken?' aria-pressed="'+(glow?'true':'false')+'"':'')+(taken?' aria-disabled="true"':'')+'>'+
+        '<span class="l-letter">'+esc(c.name.charAt(0).toUpperCase())+'</span>'+
+        '<img class="l-thumb" src="assets/'+c.id+'.jpg" alt="">'+
+        '<span class="l-main"><span class="l-text"><span class="l-name">'+esc(c.name)+'</span><span class="l-town">'+(c.owner?esc(c.role)+' '+esc(c.owner)+' · ':'')+esc(c.town)+'</span></span>'+
+        '<span class="l-chips">'+claimChip(c)+'<span class="lchip"><span class="dot'+(c.site?'':' wait')+'"></span>'+(c.site?'Site live':(c.siteNote?'Site in design':'Site not published'))+'</span>'+
+        '<span class="lchip"><span class="dot'+(c.voice?'':' wait')+'"></span>'+(c.voice?'Voice agent':'Voice link needed')+'</span></span></span>'+
+        '<span class="l-arrow">'+I.out+'</span></button>';
+    }).join('');
+  }
+  renderList();
 
   function open(id,scroll){
-    var c=CO.filter(function(x){return x.id===id})[0]||CO[0];
-    [].forEach.call(document.querySelectorAll('.folder-btn'),function(b){b.classList.toggle('sel',b.dataset.id===c.id)});
+    var c=CO.filter(function(x){return x.id===id})[0]||CO[0]; CUR=c.id;
+    [].forEach.call(document.querySelectorAll('.folder-btn'),function(b){b.classList.toggle('sel',b.dataset.id===c.id&&!MODE)});
     $('o-tile').textContent=c.name.charAt(0).toUpperCase();
     $('o-town').textContent=c.town;
     $('o-name').textContent=c.name;
@@ -357,12 +457,25 @@ button{font:inherit;cursor:pointer}
       '<div class="row"><span class="row-label">'+I.phone+'Voice agent</span><a class="row-url" href="'+c.voice+'" target="_blank" rel="noopener">'+esc(c.voice.replace('https://',''))+'</a>'+
       '<div class="row-acts"><a class="btn btn-dark" href="'+c.voice+'" target="_blank" rel="noopener">'+I.out+'Open voice agent</a><button type="button" class="btn btn-light" data-copy="'+c.voice+'">'+I.copy+'Copy link</button></div></div>':
       '<div class="row empty"><span class="row-label">'+I.phone+'Voice agent</span><p class="row-msg">'+esc(c.voiceNote||'No voice agent link is saved for this company yet.')+' Send the link to Claude and it goes here.</p></div>';
-    $('o-rows').innerHTML=site+voice;
+    var cl=CLAIMS[c.id], when=cl?new Date(cl.at).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
+    var claimRow=cl?
+      '<div class="row"><span class="row-label">'+I.flag+'Claim</span><p class="row-msg">Claimed by <b>'+esc(cl.name)+'</b> on '+esc(when)+'.</p>'+(SESSION&&SESSION.user==='admin'?'<div class="row-acts"><button type="button" class="btn btn-ghost" data-release="'+c.id+'">Release claim</button></div>':'')+'</div>':
+      '<div class="row empty"><span class="row-label">'+I.flag+'Claim</span><p class="row-msg">Nobody has claimed this company yet.</p></div>';
+    $('o-rows').innerHTML=claimRow+site+voice;
     $('o-small').innerHTML=c.old?'Their current site, for comparison: <a href="'+c.old+'" target="_blank" rel="noopener">'+esc(c.old.replace('https://www.',''))+'</a>':'This company had no working website before this build.';
     if(scroll){$('open-folder').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
   }
   document.addEventListener('click',function(e){
     var f=e.target.closest('.folder-btn');
+    if(f&&MODE){
+      var id=f.dataset.id, cl=CLAIMS[id];
+      if(cl&&cl.by!==SESSION.user){toast(cl.name+' already claimed this company.');return}
+      PICK[id]=!PICK[id]; renderList(); updateClaimBtn();
+      var nb=document.querySelector('.folder-btn[data-id="'+id+'"]'); if(nb) nb.focus({preventScroll:true});
+      return;
+    }
+    var rl=e.target.closest('[data-release]');
+    if(rl){releaseClaim(rl.dataset.release);return}
     if(f){open(f.dataset.id,true);try{history.replaceState(null,'','#'+f.dataset.id)}catch(_){}return}
     var cp=e.target.closest('[data-copy]');
     if(cp){copy(cp.dataset.copy,'Link copied')}
@@ -411,6 +524,122 @@ button{font:inherit;cursor:pointer}
     fit();window.addEventListener('resize',fit);
     later(show,700);
   })();
+
+  /* SIGN-IN + CLAIMS */
+  var API='https://claims-production-d9a04782.up.railway.app';
+  var NAMES={dan:'Dan',rj:'RJ',admin:'Starwell'};
+  function store(k,v){try{if(v===undefined)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(_){}}
+  function load(k){try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}}
+  function api(path,opts){
+    opts=opts||{}; var h={'content-type':'application/json'};
+    if(SESSION&&SESSION.token) h.authorization='Bearer '+SESSION.token;
+    return fetch(API+path,{method:opts.method||'GET',headers:h,body:opts.body?JSON.stringify(opts.body):undefined})
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(j){j._status=r.status;return j})});
+  }
+  function applyClaims(j){ if(j&&j.claims){CLAIMS=j.claims; renderList(); if(CUR) open(CUR,false);} }
+  function refresh(){ return api('/claims').then(applyClaims).catch(function(){}); }
+  function names(list){ list=list.map(function(id){return CO.filter(function(c){return c.id===id})[0].name});
+    return list.length<2?list.join(''):list.slice(0,-1).join(', ')+' and '+list[list.length-1]; }
+  function mine(){ return Object.keys(CLAIMS).filter(function(id){return CLAIMS[id].by===SESSION.user}); }
+  function updateClaimBtn(){
+    var b=$('claim-btn'); if(!SESSION||SESSION.user==='admin'){b.hidden=true;return}
+    b.hidden=false; b.classList.toggle('mode',MODE);
+    var n=Object.keys(PICK).filter(function(k){return PICK[k]}).length;
+    b.innerHTML=MODE?'Claim <span class="cnt">'+n+'</span>':'Claim';
+    b.setAttribute('aria-label',MODE?'Claim the '+n+' selected companies':'Choose companies to claim');
+  }
+  function enterMode(){
+    MODE=true; PICK={}; mine().forEach(function(id){PICK[id]=true});
+    $('claimbar').hidden=false; renderList(); updateClaimBtn();
+    $('folders').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  }
+  function exitMode(){ MODE=false; PICK={}; $('claimbar').hidden=true; renderList(); updateClaimBtn(); }
+  var PRAISE=[
+    ['Respect, {name}.','You reached out to {co} and turned a name on a list into a real conversation. That takes nerve, and you did it.'],
+    ['That is how it is done.','{co} did not find StarWell on their own. You picked up the phone and made it happen.'],
+    ['Big move, {name}.','Reaching out to {co} took the kind of initiative most people never show. Proud of the work.'],
+    ['Door opened.','You knocked on the door at {co} and it opened. Every client StarWell will ever have starts exactly like this.'],
+    ['Hustle noticed.','Your outreach to {co} is the reason this happened. Thank you for putting yourself out there.'],
+    ['Well earned, {name}.','{co} is on the board because you showed up and followed through. Respect.'],
+    ['You made it real.','A website and a voice agent mean nothing until someone connects. You connected with {co}.'],
+    ['Leading from the front.','You went first with {co}. That is what builds a company.'],
+    ['Strong work, {name}.','Connecting with {co} took persistence and care, and it shows.'],
+    ['Value, delivered.','You brought real value to {co}. Keep stacking these.'],
+    ['Relationship started.','{co} knows StarWell because of you. Every lasting relationship starts with one honest conversation.'],
+    ['Proud of you, {name}.','You did not wait for the opportunity with {co}. You created it.'],
+    ['One more on the board.','{co} is claimed, and your reach-out made the difference. Onward.'],
+    ['Respect the grind.','Reaching out to {co} was not luck. It was work, and you did it.'],
+    ['Builder move.','You do not build a business, you build people. Today you built a bridge to {co}.'],
+    ['Clutch, {name}.','Your outreach brought {co} in. That is the kind of effort that moves StarWell forward.']
+  ];
+  function praise(added){
+    var key='sw-praise-'+SESSION.user, used=load(key)||[], last=load(key+'-last');
+    var pool=PRAISE.map(function(_,i){return i}).filter(function(i){return used.indexOf(i)<0&&i!==last});
+    if(!pool.length){used=[];pool=PRAISE.map(function(_,i){return i}).filter(function(i){return i!==last})}
+    var i=pool[Math.floor(Math.random()*pool.length)]; used.push(i); store(key,used); store(key+'-last',i);
+    var co=names(added), m=PRAISE[i];
+    showModal(m[0].replace('{name}',SESSION.name).replace('{co}',co), m[1].replace('{name}',SESSION.name).replace('{co}',co), 'Thank you', null);
+  }
+  var modalNext=null;
+  function showModal(title,body,btn,next){ $('modal-title').textContent=title; $('modal-body').textContent=body; $('modal-ok').textContent=btn; modalNext=next; $('modal').hidden=false; $('modal-ok').focus(); }
+  $('modal-ok').addEventListener('click',function(){ $('modal').hidden=true; var n=modalNext; modalNext=null; if(n) n(); });
+  function commit(){
+    var want=Object.keys(PICK).filter(function(k){return PICK[k]}), have=mine();
+    var add=want.filter(function(id){return have.indexOf(id)<0}), remove=have.filter(function(id){return want.indexOf(id)<0});
+    if(!add.length&&!remove.length){exitMode();toast('No changes to claim.');return}
+    var b=$('claim-btn'); b.disabled=true; b.textContent='Claiming…';
+    api('/claim',{method:'POST',body:{add:add,remove:remove}}).then(function(j){
+      b.disabled=false;
+      if(j._status===401){signOut();return}
+      if(j._status===409){applyClaims(j);(j.taken||[]).forEach(function(id){delete PICK[id]});renderList();updateClaimBtn();
+        toast(names(j.taken||[])+(j.taken&&j.taken.length>1?' were':' was')+' just claimed by someone else.');return}
+      if(j._status!==200){updateClaimBtn();toast('Claiming did not go through. Check your connection and press Claim again.');return}
+      applyClaims(j); exitMode();
+      if(add.length) praise(add); else toast('Released '+names(remove)+'.');
+    }).catch(function(){b.disabled=false;updateClaimBtn();toast('Claiming did not go through. Check your connection and press Claim again.')});
+  }
+  $('claim-btn').addEventListener('click',function(){ MODE?commit():enterMode(); });
+  $('claim-cancel').addEventListener('click',exitMode);
+  function releaseClaim(id){
+    api('/admin/release',{method:'POST',body:{id:id}}).then(function(j){ if(j._status===200){applyClaims(j);toast('Claim released.')} else toast('Release did not go through. Try again.'); });
+  }
+  function setSession(s){
+    SESSION=s; var g=$('gate');
+    if(!s){ g.hidden=false; document.documentElement.classList.add('gated'); $('who').hidden=true; $('menu-out').hidden=true; $('claim-btn').hidden=true; return }
+    g.hidden=true; document.documentElement.classList.remove('gated');
+    $('who').hidden=false; $('who-name').textContent=s.user==='admin'?'Starwell admin':s.name;
+    $('menu-out').hidden=false; $('menu-who').textContent=s.user==='admin'?'Starwell admin':s.name;
+    $('who-i').innerHTML=s.user==='admin'?'<img src="assets/starwell-mark.png" alt="">':esc(s.name.charAt(0));
+    updateClaimBtn(); renderList(); if(CUR) open(CUR,false);
+  }
+  function signOut(){ store('sw-session'); exitMode(); setSession(null); resetGate(); }
+  $('who-out').addEventListener('click',signOut);
+  $('menu-out').addEventListener('click',function(){ $('menu').hidden=true; $('burger').setAttribute('aria-expanded','false'); signOut(); });
+  var pickUser=null;
+  function resetGate(){ pickUser=null; $('gate-pw').hidden=true; $('gate-err').textContent=''; $('gate-pass').value='';
+    [].forEach.call(document.querySelectorAll('.opt'),function(o){o.classList.remove('on')}); }
+  [].forEach.call(document.querySelectorAll('.opt'),function(o){
+    o.addEventListener('click',function(){
+      var u=o.dataset.user;
+      [].forEach.call(document.querySelectorAll('.opt'),function(x){x.classList.toggle('on',x===o)});
+      if(u==='admin'){ var s={user:'admin',name:'Starwell'}; store('sw-session',s); setSession(s); refresh(); return }
+      pickUser=u; $('pw-who').textContent=NAMES[u]; $('gate-user').value=NAMES[u]; $('gate-pw').hidden=false; $('gate-err').textContent=''; $('gate-pass').value=''; $('gate-pass').focus();
+    });
+  });
+  $('gate-pw').addEventListener('submit',function(e){
+    e.preventDefault(); if(!pickUser) return;
+    var go=$('gate-go'); go.disabled=true; go.textContent='Signing in…'; $('gate-err').textContent='';
+    api('/login',{method:'POST',body:{user:pickUser,password:$('gate-pass').value}}).then(function(j){
+      go.disabled=false; go.textContent='Sign in';
+      if(j._status!==200){ $('gate-err').textContent=j.error||'Sign-in did not work. Try again.'; $('gate-pass').select(); return }
+      var s={user:j.user,name:j.name,token:j.token}; store('sw-session',s); applyClaims(j); setSession(s); resetGate();
+      showModal('Welcome, '+j.name+'.','Which companies did you connect with? Tap each one so it glows, then press Claim at the top right.','Choose companies',enterMode);
+    }).catch(function(){ go.disabled=false; go.textContent='Sign in'; $('gate-err').textContent='Could not reach the sign-in service. Check your connection and try again.'; });
+  });
+  setSession(load('sw-session'));
+  refresh();
+  setInterval(function(){ if(!document.hidden&&!MODE) refresh(); },20000);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden&&!MODE) refresh(); });
 
   /* mobile menu */
   var bg=$('burger'),mn=$('menu');
