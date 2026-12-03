@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="assets/starwell-mark.png">
+<title>StarWell HVAC Folders</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: full-screen film hero with three stat cards pinned to its foot, then a cream folder shelf (4-up cards), then the open folder as a 3fr/2fr spread. */
+@font-face{font-family:"Cooper BT W01 Light";src:url("assets/cooper-light.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Cooper BT W01 Medium";src:url("assets/cooper-medium.woff2") format("woff2");font-display:swap}
+:root{
+  --green:#08150C; --green-hover:#1a2e1f; --cream:#FDF5EB; --beige:#EBE4DC; --inner:#F4F1EC;
+  --white:#ffffff; --stone-200:#e7e5e4; --stone-300:#d6d3d1; --stone-500:#78716c; --stone-600:#57534e; --stone-700:#44403c; --stone-800:#292524;
+  --rust:#C46B2D; --olive:#7A8C3E; --sage:#A8B87A; --taupe:#B8AFA4; --emerald:#10b981; --emerald-ink:#047857; --emerald-bg:#d1fae5; --red-ink:#b91c1c; --red-bg:#fee2e2;
+  --bar:#d1d5db; --bar-soft:#e5e7eb; --orange:#f97316;
+  --cooper:"Cooper BT W01 Light",Georgia,serif; --cooper-m:"Cooper BT W01 Medium","Cooper BT W01 Light",Georgia,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --gx:max(20px,env(safe-area-inset-left,0px)); --gxr:max(20px,env(safe-area-inset-right,0px));
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--cream);color:var(--stone-800);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+.cooper{font-family:var(--cooper);font-weight:400}
+.cooper-m{font-family:var(--cooper-m);font-weight:500}
+.wrap{padding-left:var(--gx);padding-right:var(--gxr)}
+@media(min-width:640px){:root{--gx:max(40px,env(safe-area-inset-left,0px));--gxr:max(40px,env(safe-area-inset-right,0px))}}
+
+/* FadeUp */
+.fu{opacity:0;transform:translateY(24px);filter:blur(8px);transition:opacity .7s cubic-bezier(.25,.1,.25,1),transform .7s cubic-bezier(.25,.1,.25,1),filter .7s cubic-bezier(.25,.1,.25,1);transition-delay:var(--d,0s)}
+.fu.in{opacity:1;transform:none;filter:none}
+.nojs .fu{opacity:1;transform:none;filter:none}
+@media(prefers-reduced-motion:reduce){.fu{opacity:1;transform:none;filter:none;transition:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;font-size:14px;font-weight:500;padding:10px 20px;border:1px solid transparent;text-decoration:none;transition:background .2s,color .2s}
+.btn-dark{background:var(--green);color:var(--white)}
+.btn-dark:hover{background:var(--green-hover)}
+.btn-light{background:rgba(255,255,255,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-color:var(--stone-200);color:var(--stone-800)}
+.btn-light:hover{background:var(--white)}
+.btn svg{width:14px;height:14px;flex:none}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:var(--white);display:flex;flex-direction:column}
+.hero-bg{position:absolute;inset:0;transform:scale(1.08);transform-origin:center}
+.hero-bg video{width:100%;height:100%;object-fit:cover;display:block}
+.hero>*:not(.hero-bg){position:relative;z-index:1}
+.nav{display:flex;align-items:center;justify-content:space-between;padding-block:20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--green)}
+.brand-mark{width:34px;height:34px;border-radius:9px;background:var(--green);display:grid;place-items:center;flex:none}
+.brand-mark img{width:24px;height:24px;display:block}
+.brand-name{font-family:var(--cooper);font-size:22px;letter-spacing:-.02em}
+.nav-links{display:none;gap:32px}
+.nav-links a{position:relative;font-size:14px;color:var(--stone-700);text-decoration:none}
+.nav-links a:hover{color:var(--green)}
+.nav-links a.on{font-weight:500;color:var(--green)}
+.nav-links a.on::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;border-radius:99px;background:var(--green)}
+.nav-cta{display:none}
+.burger{background:none;border:0;padding:6px;color:var(--green);display:grid;place-items:center}
+.burger svg{width:22px;height:22px}
+.menu{position:absolute;left:0;right:0;top:74px;z-index:5;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 25px rgba(8,21,12,.12);padding-block:16px;display:flex;flex-direction:column;gap:14px}
+.menu a:not(.btn){font-size:14px;color:var(--stone-700);text-decoration:none}
+@media(min-width:768px){.nav-links{display:flex}.nav-cta{display:inline-flex}.burger,.menu{display:none!important}}
+@media(min-width:640px){.brand-name{font-size:24px}}
+.hero-main{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.hero-copy{display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:32px}
+.hero h1{margin:0;font-family:var(--cooper);font-weight:400;font-size:2.2rem;line-height:1.12;letter-spacing:-.02em;color:var(--green);max-width:64rem;text-wrap:balance}
+.hero-sub{margin:16px 0 0;font-size:14px;color:var(--stone-600);max-width:26rem;line-height:1.625}
+.hero-btns{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+@media(min-width:640px){.hero-copy{padding-block:56px}.hero h1{font-size:3rem}.hero-sub{font-size:16px;max-width:30rem;margin-top:20px}.hero-btns{flex-direction:row}}
+@media(min-width:768px){.hero h1{font-size:3.75rem}}
+@media(min-width:1024px){.hero h1{font-size:4.5rem}}
+.cards{display:flex;align-items:flex-end;justify-content:center;gap:8px}
+.card{background:rgba(255,255,255,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:16px 16px 0 0;padding:16px;box-shadow:0 10px 30px rgba(8,21,12,.10);width:100%;max-width:19rem;min-width:0}
+.card.side{display:none;max-width:16rem}
+@media(min-width:640px){.cards{gap:16px}.card.side{display:block}}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.card-title{font-size:13px;font-weight:600;color:var(--stone-800)}
+.pill{font-size:11px;padding:3px 9px;border-radius:99px;background:var(--inner);color:var(--stone-600);white-space:nowrap}
+.badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.b-green{background:var(--emerald-bg);color:var(--emerald-ink)}
+.b-red{background:var(--red-bg);color:var(--red-ink)}
+.b-stone{background:var(--inner);color:var(--stone-600)}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat b{display:block;font-size:20px;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums;line-height:1.1}
+.stat span{font-size:11px;color:var(--stone-500)}
+.bars{display:flex;align-items:flex-end;gap:5px;height:64px}
+.bars i{flex:1;border-radius:4px 4px 0 0;background:var(--bar);min-width:0}
+.bars.soft i{background:var(--bar-soft)}
+.bars i.hot{background:var(--orange)}
+.bars i.dark{background:var(--green)}
+.bars i.off{background:repeating-linear-gradient(135deg,var(--bar-soft) 0 3px,var(--white) 3px 6px);outline:1px dashed var(--stone-300);outline-offset:-1px}
+.axis{display:flex;gap:5px;margin-top:6px}
+.axis span{flex:1;font-size:9px;color:var(--stone-500);text-align:center;overflow:hidden;white-space:nowrap;min-width:0}
+.card-note{margin:8px 0 0;font-size:11px;color:var(--stone-500);line-height:1.4}
+
+/* SECTIONS */
+.sec{background:var(--cream);padding-block:56px}
+@media(min-width:640px){.sec{padding-block:80px}}
+@media(min-width:1024px){.sec .wrap{padding-left:max(80px,env(safe-area-inset-left,0px));padding-right:max(80px,env(safe-area-inset-right,0px))}}
+.inner{max-width:80rem;margin:0 auto}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.sec-head h2{margin:0;font-family:var(--cooper-m);font-weight:500;font-size:1.5rem;line-height:1.375;color:var(--green);text-wrap:balance}
+.sec-head p{margin:6px 0 0;font-size:14px;color:var(--stone-600);max-width:34rem}
+@media(min-width:640px){.sec-head h2{font-size:1.875rem}}
+@media(min-width:768px){.sec-head h2{font-size:2.25rem}}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:520px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(4,1fr)}}
+.folder{position:relative;display:block;width:100%;max-width:100%;aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:0;padding:0;text-align:left;background:var(--beige);color:var(--white)}
+.folder img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s cubic-bezier(.25,.1,.25,1)}
+.folder:hover img{transform:scale(1.04)}
+.folder::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,21,12,.96),rgba(8,21,12,.9) 26%,rgba(8,21,12,.2) 58%,rgba(8,21,12,.45))}
+.folder.sel{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--green)}
+.f-top,.f-bot{position:absolute;left:20px;right:20px;z-index:1}
+.f-top{top:18px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500}
+.f-top svg{width:16px;height:16px;flex:none}
+.f-bot{bottom:18px}
+.f-name{font-family:var(--cooper);font-size:1.4rem;line-height:1.15;letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance}
+.f-meta{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--white);display:inline-flex;align-items:center;gap:5px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--emerald)}
+.dot.wait{background:var(--taupe)}
+
+/* OPEN FOLDER */
+.open{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
+@media(min-width:768px){.open{grid-template-columns:3fr 2fr;gap:64px}}
+.open>*{min-width:0}
+.eyebrow{font-family:var(--cooper-m);font-size:1.5rem;color:var(--green);margin:0 0 24px;line-height:1.375}
+@media(min-width:640px){.eyebrow{font-size:1.875rem;margin-bottom:32px}}
+.co{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.co-tile{width:28px;height:28px;border-radius:6px;background:var(--green);color:var(--white);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.co-town{font-size:14px;font-weight:600;color:var(--stone-800)}
+.open h3{margin:0 0 22px;font-family:var(--cooper);font-weight:400;font-size:1.9rem;line-height:1.15;letter-spacing:-.015em;color:var(--green);text-wrap:balance}
+@media(min-width:768px){.open h3{font-size:2.5rem}}
+.rows{display:flex;flex-direction:column;gap:12px;margin-bottom:22px}
+.row{background:var(--white);border:1px solid var(--stone-200);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.row.empty{background:var(--inner);border-style:dashed;border-color:var(--stone-300)}
+.row-label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--stone-700)}
+.row-label svg{width:16px;height:16px;flex:none}
+.row-url{font-size:15px;color:var(--green);word-break:break-all;text-decoration:underline;text-decoration-color:var(--stone-300);text-underline-offset:3px}
+.row-url:hover{text-decoration-color:var(--green)}
+.row-msg{font-size:14px;color:var(--stone-600);margin:0}
+.row-acts{display:flex;gap:8px;flex-wrap:wrap}
+.row-acts .btn{padding:8px 14px;font-size:13px}
+.small{font-size:12px;color:var(--stone-500);margin:0}
+.small a{color:var(--stone-700)}
+.shot{width:100%;max-width:24rem;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:var(--beige);justify-self:center}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.foot{padding-block:28px;border-top:1px solid var(--stone-200);font-size:12px;color:var(--stone-500);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--green);color:var(--white);font-size:13px;font-weight:500;padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+
+</head>
+<body>
+<div class="nojs" id="root">
+<section class="hero" id="overview">
+  <div class="hero-bg"><video src="assets/hero-loop.mp4" poster="assets/hero-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video></div>
+
+  <header class="nav wrap fu" data-now>
+    <a class="brand" href="#overview" aria-label="StarWell">
+      <span class="brand-mark"><img src="assets/starwell-mark.png" alt=""></span>
+      <span class="brand-name">StarWell</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#overview" class="on">Overview</a>
+      <a href="#folders">Folders</a>
+      <a href="#open-folder">Open folder</a>
+    </nav>
+    <a class="btn btn-dark nav-cta" href="#folders">Open folders</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <div class="menu wrap" id="menu" hidden>
+      <a href="#overview">Overview</a><a href="#folders">Folders</a><a href="#open-folder">Open folder</a>
+      <a class="btn btn-dark" href="#folders">Open folders</a>
+    </div>
+  </header>
+
+  <div class="hero-main">
+    <div class="hero-copy wrap">
+      <h1 class="fu" data-now style="--d:.1s">Every HVAC site we built, filed in one calm place</h1>
+      <p class="hero-sub fu" data-now style="--d:.25s">Eight Connecticut heating and cooling companies, one folder each. Open a folder for its updated website link and its voice agent.</p>
+      <div class="hero-btns fu" data-now style="--d:.4s">
+        <button class="btn btn-light" id="copy-all" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          Copy all site links
+        </button>
+        <a class="btn btn-dark" href="#folders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          Open the folders
+        </a>
+      </div>
+    </div>
+
+    <div class="cards wrap">
+      <div class="card side fu" data-now style="--d:.55s">
+        <div class="card-head"><span class="card-title">Websites</span><span class="pill">By company</span></div>
+        <div class="badges"><span class="badge b-green">7 live</span><span class="badge b-stone">1 on this Mac only</span></div>
+        <div class="bars" id="bars-sites" role="img" aria-label="Seven of eight sites have a live link. Masters is built on this Mac only."></div>
+        <div class="axis" id="axis-sites"></div>
+      </div>
+      <div class="card fu" data-now style="--d:.65s">
+        <div class="card-head"><span class="card-title">Folders</span><span class="pill">3 Dec 2026</span></div>
+        <div class="stats">
+          <div class="stat"><b>8</b><span>Companies</span></div>
+          <div class="stat"><b>7</b><span>Site links</span></div>
+          <div class="stat"><b>0</b><span>Voice links</span></div>
+        </div>
+        <div class="bars" id="bars-towns" role="img" aria-label="Companies by town: Trumbull 3, and one each in West Haven, Norwich, Niantic, New Britain and Wallingford."></div>
+        <div class="axis" id="axis-towns"></div>
+        <p class="card-note">Companies by town. Trumbull has three.</p>
+      </div>
+      <div class="card side fu" data-now style="--d:.75s">
+        <div class="card-head"><span class="card-title">Voice agents</span><span class="pill">By company</span></div>
+        <div class="badges"><span class="badge b-red">0 of 8 linked</span></div>
+        <div class="bars soft" id="bars-voice" role="img" aria-label="No voice agent links are saved yet for any of the eight companies."></div>
+        <div class="axis" id="axis-voice"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="folders">
+  <div class="wrap"><div class="inner">
+    <div class="sec-head">
+      <div class="fu">
+        <h2>One folder for every company</h2>
+        <p>Pick a company. Its folder opens below with the links.</p>
+      </div>
+      <button class="btn btn-dark fu" style="--d:.1s" id="copy-all-2" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        Copy all site links
+      </button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div></div>
+</section>
+
+<section class="sec" id="open-folder" style="padding-top:0">
+  <div class="wrap"><div class="inner">
+    <div class="open">
+      <div>
+        <p class="eyebrow fu">Open folder</p>
+        <div class="co fu" style="--d:.1s"><span class="co-tile" id="o-tile"></span><span class="co-town" id="o-town"></span></div>
+        <h3 class="fu" style="--d:.2s" id="o-name"></h3>
+        <div class="rows fu" style="--d:.3s" id="o-rows"></div>
+        <p class="small fu" style="--d:.4s" id="o-small"></p>
+      </div>
+      <div class="shot fu" style="--d:.15s"><img id="o-img" alt=""></div>
+    </div>
+    <div class="foot" style="margin-top:56px">
+      <span>StarWell HVAC website studio</span>
+      <span>Site links are hidden test copies, not listed on Google.</span>
+    </div>
+  </div></div>
+</section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+(function(){
+  var G='https://vastlyresilient.github.io/';
+  var CO=[
+    {id:'wtech22',name:'wtech22 Heating and Cooling',short:'wtech22',town:'Trumbull, CT',site:G+'wtech22-website/',old:'https://www.wtech22.com',voice:null,voiceNote:'Hope, the 24/7 phone receptionist, is built for wtech22. Her link is not saved in the project yet.'},
+    {id:'cisco',name:'Cisco Heating & Cooling Pros',short:'Cisco',town:'West Haven, CT',site:G+'cisco-website/',old:'https://www.ciscoheatingandcoolingpros.com',voice:null},
+    {id:'active-air',name:'Active Air LLC',short:'Active Air',town:'Trumbull, CT',site:G+'active-air-website/',old:'https://www.activeairllc.com',voice:null},
+    {id:'essential-air',name:'Essential Air Systems',short:'Essential',town:'Trumbull, CT',site:G+'essential-air-systems-preview/',old:'https://www.essentialairsystems.net',voice:null},
+    {id:'hvac-restorations',name:'HVAC Restorations LLC',short:'Restorations',town:'Norwich, CT',site:G+'hvac-restorations-website/',old:null,voice:null},
+    {id:'irie',name:'Irie Energy Heating & Cooling',short:'Irie',town:'Niantic, CT',site:G+'irie-website/',old:'https://www.irieenergyhvac.com',voice:null},
+    {id:'newera',name:'NewEra Mechanical LLC',short:'NewEra',town:'New Britain, CT',site:G+'newera-website/',old:'https://www.neweramechanicalct.com',voice:null},
+    {id:'masters',name:'Masters Heating & Air Conditioning',short:'Masters',town:'Wallingford, CT',site:null,old:'https://www.mastersheatingandair.com',voice:null}
+  ];
+  var I={
+    folder:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+    globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+    phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+    out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>',
+    copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>'
+  };
+  var $=function(id){return document.getElementById(id)};
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var toastT;
+  function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},2200)}
+  function copy(text,msg){
+    function fallback(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();toast(ok?msg:'Copy did not work here. Select the link and copy it.')}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast(msg)},fallback)}else fallback();
+  }
+  function copyAll(){
+    var lines=CO.map(function(c){return c.name+': '+(c.site||'no live link yet')});
+    copy(lines.join('\n'),'Copied 7 site links');
+  }
+
+  /* hero charts */
+  function bars(el,ax,items){
+    $(el).innerHTML=items.map(function(b){return '<i class="'+(b.c||'')+'" style="height:'+b.h+'%"></i>'}).join('');
+    $(ax).innerHTML=items.map(function(b){return '<span>'+esc(b.l)+'</span>'}).join('');
+  }
+  bars('bars-sites','axis-sites',CO.map(function(c){return {h:c.site?100:100,c:c.site?'dark':'off',l:c.short.slice(0,3)}}));
+  var towns={};CO.forEach(function(c){var t=c.town.replace(', CT','');towns[t]=(towns[t]||0)+1});
+  bars('bars-towns','axis-towns',Object.keys(towns).map(function(t){return {h:towns[t]/3*100,c:towns[t]===3?'hot':'',l:t.replace('New ','N. ').replace('West ','W. ')}}));
+  bars('bars-voice','axis-voice',CO.map(function(c){return {h:100,c:c.voice?'dark':'off',l:c.short.slice(0,3)}}));
+
+  /* folder grid */
+  $('grid').innerHTML=CO.map(function(c,i){
+    return '<button type="button" class="folder fu" style="--d:'+(0.05+(i%4)*0.1)+'s" data-id="'+c.id+'" aria-label="Open the '+esc(c.name)+' folder">'+
+      '<img src="assets/'+c.id+'.jpg" alt="">'+
+      '<span class="f-top">'+I.folder+'<span>'+esc(c.town)+'</span></span>'+
+      '<span class="f-bot"><span class="f-name" style="display:block">'+esc(c.name)+'</span>'+
+      '<span class="f-meta"><span class="chip"><span class="dot'+(c.site?'':' wait')+'"></span>'+(c.site?'Site live':'Site not published')+'</span>'+
+      '<span class="chip"><span class="dot'+(c.voice?'':' wait')+'"></span>'+(c.voice?'Voice agent':'Voice link needed')+'</span></span></span></button>';
+  }).join('');
+
+  function open(id,scroll){
+    var c=CO.filter(function(x){return x.id===id})[0]||CO[0];
+    [].forEach.call(document.querySelectorAll('.folder'),function(b){b.classList.toggle('sel',b.dataset.id===c.id)});
+    $('o-tile').textContent=c.name.charAt(0).toUpperCase();
+    $('o-town').textContent=c.town;
+    $('o-name').textContent=c.name;
+    $('o-img').src='assets/'+c.id+'.jpg';
+    $('o-img').alt='First screen of the new '+c.name+' website';
+    var site=c.site?
+      '<div class="row"><span class="row-label">'+I.globe+'Updated website</span><a class="row-url" href="'+c.site+'" target="_blank" rel="noopener">'+esc(c.site.replace('https://',''))+'</a>'+
+      '<div class="row-acts"><a class="btn btn-dark" href="'+c.site+'" target="_blank" rel="noopener">'+I.out+'Open website</a><button type="button" class="btn btn-light" data-copy="'+c.site+'">'+I.copy+'Copy link</button></div></div>':
+      '<div class="row empty"><span class="row-label">'+I.globe+'Updated website</span><p class="row-msg">The new site is finished on this Mac but has never been published, so there is no link to share yet.</p></div>';
+    var voice=c.voice?
+      '<div class="row"><span class="row-label">'+I.phone+'Voice agent</span><a class="row-url" href="'+c.voice+'" target="_blank" rel="noopener">'+esc(c.voice.replace('https://',''))+'</a>'+
+      '<div class="row-acts"><a class="btn btn-dark" href="'+c.voice+'" target="_blank" rel="noopener">'+I.out+'Open voice agent</a><button type="button" class="btn btn-light" data-copy="'+c.voice+'">'+I.copy+'Copy link</button></div></div>':
+      '<div class="row empty"><span class="row-label">'+I.phone+'Voice agent</span><p class="row-msg">'+esc(c.voiceNote||'No voice agent link is saved for this company yet.')+' Send the link to Claude and it goes here.</p></div>';
+    $('o-rows').innerHTML=site+voice;
+    $('o-small').innerHTML=c.old?'Their current site, for comparison: <a href="'+c.old+'" target="_blank" rel="noopener">'+esc(c.old.replace('https://www.',''))+'</a>':'This company had no working website before this build.';
+    if(scroll){$('open-folder').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+  }
+  document.addEventListener('click',function(e){
+    var f=e.target.closest('.folder');
+    if(f){open(f.dataset.id,true);try{history.replaceState(null,'','#'+f.dataset.id)}catch(_){}return}
+    var cp=e.target.closest('[data-copy]');
+    if(cp){copy(cp.dataset.copy,'Link copied')}
+  });
+  $('copy-all').addEventListener('click',copyAll);
+  $('copy-all-2').addEventListener('click',copyAll);
+  var h=(location.hash||'').slice(1);
+  var known=CO.some(function(c){return c.id===h});
+  open(known?h:CO[0].id,false);
+  window.addEventListener('hashchange',function(){var x=location.hash.slice(1);if(CO.some(function(c){return c.id===x}))open(x,true)});
+
+  /* mobile menu */
+  var bg=$('burger'),mn=$('menu');
+  bg.addEventListener('click',function(){mn.hidden=!mn.hidden;bg.setAttribute('aria-expanded',String(!mn.hidden))});
+  mn.addEventListener('click',function(e){if(e.target.closest('a')){mn.hidden=true;bg.setAttribute('aria-expanded','false')}});
+
+  /* FadeUp */
+  var root=$('root');root.classList.remove('nojs');
+  [].forEach.call(document.querySelectorAll('.fu[data-now]'),function(el){requestAnimationFrame(function(){el.classList.add('in')})});
+  var rest=document.querySelectorAll('.fu:not([data-now])');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -60px 0px'});
+    [].forEach.call(rest,function(el){io.observe(el)});
+    setTimeout(function(){[].forEach.call(rest,function(el){el.classList.add('in')})},4000);
+  }else{[].forEach.call(rest,function(el){el.classList.add('in')})}
+  if(known){setTimeout(function(){open(h,true)},300)}
+})();
+</script>
+</body>
+</html>
