@@ -390,15 +390,15 @@ html.gated,html.gated body{overflow:hidden}
     <div class="cards wrap">
       <div class="card side fu" data-now style="--d:.55s">
         <div class="card-head"><span class="card-title">Websites</span><span class="pill">By company</span></div>
-        <div class="badges"><span class="badge b-green">7 live</span><span class="badge b-stone">2 not live yet</span></div>
-        <div class="bars" id="bars-sites" role="img" aria-label="Seven of nine sites have a live link. Masters is built on this Mac only and MVP is still in design."></div>
+        <div class="badges"><span class="badge b-green">8 live</span><span class="badge b-stone">1 not live yet</span></div>
+        <div class="bars" id="bars-sites" role="img" aria-label="Eight of nine sites have a live link. MVP is still in design."></div>
         <div class="axis" id="axis-sites"></div>
       </div>
       <div class="card fu" data-now style="--d:.65s">
         <div class="card-head"><span class="card-title">Folders</span><span class="pill">3 Dec 2026</span></div>
         <div class="stats">
           <div class="stat"><b>9</b><span>Companies</span></div>
-          <div class="stat"><b>7</b><span>Site links</span></div>
+          <div class="stat"><b>8</b><span>Site links</span></div>
           <div class="stat"><b>7</b><span>Voice links</span></div>
         </div>
         <div class="bars" id="bars-towns" role="img" aria-label="Companies by town: Trumbull 4, and one each in West Haven, Norwich, Niantic, New Britain and Wallingford."></div>
@@ -492,7 +492,7 @@ html.gated,html.gated body{overflow:hidden}
     {id:'irie',owner:'Ryan Corbo',role:'Owner',name:'Irie Energy Heating & Cooling',short:'Irie',town:'Niantic, CT',site:G+'irie-website/',old:'https://www.irieenergyhvac.com',voice:'https://irie-energy-hope.netlify.app'},
     {id:'newera',owner:'Steven Daniels',role:'Owner',name:'NewEra Mechanical LLC',short:'NewEra',town:'New Britain, CT',site:G+'newera-website/',old:'https://www.neweramechanicalct.com',voice:'https://new-era-mechanical-hope.netlify.app'},
     {id:'mvp-plumbing',owner:'Matt Villegas',role:'Owner',name:'MVP Plumbing & Heating',short:'MVP',town:'Trumbull, CT',site:null,siteNote:'The new site is still being designed. A reference mock-up is waiting for your pick, so there is no link to share yet.',old:'https://mvpplumb.com',voice:'https://mvp-plumbing-hope.netlify.app'},
-    {id:'masters',owner:'Thomas Dunkin',role:'President',name:'Masters Heating & Air Conditioning',short:'Masters',town:'Wallingford, CT',site:null,old:'https://www.mastersheatingandair.com',voice:null}
+    {id:'masters',owner:'Thomas Dunkin',role:'President',name:'Masters Heating & Air Conditioning',short:'Masters',town:'Wallingford, CT',site:G+'masters-website/',old:'https://www.mastersheatingandair.com',voice:null}
   ];
   CO.sort(function(a,b){return a.name.toLowerCase().localeCompare(b.name.toLowerCase())});
   var I={
@@ -603,13 +603,13 @@ html.gated,html.gated body{overflow:hidden}
         lead:'Irie already publishes tune-up prices, which most competitors hide. The new site surfaces them, so the email sells that as a reason callers book faster.',
         fit:'Google shows him closed by 4 PM on weekdays and all weekend. The voice agent picks up those calls instead of sending them to a competitor.',
         check:['He prefers call or text. Confirm email is the right channel for this follow-up.','Confirm Thursday or Friday works for you.']}},
-    'masters':{to:'office@mastersheatingandair.com',ready:false,
+    'masters':{to:'office@mastersheatingandair.com',ready:true,
       subject:'Thomas, a new Masters website built for the next 50 years',
-      body:'Hi Thomas,\n\nThanks for taking my call. Serving Wallingford since 1972 is something very few companies can say, and it tells me your customers keep coming back.\n\n**1. Your new website:** [link not published yet]\n- **Easier to find:** Google and AI assistants like ChatGPT can clearly see what you do and where.\n- **Built to get the call:** Call and Book buttons on every screen, with your 24/7 service easy to see.\n- **Clear on a phone:** each service has its own simple page.\n\nIt is ready to go live, there is nothing for you to set up, and it is yours to keep either way, at no cost. If anything doesn’t feel right, tell me and I’ll adjust it.\n\n'+CLOSE,
+      body:'Hi Thomas,\n\nThanks for taking my call. Serving Wallingford since 1972 is something very few companies can say, and it tells me your customers keep coming back.\n\n**1. Your new website:** https://vastlyresilient.github.io/masters-website/\n- **Easier to find:** Google and AI assistants like ChatGPT can clearly see what you do and where.\n- **Built to get the call:** Call and Book buttons on every screen, with your 24/7 service easy to see.\n- **Clear on a phone:** each service has its own simple page.\n\nIt is ready now, there is nothing for you to set up, and it is yours to keep either way, at no cost. If anything doesn’t feel right, tell me and I’ll adjust it.\n\n'+CLOSE,
       why:{open:'Masters’ strongest story is longevity, so the compliment is about decades of loyal customers rather than reviews (Google shows only 6).',
         lead:'With few reviews to show, the website pitch leans on being found and easy to call, not on ratings.',
         fit:'Masters already advertises 24/7 service. The email makes sure the new site shows it, since emergency calls are where a 24/7 shop wins.',
-        check:['Not ready to send: the website is not published, so there is no link yet.','No voice agent exists for Masters yet. Add a second item once it does.','"Since 1972" is the company’s own claim. Two email addresses are in use; confirm which one.']}},
+        check:['No voice agent exists for Masters yet. Add a second item once it does.','"Since 1972" is the company’s own claim. Two email addresses are in use; confirm which one.']}},
     'mvp-plumbing':{to:'info@mvpplumb.com',ready:true,
       subject:'Matt, a phone agent that books MVP jobs while your crew works',
       body:'Hi Matt,\n\nThanks for taking my call. A 5.0 rating from 121 Google reviews over 14 years in business shows how well you look after homeowners around Fairfield County.\n\n**1. Your voice agent:** https://mvp-plumbing-hope.netlify.app\n- **Answers every call, 24/7:** after hours and while your crew is on a job.\n- **Books the visit:** on the same call, then sends you the details.\n- **Handles emergencies:** flags no-heat and urgent leak calls and gives gas and carbon monoxide callers safety steps right away.\n\n**2. Your new website:** in progress. I’ll send the link as soon as it is ready for you to review.\n\nThe voice agent is ready now, there is nothing for you to set up, and it is yours to keep either way, at no cost. If anything doesn’t feel right, tell me and I’ll adjust it.\n\nCould we take 15 minutes Thursday or Friday so I can walk you through it?\n\nKind regards,\nDan Rivera\nStarwell SI',
