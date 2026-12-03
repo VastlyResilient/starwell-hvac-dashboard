@@ -241,6 +241,7 @@ html.gated,html.gated body{overflow:hidden}
 .row-label svg{width:16px;height:16px;flex:none}
 .row-url{font-size:15px;color:var(--green);word-break:break-all;text-decoration:underline;text-decoration-color:var(--stone-300);text-underline-offset:3px}
 .row-url:hover{text-decoration-color:var(--green)}
+.row-name{margin:0;font-size:18px;font-weight:600;color:var(--green)}
 .row-msg{font-size:14px;color:var(--stone-600);margin:0}
 .row-acts{display:flex;gap:8px;flex-wrap:wrap}
 .row-acts .btn{padding:8px 14px;font-size:13px}
@@ -479,8 +480,8 @@ html.gated,html.gated body{overflow:hidden}
       '<div class="row empty"><span class="row-label">'+I.phone+'Voice agent</span><p class="row-msg">'+esc(c.voiceNote||'No voice agent link is saved for this company yet.')+' Send the link to Claude and it goes here.</p></div>';
     var cl=CLAIMS[c.id], when=cl?new Date(cl.at).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
     var claimRow=cl?
-      '<div class="row"><span class="row-label">'+I.flag+'Claim</span><p class="row-msg">Claimed by <b>'+esc(cl.name)+'</b> on '+esc(when)+'.</p>'+(SESSION&&SESSION.user==='admin'?'<div class="row-acts"><button type="button" class="btn btn-ghost" data-release="'+c.id+'">Release claim</button></div>':'')+histFor(c.id)+'</div>':
-      '<div class="row empty"><span class="row-label">'+I.flag+'Claim</span><p class="row-msg">Nobody has claimed this company yet.</p>'+histFor(c.id)+'</div>';
+      '<div class="row"><span class="row-label">'+I.flag+'Claim</span><p class="row-name">'+esc(cl.name)+'</p>'+(SESSION&&SESSION.user==='admin'?'<div class="row-acts"><button type="button" class="btn btn-ghost" data-release="'+c.id+'">Release claim</button></div>':'')+histFor(c.id)+'</div>':
+      '<div class="row empty"><span class="row-label">'+I.flag+'Claim</span><p class="row-msg">Nobody has claimed this company yet.</p>'+(SESSION&&SESSION.user!=='admin'?'<div class="row-acts"><button type="button" class="btn btn-dark" data-claim-one="'+c.id+'">'+I.flag+'Claim</button></div>':'')+histFor(c.id)+'</div>';
     $('o-rows').innerHTML=claimRow+site+voice;
     $('o-small').innerHTML=c.old?'Their current site, for comparison: <a href="'+c.old+'" target="_blank" rel="noopener">'+esc(c.old.replace('https://www.',''))+'</a>':'This company had no working website before this build.';
     if(scroll){$('open-folder').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
@@ -494,6 +495,8 @@ html.gated,html.gated body{overflow:hidden}
       var nb=document.querySelector('.folder-btn[data-id="'+id+'"]'); if(nb) nb.focus({preventScroll:true});
       return;
     }
+    var co1=e.target.closest('[data-claim-one]');
+    if(co1){claimOne(co1.dataset.claimOne,co1);return}
     var rl=e.target.closest('[data-release]');
     if(rl){releaseClaim(rl.dataset.release);return}
     if(f){open(f.dataset.id,true);try{history.replaceState(null,'','#'+f.dataset.id)}catch(_){}return}
@@ -646,6 +649,16 @@ html.gated,html.gated body{overflow:hidden}
   }
   $('claim-btn').addEventListener('click',function(){ MODE?commit():enterMode(); });
   $('claim-cancel').addEventListener('click',exitMode);
+  function claimOne(id,btn){
+    if(!SESSION||SESSION.user==='admin') return;
+    btn.disabled=true; btn.textContent='Claiming\u2026';
+    api('/claim',{method:'POST',body:{add:[id],remove:[]}}).then(function(j){
+      if(j._status===401){signOut();return}
+      if(j._status===409){applyClaims(j);toast(names([id])+' was just claimed by '+((CLAIMS[id]&&CLAIMS[id].name)||'someone else')+'.');return}
+      if(j._status!==200){btn.disabled=false;btn.innerHTML=I.flag+'Claim';toast('Claiming did not go through. Check your connection and try again.');return}
+      applyClaims(j); praise([id]);
+    }).catch(function(){btn.disabled=false;btn.innerHTML=I.flag+'Claim';toast('Claiming did not go through. Check your connection and try again.')});
+  }
   function releaseClaim(id){
     api('/admin/release',{method:'POST',body:{id:id}}).then(function(j){ if(j._status===200){applyClaims(j);toast('Claim released.')} else toast('Release did not go through. Try again.'); });
   }
