@@ -254,15 +254,30 @@ html.gated,html.gated body{overflow:hidden}
 .gm-all:hover{background:#f1f3f4}
 .gm-all svg{width:15px;height:15px}
 .gm-wc{margin-left:auto;font-size:12px;color:#5e5e5e;font-variant-numeric:tabular-nums}
-.why{background:var(--white);border:1px solid var(--stone-200);border-radius:16px;padding:22px;min-width:0}
-.why-k{margin:0 0 8px;font-family:var(--cooper-m);font-size:1.25rem;line-height:1.3;color:var(--green)}
-.why-intro{margin:0 0 18px;font-size:14px;line-height:1.6;color:var(--stone-600)}
-.why-list{margin:0}
-.why-list dt{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--stone-500)}
-.why-list dd{margin:4px 0 16px;font-size:14px;line-height:1.6;color:var(--stone-700)}
-.why-check{background:var(--inner);border-radius:12px;padding:14px 16px}
-.why-check p{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--stone-800)}
-.why-check ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.5;color:var(--stone-700)}
+.why{position:relative;overflow:hidden;background:var(--green);color:#f3ece2;border-radius:20px;padding:26px 24px 22px;min-width:0;box-shadow:0 18px 50px rgba(8,21,12,.18)}
+.why::before{content:"";position:absolute;inset:-40% -30% auto auto;width:320px;height:320px;border-radius:50%;background:radial-gradient(closest-side,rgba(16,185,129,.22),transparent);pointer-events:none}
+.why-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6ee7b7}
+.why-eyebrow svg{width:14px;height:14px}
+.why-k{position:relative;margin:10px 0 6px;font-family:var(--cooper);font-weight:400;font-size:1.6rem;line-height:1.15;letter-spacing:-.01em;color:#fff;text-wrap:balance}
+.why-intro{position:relative;margin:0 0 22px;font-size:13.5px;line-height:1.6;color:rgba(243,236,226,.68)}
+.why-pts{position:relative;list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:2px}
+.why-pts li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid rgba(243,236,226,.1)}
+.why-pts li:first-child{border-top:0;padding-top:0}
+.why-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(110,231,183,.12);color:#6ee7b7}
+.why-ic svg{width:17px;height:17px}
+.why-pts b{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff;margin:1px 0 5px}
+.why-pts p{margin:0;font-size:14px;line-height:1.6;color:rgba(243,236,226,.82)}
+.why-check{position:relative;background:rgba(243,236,226,.06);border:1px solid rgba(243,236,226,.1);border-radius:14px;padding:14px 14px 10px}
+.why-ck-h{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.why-ck-h span{font-size:11px;letter-spacing:0;color:rgba(243,236,226,.6);font-variant-numeric:tabular-nums}
+.why-check ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.ck{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:7px 6px;font:inherit;font-size:13.5px;line-height:1.5;color:rgba(243,236,226,.88)}
+.ck:hover{background:rgba(243,236,226,.06)}
+.ck-box{width:18px;height:18px;margin-top:1px;border-radius:6px;border:1.5px solid rgba(243,236,226,.4);display:grid;place-items:center;color:transparent;transition:background .2s,border-color .2s}
+.ck-box svg{width:12px;height:12px}
+.ck[aria-pressed="true"] .ck-box{background:#10b981;border-color:#10b981;color:#08150C}
+.ck[aria-pressed="true"] .ck-t{color:rgba(243,236,226,.45);text-decoration:line-through;text-decoration-color:rgba(243,236,226,.35)}
+.why-check.done .why-ck-h span{color:#6ee7b7}
 
 
 .gm-confirm{display:inline-flex;align-items:center;gap:4px;flex:none;font-size:12px;font-weight:600;color:#8a5300;background:#fef3e0;border:1px solid #f6d7a7;border-radius:99px;padding:3px 9px 3px 7px}
@@ -646,12 +661,18 @@ html.gated,html.gated body{overflow:hidden}
     $('gm-copy-body').onclick=function(){copyRich(bodyHtml(e.body),bodyText(e.body),'Email body copied')};
     $('gm-copy-all').onclick=function(){copyRich('<div><b>Subject:</b> '+esc(e.subject)+'</div><br>'+bodyHtml(e.body),'Subject: '+e.subject+'\n\n'+bodyText(e.body),'Subject and body copied')};
     var w=e.why;
-    $('mail-why').innerHTML='<p class="why-k">Why this email works for '+esc(c.name)+'</p>'+
-      '<p class="why-intro">The style blends Dale Carnegie and Alex Hormozi: sincere, specific thanks first, then short concrete benefits, no risk, and one small ask with two time options.</p>'+
-      '<dl class="why-list"><dt>The opening</dt><dd>'+esc(w.open)+'</dd><dt>What leads</dt><dd>'+esc(w.lead)+'</dd><dt>Why it fits them</dt><dd>'+esc(w.fit)+'</dd></dl>'+
-      '<div class="why-check"><p>Before you send</p><ul>'+w.check.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
+    var ck=load('sw-ck-'+c.id)||[], done=w.check.filter(function(_,i){return ck.indexOf(i)>=0}).length;
+    var IC={open:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h7"/></svg>',
+      lead:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-6"/><path d="M14 9h6v6"/></svg>',
+      fit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6" fill="currentColor"/></svg>'};
+    $('mail-why').innerHTML='<span class="why-eyebrow"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Why this email works</span>'+
+      '<h4 class="why-k">'+esc(c.name)+'</h4>'+
+      '<p class="why-intro">Carnegie warmth with Hormozi clarity: sincere thanks, short concrete benefits, no risk, and one small ask.</p>'+
+      '<ol class="why-pts">'+[['open','The opening',w.open],['lead','What leads',w.lead],['fit','Why it fits',w.fit]].map(function(x){return '<li><span class="why-ic">'+IC[x[0]]+'</span><div><b>'+x[1]+'</b><p>'+esc(x[2])+'</p></div></li>'}).join('')+'</ol>'+
+      '<div class="why-check'+(done===w.check.length?' done':'')+'"><p class="why-ck-h">Before you send <span>'+done+' of '+w.check.length+' checked</span></p><ul>'+
+      w.check.map(function(x,i){var on=ck.indexOf(i)>=0;return '<li><button type="button" class="ck" data-ck="'+c.id+':'+i+'" aria-pressed="'+on+'"><span class="ck-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></span><span class="ck-t">'+esc(x)+'</span></button></li>'}).join('')+'</ul></div>';
   }
-  function histFor(id){
+  function histFor(id){ return '';
     if(!SESSION||SESSION.user!=='admin') return '';
     var h=(typeof HISTORY!=='undefined'?HISTORY:[]).filter(function(x){return x.id===id}).slice(-6).reverse();
     if(!h.length) return '';
@@ -692,6 +713,10 @@ html.gated,html.gated body{overflow:hidden}
       var nb=document.querySelector('.folder-btn[data-id="'+id+'"]'); if(nb) nb.focus({preventScroll:true});
       return;
     }
+    var ckb=e.target.closest('[data-ck]');
+    if(ckb){ var pr=ckb.dataset.ck.split(':'), id=pr[0], ix=+pr[1], list=load('sw-ck-'+id)||[], at=list.indexOf(ix);
+      if(at>=0) list.splice(at,1); else list.push(ix); store('sw-ck-'+id,list);
+      var cc=CO.filter(function(x){return x.id===id})[0]; renderMail(cc); var nb=document.querySelector('[data-ck="'+ckb.dataset.ck+'"]'); if(nb) nb.focus({preventScroll:true}); return }
     var sgn=e.target.closest('[data-signer]');
     if(sgn){ if(!sgn.disabled){ store('sw-sign-'+sgn.dataset.co,sgn.dataset.signer); var cc=CO.filter(function(x){return x.id===sgn.dataset.co})[0]; renderMail(cc); var nb=document.querySelector('[data-signer="'+sgn.dataset.signer+'"]'); if(nb) nb.focus({preventScroll:true}); } return }
     var co1=e.target.closest('[data-claim-one]');
