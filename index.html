@@ -71,7 +71,14 @@ button{font:inherit;cursor:pointer}
 .hero-copy{display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:32px}
 .hero h1{margin:0;font-family:var(--cooper);font-weight:400;font-size:2.2rem;line-height:1.12;letter-spacing:-.02em;color:var(--green);max-width:64rem;text-wrap:balance}
 .hero-sub{margin:16px 0 0;font-size:14px;color:var(--stone-600);max-width:26rem;line-height:1.625}
-.hero-btns{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+.quote{margin:20px 0 0;max-width:34rem;width:100%}
+.q-text{margin:0;font-family:var(--cooper);font-size:1.05rem;line-height:1.55;color:var(--stone-700);text-wrap:pretty;transition:opacity 1.2s cubic-bezier(.25,.1,.25,1),filter 1.2s cubic-bezier(.25,.1,.25,1)}
+.q-text.out{opacity:0;filter:blur(6px)}
+.q-caret{display:inline-block;width:2px;height:1.05em;margin-left:3px;vertical-align:-.15em;background:var(--green);animation:caret 1s steps(2,jump-none) infinite}
+.q-caret.idle{animation:none;opacity:0}
+@keyframes caret{0%{opacity:1}100%{opacity:0}}
+@media(min-width:640px){.quote{margin-top:28px}.q-text{font-size:1.25rem}}
+@media(prefers-reduced-motion:reduce){.q-caret{display:none}.q-text{transition:opacity .4s}}
 @media(min-width:640px){.hero-copy{padding-block:56px}.hero h1{font-size:3rem}.hero-sub{font-size:16px;max-width:30rem;margin-top:20px}.hero-btns{flex-direction:row}}
 @media(min-width:768px){.hero h1{font-size:3.75rem}}
 @media(min-width:1024px){.hero h1{font-size:4.5rem}}
@@ -208,17 +215,9 @@ button{font:inherit;cursor:pointer}
   <div class="hero-main">
     <div class="hero-copy wrap">
       <h1 class="fu" data-now style="--d:.1s">Every HVAC site we built, filed in one calm place</h1>
-      <p class="hero-sub fu" data-now style="--d:.25s">Nine Connecticut heating, cooling and plumbing companies, one folder each. Open a folder for its updated website link and its voice agent.</p>
-      <div class="hero-btns fu" data-now style="--d:.4s">
-        <button class="btn btn-light" id="copy-all" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-          Copy all site links
-        </button>
-        <a class="btn btn-dark" href="#folders">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-          Open the folders
-        </a>
-      </div>
+      <figure class="quote fu" data-now style="--d:.25s" aria-live="polite">
+        <blockquote class="q-text" id="q-text"><span id="q-typed"></span><span class="q-caret" aria-hidden="true"></span></blockquote>
+      </figure>
     </div>
 
     <div class="cards wrap">
@@ -370,12 +369,50 @@ button{font:inherit;cursor:pointer}
     var cp=e.target.closest('[data-copy]');
     if(cp){copy(cp.dataset.copy,'Link copied')}
   });
-  $('copy-all').addEventListener('click',copyAll);
   $('copy-all-2').addEventListener('click',copyAll);
   var h=(location.hash||'').slice(1);
   var known=CO.some(function(c){return c.id===h});
   open(known?h:CO[0].id,false);
   window.addEventListener('hashchange',function(){var x=location.hash.slice(1);if(CO.some(function(c){return c.id===x}))open(x,true)});
+
+  /* quote pathway: type in, hold, fade out after 45s, next */
+  var QUOTES=[
+    'Providing value is the key to building lasting business relationships.',
+    'Stop trying to convince people to buy from you. Just focus on providing value.',
+    'The best rule in business and life: be valuable. Contribute value. Everything else, money, success, influence, is just the exhaust.',
+    '\u201CNever start a business just to make money. Start a business to make a difference.\u201D',
+    'For businesses to be successful, they need to constantly ask the question: how can we provide value to our customers? At the end of the day, that is what matters.',
+    'Successful companies create value by providing products or services their customers value more highly than available alternatives. They do this while consuming fewer resources, leaving more resources available to satisfy other needs in society. Value creation involves making people\u2019s lives better. It is contributing to prosperity in society.',
+    'A successful business should create value for others, not merely wealth for its owner.',
+    'You don\u2019t build a business. You build people, and then people build the business.',
+    'I never dreamed about success. I worked for it.'
+  ];
+  (function(){
+    var box=$('q-text'),typed=$('q-typed'),caret=box.querySelector('.q-caret');
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var HOLD=45000,i=0,timers=[];
+    function later(fn,ms){timers.push(setTimeout(fn,ms))}
+    function fit(){ /* reserve the tallest quote's height so the hero never jumps */
+      var m=document.createElement('blockquote');m.className='q-text';m.style.cssText='position:absolute;visibility:hidden;left:0;right:0;width:'+box.clientWidth+'px';
+      box.parentNode.appendChild(m);var h=0;
+      QUOTES.forEach(function(q){m.textContent=q+'\u00A0';h=Math.max(h,m.offsetHeight)});
+      m.remove();box.style.minHeight=h+'px';
+    }
+    function show(){
+      var q=QUOTES[i%QUOTES.length];i++;
+      box.classList.remove('out');caret.classList.remove('idle');
+      if(reduce){typed.textContent=q;caret.classList.add('idle');later(hide,HOLD);return}
+      var n=0;typed.textContent='';
+      (function step(){
+        n++;typed.textContent=q.slice(0,n);
+        if(n<q.length){var ch=q.charAt(n-1);later(step,/[.,:;!?]/.test(ch)?220:28+Math.random()*30)}
+        else{later(function(){caret.classList.add('idle')},2500);later(hide,HOLD)}
+      })();
+    }
+    function hide(){box.classList.add('out');later(show,1300)}
+    fit();window.addEventListener('resize',fit);
+    later(show,700);
+  })();
 
   /* mobile menu */
   var bg=$('burger'),mn=$('menu');
