@@ -156,6 +156,8 @@ button{font:inherit;cursor:pointer}
 .co{display:flex;align-items:center;gap:10px;margin-bottom:18px}
 .co-tile{width:28px;height:28px;border-radius:6px;background:var(--green);color:var(--white);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
 .co-town{font-size:14px;font-weight:600;color:var(--stone-800)}
+.o-owner{margin:-10px 0 22px;font-size:15px;color:var(--stone-700)}
+.o-owner span{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--stone-500);margin-right:6px}
 .open h3{margin:0 0 22px;font-family:var(--cooper);font-weight:400;font-size:1.9rem;line-height:1.15;letter-spacing:-.015em;color:var(--green);text-wrap:balance}
 @media(min-width:768px){.open h3{font-size:2.5rem}}
 .rows{display:flex;flex-direction:column;gap:12px;margin-bottom:22px}
@@ -270,6 +272,7 @@ button{font:inherit;cursor:pointer}
         <p class="eyebrow fu">Open folder</p>
         <div class="co fu" style="--d:.1s"><span class="co-tile" id="o-tile"></span><span class="co-town" id="o-town"></span></div>
         <h3 class="fu" style="--d:.2s" id="o-name"></h3>
+        <p class="o-owner fu" style="--d:.25s" id="o-owner"></p>
         <div class="rows fu" style="--d:.3s" id="o-rows"></div>
         <p class="small fu" style="--d:.4s" id="o-small"></p>
       </div>
@@ -288,14 +291,14 @@ button{font:inherit;cursor:pointer}
 (function(){
   var G='https://vastlyresilient.github.io/';
   var CO=[
-    {id:'wtech22',name:'wtech22 Heating and Cooling',short:'wtech22',town:'Trumbull, CT',site:G+'wtech22-website/',old:'https://www.wtech22.com',voice:null,voiceNote:'Hope, the 24/7 phone receptionist, is built for wtech22. Her link is not saved in the project yet.'},
-    {id:'cisco',name:'Cisco Heating & Cooling Pros',short:'Cisco',town:'West Haven, CT',site:G+'cisco-website/',old:'https://www.ciscoheatingandcoolingpros.com',voice:null},
-    {id:'active-air',name:'Active Air LLC',short:'Active Air',town:'Trumbull, CT',site:G+'active-air-website/',old:'https://www.activeairllc.com',voice:null},
-    {id:'essential-air',name:'Essential Air Systems',short:'Essential',town:'Trumbull, CT',site:G+'essential-air-systems-preview/',old:'https://www.essentialairsystems.net',voice:null},
-    {id:'hvac-restorations',name:'HVAC Restorations LLC',short:'Restorations',town:'Norwich, CT',site:G+'hvac-restorations-website/',old:null,voice:null},
-    {id:'irie',name:'Irie Energy Heating & Cooling',short:'Irie',town:'Niantic, CT',site:G+'irie-website/',old:'https://www.irieenergyhvac.com',voice:null},
-    {id:'newera',name:'NewEra Mechanical LLC',short:'NewEra',town:'New Britain, CT',site:G+'newera-website/',old:'https://www.neweramechanicalct.com',voice:null},
-    {id:'masters',name:'Masters Heating & Air Conditioning',short:'Masters',town:'Wallingford, CT',site:null,old:'https://www.mastersheatingandair.com',voice:null}
+    {id:'wtech22',owner:'Wilson R. Sanchez',role:'Owner',name:'wtech22 Heating and Cooling',short:'wtech22',town:'Trumbull, CT',site:G+'wtech22-website/',old:'https://www.wtech22.com',voice:null,voiceNote:'Hope, the 24/7 phone receptionist, is built for wtech22. Her link is not saved in the project yet.'},
+    {id:'cisco',owner:'Francisco Poou Mo',role:'Owner',name:'Cisco Heating & Cooling Pros',short:'Cisco',town:'West Haven, CT',site:G+'cisco-website/',old:'https://www.ciscoheatingandcoolingpros.com',voice:null},
+    {id:'active-air',owner:'Andrew DeJesus',role:'Owner',name:'Active Air LLC',short:'Active Air',town:'Trumbull, CT',site:G+'active-air-website/',old:'https://www.activeairllc.com',voice:null},
+    {id:'essential-air',owner:null,role:'Owner',name:'Essential Air Systems',short:'Essential',town:'Trumbull, CT',site:G+'essential-air-systems-preview/',old:'https://www.essentialairsystems.net',voice:null},
+    {id:'hvac-restorations',owner:'Drake',role:'Owner',name:'HVAC Restorations LLC',short:'Restorations',town:'Norwich, CT',site:G+'hvac-restorations-website/',old:null,voice:null},
+    {id:'irie',owner:'Ryan Corbo',role:'Owner',name:'Irie Energy Heating & Cooling',short:'Irie',town:'Niantic, CT',site:G+'irie-website/',old:'https://www.irieenergyhvac.com',voice:null},
+    {id:'newera',owner:'Steven Daniels',role:'Owner',name:'NewEra Mechanical LLC',short:'NewEra',town:'New Britain, CT',site:G+'newera-website/',old:'https://www.neweramechanicalct.com',voice:null},
+    {id:'masters',owner:'Thomas Dunkin',role:'President',name:'Masters Heating & Air Conditioning',short:'Masters',town:'Wallingford, CT',site:null,old:'https://www.mastersheatingandair.com',voice:null}
   ];
   CO.sort(function(a,b){return a.name.toLowerCase().localeCompare(b.name.toLowerCase())});
   var I={
@@ -333,7 +336,7 @@ button{font:inherit;cursor:pointer}
     return '<button type="button" class="litem folder-btn" data-id="'+c.id+'" aria-label="Open the '+esc(c.name)+' folder">'+
       '<span class="l-letter">'+esc(c.name.charAt(0).toUpperCase())+'</span>'+
       '<img class="l-thumb" src="assets/'+c.id+'.jpg" alt="">'+
-      '<span class="l-main"><span class="l-text"><span class="l-name">'+esc(c.name)+'</span><span class="l-town">'+esc(c.town)+'</span></span>'+
+      '<span class="l-main"><span class="l-text"><span class="l-name">'+esc(c.name)+'</span><span class="l-town">'+(c.owner?esc(c.role)+' '+esc(c.owner)+' · ':'')+esc(c.town)+'</span></span>'+
       '<span class="l-chips"><span class="lchip"><span class="dot'+(c.site?'':' wait')+'"></span>'+(c.site?'Site live':'Site not published')+'</span>'+
       '<span class="lchip"><span class="dot'+(c.voice?'':' wait')+'"></span>'+(c.voice?'Voice agent':'Voice link needed')+'</span></span></span>'+
       '<span class="l-arrow">'+I.out+'</span></button>';
@@ -345,6 +348,7 @@ button{font:inherit;cursor:pointer}
     $('o-tile').textContent=c.name.charAt(0).toUpperCase();
     $('o-town').textContent=c.town;
     $('o-name').textContent=c.name;
+    $('o-owner').innerHTML=c.owner?'<span>'+esc(c.role)+'</span> '+esc(c.owner):'<span>Owner</span> not on file yet';
     $('o-img').src='assets/'+c.id+'.jpg';
     $('o-img').alt='First screen of the new '+c.name+' website';
     var site=c.site?
