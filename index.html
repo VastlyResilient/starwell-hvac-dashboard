@@ -386,8 +386,8 @@ html.gated,html.gated body{overflow:hidden}
   <div class="wrap"><div class="inner">
     <div class="sec-head">
       <div class="fu">
-        <h2 id="list-title">Every company, A to Z</h2>
-        <p id="list-sub">Pick a company from the list. Its folder opens below with the links.</p>
+        <h2 id="list-title">Companies we’ve connected with</h2>
+        <p id="list-sub">Every business we’ve reached so far, A to Z. Pick one to open its folder.</p>
       </div>
       <button class="btn btn-dark fu" style="--d:.1s" id="copy-all-2" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
@@ -513,8 +513,8 @@ html.gated,html.gated body{overflow:hidden}
     var showMine=VIEW==='mine'&&!MODE&&my.length>0;
     [].forEach.call(document.querySelectorAll('.nav-mine'),function(a){a.hidden=!my.length||!SESSION||SESSION.user==='admin'});
     [].forEach.call(document.querySelectorAll('[data-view]'),function(a){a.classList.toggle('on',a.closest('.nav-links')&&a.dataset.view===NAVON)});
-    $('list-title').textContent=showMine?'My companies':'Every company, A to Z';
-    $('list-sub').textContent=showMine?'The '+(my.length===1?'company':my.length+' companies')+' you claimed. Open one for its links.':(MODE?'Tap every company you connected with so it glows.':'Pick a company from the list. Its folder opens below with the links.');
+    $('list-title').textContent=showMine?'My companies':'Companies we’ve connected with';
+    $('list-sub').textContent=showMine?'The '+(my.length===1?'company':my.length+' companies')+' you claimed. Open one for its links.':(MODE?'Tap every company you connected with so it glows.':'Every business we’ve reached so far, A to Z. Pick one to open its folder.');
     $('grid').innerHTML=CO.filter(function(c){return !showMine||my.indexOf(c.id)>=0}).map(function(c){
       var cl=CLAIMS[c.id], taken=MODE&&cl&&(!SESSION||cl.by!==SESSION.user), glow=MODE&&PICK[c.id];
       var cls='litem folder-btn'+(c.id===CUR&&!MODE?' sel':'')+(glow?' glow':'')+(taken?' taken':'');
