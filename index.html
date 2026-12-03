@@ -221,6 +221,49 @@ html.gated,html.gated body{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.modal-card{animation:none}}
 .row-acts .btn-ghost{background:none;border-color:var(--stone-300);color:var(--stone-700)}
 
+
+/* GMAIL-STYLE DRAFT */
+.mail{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:56px}
+@media(min-width:960px){.mail{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:40px;align-items:start}.why{margin-top:52px}}
+.mail-col{min-width:0}
+.mail-h{margin:0 0 16px;font-family:var(--cooper-m);font-weight:500;font-size:1.5rem;color:var(--green)}
+@media(min-width:640px){.mail-h{font-size:1.875rem}}
+.gm{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.12),0 1px 3px rgba(0,0,0,.12);font-family:Arial,Helvetica,sans-serif;color:#1f1f1f}
+.gm-top{display:flex;align-items:center;justify-content:space-between;background:#f2f6fc;padding:10px 14px 10px 16px;font-size:14px;font-weight:500}
+.gm-ctl{display:flex;gap:10px;color:#444746}
+.gm-ctl svg{width:16px;height:16px}
+.gm-field{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 16px;min-height:42px;border-bottom:1px solid #f1f3f4;font-size:14px}
+.gm-k{color:#5e5e5e;flex:none;width:52px}
+.gm-chip{display:inline-flex;align-items:center;gap:4px;min-width:0;max-width:100%;border:1px solid #dadce0;border-radius:16px;padding:2px 10px;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gm-chip small{color:#5f6368;font-size:12px}
+.gm-subj{flex:1;min-width:0;font-weight:500}
+.gm-copy{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid #dadce0;background:#fff;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:500;color:#444746;font-family:inherit}
+.gm-copy:hover{background:#f1f3f4}
+.gm-copy svg{width:14px;height:14px}
+.gm-body{position:relative;padding:16px 16px 18px}
+.gm-copy-body{position:absolute;top:12px;right:12px}
+.gm-text{font-size:14px;line-height:1.6;color:#222;overflow-wrap:anywhere}
+.gm-text ul{margin:2px 0;padding-left:22px}
+.gm-text a{color:#0b57d0}
+.gm-text b{font-weight:700}
+.gm-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 16px 14px;border-top:1px solid #f1f3f4}
+.gm-send{display:inline-flex;align-items:center;background:#0b57d0;color:#fff;border-radius:18px;padding:9px 22px;font-size:14px;font-weight:500;text-decoration:none}
+.gm-send:hover{background:#0842a0}
+.gm-send.off{background:#e3e3e3;color:#5e5e5e}
+.gm-all{display:inline-flex;align-items:center;gap:6px;border:0;background:none;border-radius:18px;padding:8px 12px;font-size:13px;color:#444746;font-family:inherit}
+.gm-all:hover{background:#f1f3f4}
+.gm-all svg{width:15px;height:15px}
+.gm-wc{margin-left:auto;font-size:12px;color:#5e5e5e;font-variant-numeric:tabular-nums}
+.why{background:var(--white);border:1px solid var(--stone-200);border-radius:16px;padding:22px;min-width:0}
+.why-k{margin:0 0 8px;font-family:var(--cooper-m);font-size:1.25rem;line-height:1.3;color:var(--green)}
+.why-intro{margin:0 0 18px;font-size:14px;line-height:1.6;color:var(--stone-600)}
+.why-list{margin:0}
+.why-list dt{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--stone-500)}
+.why-list dd{margin:4px 0 16px;font-size:14px;line-height:1.6;color:var(--stone-700)}
+.why-check{background:var(--inner);border-radius:12px;padding:14px 16px}
+.why-check p{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--stone-800)}
+.why-check ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.5;color:var(--stone-700)}
+
 /* OPEN FOLDER */
 .open{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
 @media(min-width:768px){.open{grid-template-columns:3fr 2fr;gap:64px}}
@@ -350,6 +393,13 @@ html.gated,html.gated body{overflow:hidden}
       </div>
       <div class="shot fu" style="--d:.15s"><img id="o-img" alt=""></div>
     </div>
+    <div class="mail" id="mail" hidden>
+      <div class="mail-col">
+        <h3 class="mail-h">Follow-up email</h3>
+        <div class="gm" id="mail-draft"></div>
+      </div>
+      <aside class="why" id="mail-why" aria-label="Why this email works"></aside>
+    </div>
     <div class="foot" style="margin-top:56px">
       <span>StarWell HVAC website studio</span>
       <span>Site links are hidden test copies, not listed on Google.</span>
@@ -455,6 +505,117 @@ html.gated,html.gated body{overflow:hidden}
   }
   renderList();
 
+  /* FOLLOW-UP EMAILS (Starwell follow-up style: Carnegie + Hormozi). Facts come from each company's claim ledger. */
+  var VA='**Answers 24/7:** after hours and while your crew is on a job.\n- **Books the visit:** on the call, then sends you the details.\n- **Handles emergencies:** flags no-heat calls and gives gas and carbon monoxide callers safety steps right away.';
+  var CLOSE='Could we take 15 minutes Thursday or Friday so I can walk you through it?\n\nKind regards,\nDan Rivera\nStarwell SI';
+  var CLOSE2='Do you have 15 minutes Thursday or Friday for a quick walkthrough?\n\nKind regards,\nDan Rivera\nStarwell SI';
+  var RISK2='Both are ready, with nothing to set up, and yours to keep either way at no cost. If anything feels off, tell me and I’ll adjust it.';
+  var EMAILS={
+    'active-air':{to:'activeair203@gmail.com',ready:true,
+      subject:'Andrew, a website that turns your 5-star reviews into booked jobs',
+      body:'Hi Andrew,\n\nThanks for taking my call. Fifty-seven five-star Google reviews tell me Trumbull families trust you in their homes, and your website should show that the moment it opens.\n\n**1. Your new website:** https://vastlyresilient.github.io/active-air-website/\n- **Easier to find:** Google and AI assistants like ChatGPT can clearly see what you do and where.\n- **Built to get the call:** Call and Book buttons on every screen, with your 5.0 rating up front.\n- **Clear on a phone:** each service has its own simple page, so a homeowner finds the answer fast.\n\nIt is ready now, there is nothing for you to set up, and it is yours to keep either way, at no cost. If anything doesn’t feel right, tell me and I’ll adjust it.\n\n'+CLOSE,
+      why:{open:'Andrew runs a family-owned shop, so the opener credits the customers who trust him rather than the build. His 57 five-star reviews are his strongest asset, so the email ties the site to them.',
+        lead:'There is no voice agent for Active Air yet, so the email makes one offer only. One clear deliverable keeps the ask small.',
+        fit:'A brand-new company (BBB shows 2023) wins on trust. "Turns your reviews into booked jobs" speaks to the thing he needs most: more calls from people who already like what they see.',
+        check:['Two emails are in use (activeair203@gmail.com and activeairct@outlook.com). Confirm which one he reads.','Confirm Thursday or Friday works for Dan.']}},
+    'cisco':{to:'ciscoheatingandcooling@gmail.com',ready:true,
+      subject:'Francisco, more booked calls from your new site and phone agent',
+      body:'Hi Francisco,\n\nThanks for taking my call. A 5.0 rating from 167 Google reviews is rare, and it shows how well you take care of West Haven homeowners.\n\n**1. Your new website:** https://vastlyresilient.github.io/cisco-website/\n- **Faster:** your home page now loads in 1.0 second instead of 2.3.\n- **Built to get the call:** Call, Text and Book buttons on every screen, with your 167 reviews up front.\n\n**2. Your voice agent:** https://cisco-hvac-hope.netlify.app\n- '+VA+'\n\n'+RISK2+'\n\n'+CLOSE2,
+      why:{open:'167 five-star reviews is Francisco’s proof of quality, so the compliment names the number and his town. It is specific, true and about his customers.',
+        lead:'He has a measured speed win (1.0 s vs 2.3 s), so "Faster" leads the website list. A real number beats an adjective for a busy owner.',
+        fit:'Google shows his office closed on weekends and after 5 PM. The voice agent closes exactly that gap, so the stakes are the calls he misses today.',
+        check:['The 1.0 s and 2.3 s load times are from the 1 Dec test. Re-check before sending.','Bobby already drafted a Cisco email; send only one.']}},
+    'essential-air':{to:'theoffice@essentialairsystems.net',ready:true,
+      subject:'Your new Essential Air website and a phone agent that never misses a call',
+      body:'Hi [first name],\n\nThanks for taking my call. A customer of three years called your team “rock solid,” and that loyalty is what your website should show.\n\n**1. Your new website:** https://vastlyresilient.github.io/essential-air-systems-preview/\n- **Faster:** on a phone, the home page loads in 3.5 seconds instead of 8.0.\n- **Built to get the call:** Call buttons on every screen and a website assistant that answers questions any time.\n\n**2. Your voice agent:** https://essential-air-hope.netlify.app\n- '+VA+'\n\n'+RISK2+'\n\n'+CLOSE2,
+      why:{open:'There is no public star rating for Essential Air, so the compliment uses a real customer’s words instead of a number. Loyalty over three years is the strongest true signal they have.',
+        lead:'Their old site took 8.0 s on a phone, the slowest of the group. Cutting that to 3.5 s is the most concrete win, so it leads.',
+        fit:'The office keeps short hours (Mon–Fri 8:30 to 4:00), so many calls land after hours. The voice agent covers those hours.',
+        check:['The owner’s first name is not on file. Replace [first name] before sending.','Speed figures come from a slow-4G phone test on 2 Dec. Re-check them.','Confirm Thursday or Friday works for Dan.']}},
+    'hvac-restorations':{to:'office@hvac-restorations.com',ready:true,
+      subject:'Drake, your first website and a phone agent for after-hours calls',
+      body:'Hi Drake,\n\nThanks for taking my call. Your customers keep mentioning that you showed up after hours when nobody else would, and that reputation deserves a place people can find.\n\n**1. Your new website:** https://vastlyresilient.github.io/hvac-restorations-website/\n- **Found online:** until now there was no website for a new customer to land on.\n- **Built to get the call:** Call and Book buttons on every screen, with your reviews up front.\n\n**2. Your voice agent:** https://hvac-restorations-hope.netlify.app\n- '+VA+'\n\n'+RISK2+'\n\n'+CLOSE2,
+      why:{open:'His reviews repeatedly praise after-hours and same-day help. Leading with that shows Dan listened to what his customers value.',
+        lead:'HVAC Restorations had no working website at all. "Found online" is the biggest change for him, so it leads instead of a speed number.',
+        fit:'He describes himself as a one-man crew and is listed as open 24 hours. When he is under a house he cannot answer, which is exactly what the voice agent fixes.',
+        check:['The email address is the one on the state registry and has not been tested.','Public records name Gary Weimann II as owner. Confirm Drake is the right person to address.']}},
+    'irie':{to:'irieenergy@outlook.com',ready:true,
+      subject:'Ryan, a website and phone agent that match your 4.9 rating',
+      body:'Hi Ryan,\n\nThanks for taking my call. A 4.9 rating from 109 Google reviews, with so many customers naming you personally, says a lot about how you treat people around Niantic.\n\n**1. Your new website:** https://vastlyresilient.github.io/irie-website/\n- **Built to get the call:** Call or Text and Book buttons on every screen.\n- **Prices up front:** your tune-up prices are easy to find, so callers arrive ready to book.\n\n**2. Your voice agent:** https://irie-energy-hope.netlify.app\n- '+VA+'\n\n'+RISK2+'\n\n'+CLOSE2,
+      why:{open:'Customers mention Ryan by name throughout his reviews. Pointing that out is sincere, specific appreciation, the core of the Carnegie opening.',
+        lead:'Irie already publishes tune-up prices, which most competitors hide. The new site surfaces them, so the email sells that as a reason callers book faster.',
+        fit:'Google shows him closed by 4 PM on weekdays and all weekend. The voice agent picks up those calls instead of sending them to a competitor.',
+        check:['He prefers call or text. Confirm email is the right channel for this follow-up.','Confirm Thursday or Friday works for Dan.']}},
+    'masters':{to:'office@mastersheatingandair.com',ready:false,
+      subject:'Thomas, a new Masters website built for the next 50 years',
+      body:'Hi Thomas,\n\nThanks for taking my call. Serving Wallingford since 1972 is something very few companies can say, and it tells me your customers keep coming back.\n\n**1. Your new website:** [link not published yet]\n- **Easier to find:** Google and AI assistants like ChatGPT can clearly see what you do and where.\n- **Built to get the call:** Call and Book buttons on every screen, with your 24/7 service easy to see.\n- **Clear on a phone:** each service has its own simple page.\n\nIt is ready to go live, there is nothing for you to set up, and it is yours to keep either way, at no cost. If anything doesn’t feel right, tell me and I’ll adjust it.\n\n'+CLOSE,
+      why:{open:'Masters’ strongest story is longevity, so the compliment is about decades of loyal customers rather than reviews (Google shows only 6).',
+        lead:'With few reviews to show, the website pitch leans on being found and easy to call, not on ratings.',
+        fit:'Masters already advertises 24/7 service. The email makes sure the new site shows it, since emergency calls are where a 24/7 shop wins.',
+        check:['Not ready to send: the website is not published, so there is no link yet.','No voice agent exists for Masters yet. Add a second item once it does.','"Since 1972" is the company’s own claim. Two email addresses are in use; confirm which one.']}},
+    'mvp-plumbing':{to:'info@mvpplumb.com',ready:true,
+      subject:'Matt, a phone agent that books MVP jobs while your crew works',
+      body:'Hi Matt,\n\nThanks for taking my call. A 5.0 rating from 121 Google reviews over 14 years in business shows how well you look after homeowners around Fairfield County.\n\n**1. Your voice agent:** https://mvp-plumbing-hope.netlify.app\n- **Answers every call, 24/7:** after hours and while your crew is on a job.\n- **Books the visit:** on the same call, then sends you the details.\n- **Handles emergencies:** flags no-heat and urgent leak calls and gives gas and carbon monoxide callers safety steps right away.\n\n**2. Your new website:** in progress. I’ll send the link as soon as it is ready for you to review.\n\nThe voice agent is ready now, there is nothing for you to set up, and it is yours to keep either way, at no cost. If anything doesn’t feel right, tell me and I’ll adjust it.\n\nCould we take 15 minutes Thursday or Friday so I can walk you through it?\n\nKind regards,\nDan Rivera\nStarwell SI',
+      why:{open:'Matt’s 121 five-star reviews over 14 years are his proof of consistency, so the compliment pairs the two numbers.',
+        lead:'The voice agent is ready and the website is not, so the agent leads and the site is set up as a promise. Matt gets something real today and a reason to stay in touch.',
+        fit:'MVP is plumbing as well as heating, so the emergency line covers urgent leaks as well as no-heat calls, matching what his agent was trained on.',
+        check:['His site lists Mon–Fri hours while Yelp shows Saturday too. Avoid naming hours until he confirms.','Confirm Thursday or Friday works for Dan.']}},
+    'newera':{to:'nemshvac@gmail.com',ready:true,
+      subject:'Steven, your new NewEra website and a phone agent that books jobs',
+      body:'Hi Steven,\n\nThanks for taking my call. Every one of your 24 Google reviews is five stars, and that kind of consistency is what New Britain homeowners look for.\n\n**1. Your new website:** https://vastlyresilient.github.io/newera-website/\n- **Built to get the call:** Call and Book buttons on every screen, with your reviews up front.\n- **Rebates made simple:** your Energize CT and heat pump rebate pages are easy to find.\n\n**2. Your voice agent:** https://new-era-mechanical-hope.netlify.app\n- '+VA+'\n\n'+RISK2+'\n\n'+CLOSE2,
+      why:{open:'A perfect record (24 of 24 five-star reviews) is the honest highlight. Naming it shows Dan looked closely.',
+        lead:'NewEra is on the Energize CT heat pump installer network, and rebates drive heat pump sales. The site makes those pages easy to find, so that is the third benefit.',
+        fit:'His old site promises 24-hour answering. The voice agent makes that promise true without Steven picking up at 2 AM.',
+        check:['Confirm the rebate pages are live on the new site before sending.','Confirm Thursday or Friday works for Dan.']}},
+    'wtech22':{to:'wsanchez@wtech22.com',ready:true,
+      subject:'Wilson, your new wtech22 site and a phone agent that books jobs',
+      body:'Hi Wilson,\n\nThanks for taking my call, and thank you for serving our country. A 5.0 rating from 122 Google reviews shows Trumbull families trust you the same way.\n\n**1. Your new website:** https://vastlyresilient.github.io/wtech22-website/\n- **Built to get the call:** Call and Book buttons on every screen, with booking right on your site.\n- **Fixed on phones:** the display problems from the old site are gone.\n\n**2. Your voice agent:** https://wtech22-hope.netlify.app\n- '+VA+'\n\n'+RISK2+'\n\n'+CLOSE2,
+      why:{open:'Wilson is veteran-owned and proud of it. Thanking him for his service first is sincere, and it is the line Bobby already used with him.',
+        lead:'His old site had phone display problems and relied on Housecall Pro for booking. Booking on his own site and a fixed phone view are the wins he will notice.',
+        fit:'Google shows wtech22 closed on Thursdays and on short weekend hours. The voice agent catches calls on those days.',
+        check:['Bobby already drafted a wtech22 email; send only one.','Confirm Thursday or Friday works for Dan.']}}
+  };
+  function mdInline(t){ return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(https:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>'); }
+  function bodyHtml(b){
+    var out=[],list=null;
+    b.split('\n').forEach(function(line){
+      if(/^- /.test(line)){ if(!list){list=[];} list.push('<li>'+mdInline(line.slice(2))+'</li>'); return; }
+      if(list){ out.push('<ul>'+list.join('')+'</ul>'); list=null; }
+      out.push(line===''?'<br>':'<div>'+mdInline(line)+'</div>');
+    });
+    if(list) out.push('<ul>'+list.join('')+'</ul>');
+    return out.join('');
+  }
+  function bodyText(b){ return b.replace(/\*\*(.+?)\*\*/g,'$1'); }
+  function copyRich(html,text,msg){
+    try{
+      if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){
+        navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})]).then(function(){toast(msg)},function(){copy(text,msg)});
+        return;
+      }
+    }catch(_){}
+    copy(text,msg);
+  }
+  function renderMail(c){
+    var e=EMAILS[c.id], box=$('mail'); if(!e){box.hidden=true;return}
+    box.hidden=false;
+    var words=bodyText(e.body).split(/\s+/).filter(Boolean).length;
+    var gm='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(e.to)+'&su='+encodeURIComponent(e.subject)+'&body='+encodeURIComponent(bodyText(e.body));
+    $('mail-draft').innerHTML=
+      '<div class="gm-top"><span>'+(e.ready?'Draft':'Draft, not ready to send')+'</span><span class="gm-ctl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></div>'+
+      '<div class="gm-field"><span class="gm-k">To</span><span class="gm-chip">'+esc(c.owner||c.name)+' <small>&lt;'+esc(e.to)+'&gt;</small></span><button type="button" class="gm-copy" data-copy="'+esc(e.to)+'" aria-label="Copy email address">'+I.copy+'</button></div>'+
+      '<div class="gm-field"><span class="gm-k">Subject</span><span class="gm-subj" id="gm-subj">'+esc(e.subject)+'</span><button type="button" class="gm-copy" id="gm-copy-subj" aria-label="Copy subject">'+I.copy+'<span>Copy</span></button></div>'+
+      '<div class="gm-body"><button type="button" class="gm-copy gm-copy-body" id="gm-copy-body" aria-label="Copy email body">'+I.copy+'<span>Copy body</span></button><div class="gm-text">'+bodyHtml(e.body)+'</div></div>'+
+      '<div class="gm-foot">'+(e.ready?'<a class="gm-send" href="'+gm+'" target="_blank" rel="noopener">Open in Gmail</a>':'<span class="gm-send off">Hold until links are ready</span>')+'<button type="button" class="gm-all" id="gm-copy-all">'+I.copy+'Copy subject and body</button><span class="gm-wc">'+words+' words</span></div>';
+    $('gm-copy-subj').onclick=function(){copy(e.subject,'Subject copied')};
+    $('gm-copy-body').onclick=function(){copyRich(bodyHtml(e.body),bodyText(e.body),'Email body copied')};
+    $('gm-copy-all').onclick=function(){copyRich('<div><b>Subject:</b> '+esc(e.subject)+'</div><br>'+bodyHtml(e.body),'Subject: '+e.subject+'\n\n'+bodyText(e.body),'Subject and body copied')};
+    var w=e.why;
+    $('mail-why').innerHTML='<p class="why-k">Why this email works for '+esc(c.name)+'</p>'+
+      '<p class="why-intro">The style blends Dale Carnegie and Alex Hormozi: sincere, specific thanks first, then short concrete benefits, no risk, and one small ask with two time options.</p>'+
+      '<dl class="why-list"><dt>The opening</dt><dd>'+esc(w.open)+'</dd><dt>What leads</dt><dd>'+esc(w.lead)+'</dd><dt>Why it fits them</dt><dd>'+esc(w.fit)+'</dd></dl>'+
+      '<div class="why-check"><p>Before you send</p><ul>'+w.check.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
+  }
   function histFor(id){
     if(!SESSION||SESSION.user!=='admin') return '';
     var h=(typeof HISTORY!=='undefined'?HISTORY:[]).filter(function(x){return x.id===id}).slice(-6).reverse();
@@ -483,6 +644,7 @@ html.gated,html.gated body{overflow:hidden}
       '<div class="row"><span class="row-label">'+I.flag+'Claim</span><p class="row-name">'+esc(cl.name)+'</p>'+(SESSION&&SESSION.user==='admin'?'<div class="row-acts"><button type="button" class="btn btn-ghost" data-release="'+c.id+'">Release claim</button></div>':'')+histFor(c.id)+'</div>':
       '<div class="row empty"><span class="row-label">'+I.flag+'Claim</span><p class="row-msg">Nobody has claimed this company yet.</p>'+(SESSION&&SESSION.user!=='admin'?'<div class="row-acts"><button type="button" class="btn btn-dark" data-claim-one="'+c.id+'">'+I.flag+'Claim</button></div>':'')+histFor(c.id)+'</div>';
     $('o-rows').innerHTML=claimRow+site+voice;
+    renderMail(c);
     $('o-small').innerHTML=c.old?'Their current site, for comparison: <a href="'+c.old+'" target="_blank" rel="noopener">'+esc(c.old.replace('https://www.',''))+'</a>':'This company had no working website before this build.';
     if(scroll){$('open-folder').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
   }
