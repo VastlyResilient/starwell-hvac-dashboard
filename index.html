@@ -323,6 +323,63 @@ html.gated,html.gated body{overflow:hidden}
 .know-list dt{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6ee7b7}
 .know-list dd{margin:4px 0 14px;font-size:14px;line-height:1.55;color:rgba(243,236,226,.9)}
 
+
+/* REQUESTS + NEW */
+.newgrid{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+.new-h{margin:0 0 2px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--stone-500)}
+.litem.is-new{position:relative;background:var(--white);border:0;border-radius:16px;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(8,21,12,.06),0 0 26px 6px rgba(255,255,255,.95),0 12px 32px rgba(8,21,12,.12);grid-template-columns:56px 72px minmax(0,1fr)}
+@media(min-width:768px){.litem.is-new{grid-template-columns:64px 96px minmax(0,1fr) auto}}
+.new-pill{justify-self:center;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--green);border-radius:99px;padding:4px 9px;box-shadow:0 0 0 3px rgba(255,255,255,.9)}
+.req-sec{padding-top:0}
+.req-form{background:var(--white);border:1px solid var(--stone-200);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:16px;margin-bottom:36px}
+.req-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:720px){.req-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.req-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.req-field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--stone-700);min-width:0}
+.req-field em{font-style:normal;font-weight:400;color:var(--stone-500)}
+.req-field input,.req-field textarea{font:inherit;font-size:15px;font-weight:400;padding:11px 12px;border-radius:12px;border:1px solid var(--stone-300);background:var(--white);color:var(--stone-800);min-width:0;width:100%;resize:vertical}
+.req-field input:focus,.req-field textarea:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+.req-needs{border:0;margin:0;padding:0}
+.req-needs legend{font-size:13px;font-weight:600;color:var(--stone-700);margin-bottom:8px;padding:0}
+.req-chips{display:flex;flex-wrap:wrap;gap:8px}
+.rchip{font:inherit;font-size:14px;font-weight:500;padding:8px 14px;border-radius:99px;border:1px solid var(--stone-300);background:var(--white);color:var(--stone-700);transition:background .15s,border-color .15s}
+.rchip:hover{background:var(--inner)}
+.rchip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.req-match{margin:0;font-size:13px;color:var(--emerald-ink);background:var(--emerald-bg);border-radius:10px;padding:8px 12px}
+.req-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.req-err{margin:0;font-size:13px;color:var(--red-ink)}
+.req-h{margin:0 0 14px;font-family:var(--cooper-m);font-weight:500;font-size:1.35rem;color:var(--green)}
+.req-list{display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+.req-empty{margin:0;padding:18px;border:1px dashed var(--stone-300);border-radius:14px;color:var(--stone-500);font-size:14px;background:var(--inner)}
+.rcard{background:var(--white);border:1px solid var(--stone-200);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.rcard.is-done{background:var(--inner)}
+.rc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.rc-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rc-t b{font-size:16px;color:var(--green)}
+.rc-t a{font-size:13px;color:var(--stone-500);overflow-wrap:anywhere}
+.rc-meta{font-size:12px;color:var(--stone-500)}
+.rc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.nchip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--inner);color:var(--stone-700)}
+.rcard.is-done .nchip{background:var(--white)}
+.nchip.done{background:var(--emerald-bg)!important;color:var(--emerald-ink)}
+.nchip svg{width:12px;height:12px}
+.rc-note{margin:0;font-size:14px;color:var(--stone-600);line-height:1.5}
+.rstat{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:4px 10px}
+.rstat.open{background:#fef3e0;color:#8a5300}
+.rstat.done{background:var(--emerald-bg);color:var(--emerald-ink)}
+.rc-links{display:flex;gap:8px;flex-wrap:wrap}
+.rc-links .btn{padding:7px 14px;font-size:13px}
+.rc-form{display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--stone-200);padding-top:14px}
+.rc-check>span{display:block;font-size:13px;font-weight:600;color:var(--stone-700);margin-bottom:8px}
+.motiv{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;background:var(--green);color:#f3ece2;border-radius:20px;padding:24px;margin-bottom:24px;position:relative;overflow:hidden}
+.motiv::before{content:"";position:absolute;right:-80px;top:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(closest-side,rgba(16,185,129,.25),transparent);pointer-events:none}
+@media(min-width:720px){.motiv{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:32px;padding:28px 32px}}
+.mv-num{display:flex;flex-direction:column}
+.mv-big{font-family:var(--cooper);font-size:5rem;line-height:.9;color:#fff;font-variant-numeric:tabular-nums}
+.mv-lbl{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#6ee7b7;margin-top:8px}
+.mv-msg{margin:0 0 12px;font-family:var(--cooper);font-size:1.35rem;line-height:1.35;color:#fff;text-wrap:balance}
+.mv-stats{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:rgba(243,236,226,.75)}
+.mv-stats b{color:#fff;font-variant-numeric:tabular-nums}
+
 /* OPEN FOLDER */
 .open{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
 @media(min-width:768px){.open{grid-template-columns:3fr 2fr;gap:64px}}
@@ -371,6 +428,7 @@ html.gated,html.gated body{overflow:hidden}
       <a href="#overview" class="on" data-view="overview">Overview</a>
       <a href="#folders" data-view="all">Companies</a>
       <a href="#folders" data-view="mine" class="nav-mine" hidden>My companies</a>
+      <a href="#requests" data-view="requests" class="nav-req" hidden>Requests</a>
     </nav>
     <div class="nav-right">
       <div class="who" id="who" hidden><span class="who-i" id="who-i"></span><span class="who-name"><b id="who-name"></b></span><button type="button" class="who-out" id="who-out">Sign out</button></div>
@@ -381,7 +439,7 @@ html.gated,html.gated body{overflow:hidden}
     </button>
     </div>
     <div class="menu wrap" id="menu" hidden>
-      <a href="#overview" data-view="overview">Overview</a><a href="#folders" data-view="all">Companies</a><a href="#folders" data-view="mine" class="nav-mine" hidden>My companies</a>
+      <a href="#overview" data-view="overview">Overview</a><a href="#folders" data-view="all">Companies</a><a href="#folders" data-view="mine" class="nav-mine" hidden>My companies</a><a href="#requests" data-view="requests" class="nav-req" hidden>Requests</a>
       <button type="button" class="menu-out" id="menu-out" hidden>Sign out <b id="menu-who"></b></button>
     </div>
   </header>
@@ -435,6 +493,7 @@ html.gated,html.gated body{overflow:hidden}
       </button>
     </div>
     <div class="claimbar" id="claimbar" hidden><span><b>Claim mode.</b> <span id="claimbar-msg">Claiming gives each company one owner who sees its setup through and takes care of it, so nothing slips. Tap every company you connected with, then press Claim at the top.</span></span><button type="button" class="btn btn-light" id="claim-cancel">Cancel</button></div>
+    <div class="newgrid" id="newgrid" hidden></div>
     <div class="list fu" id="grid"></div>
   </div></div>
 </section>
@@ -462,6 +521,32 @@ html.gated,html.gated body{overflow:hidden}
     <div class="foot" style="margin-top:56px">
       <span>StarWell HVAC website studio</span>
       <span>Site links are hidden test copies, not listed on Google.</span>
+    </div>
+  </div></div>
+</section>
+<section class="sec req-sec" id="requests" hidden>
+  <div class="wrap"><div class="inner">
+    <div class="sec-head"><div>
+      <h2 id="req-title">Requests</h2>
+      <p id="req-sub"></p>
+    </div></div>
+    <div id="req-user" hidden>
+      <form class="req-form" id="req-form" novalidate>
+        <div class="req-grid">
+          <label class="req-field"><span>Company website link</span><input id="rq-url" type="url" inputmode="url" placeholder="https://www.company.com" autocomplete="off" required></label>
+          <label class="req-field"><span>Company name <em>(optional)</em></span><input id="rq-name" type="text" placeholder="e.g. Shoreline Heating &amp; Air" autocomplete="off"></label>
+        </div>
+        <p class="req-match" id="rq-match" hidden></p>
+        <fieldset class="req-needs"><legend>What does it need?</legend><div class="req-chips" id="rq-needs"></div></fieldset>
+        <label class="req-field"><span>Notes <em>(optional)</em></span><textarea id="rq-note" rows="3" placeholder="Anything we should know, like who you spoke with or when they want it."></textarea></label>
+        <div class="req-actions"><button type="submit" class="btn btn-dark" id="rq-go">Submit request</button><p class="req-err" id="rq-err" role="alert"></p></div>
+      </form>
+      <h3 class="req-h">Your requests</h3>
+      <div class="req-list" id="rq-mine"></div>
+    </div>
+    <div id="req-admin" hidden>
+      <div class="motiv" id="motiv"></div>
+      <div class="req-list" id="rq-all"></div>
     </div>
   </div></div>
 </section>
@@ -541,7 +626,24 @@ html.gated,html.gated body{overflow:hidden}
     var mine=SESSION&&cl.by===SESSION.user;
     return '<span class="lchip claim'+(mine?' mine':'')+'"><span class="dot"></span>'+(mine?'Claimed by you':'Claimed by '+esc(cl.name))+'</span>';
   }
-  var VIEW='all', NAVON='overview', HISTORY=[];
+  var VIEW='all', NAVON='overview', HISTORY=[], EXTRA={};
+  function thumb(c){ return c.dyn?'assets/new-company.jpg':'assets/'+c.id+'.jpg'; }
+  function seenMap(){ return (SESSION&&load('sw-seen-'+SESSION.user))||{}; }
+  function isNew(c){ return !!(SESSION&&c.updatedAt&&seenMap()[c.id]!==c.updatedAt); }
+  function markSeen(id){ var c=CO.filter(function(x){return x.id===id})[0]; if(!c||!c.updatedAt||!SESSION) return false; var m=seenMap(); if(m[id]===c.updatedAt) return false; m[id]=c.updatedAt; store('sw-seen-'+SESSION.user,m); return true; }
+  var BASE={}; CO.forEach(function(c){ BASE[c.id]={site:c.site,voice:c.voice}; });
+  function mergeExtra(extra){
+    EXTRA=extra||{};
+    Object.keys(EXTRA).forEach(function(id){
+      var x=EXTRA[id], c=CO.filter(function(y){return y.id===id})[0];
+      if(!c){ c={id:id,dyn:true,role:'Owner',name:x.name||id,short:(x.name||id).split(' ')[0],town:x.town||'',owner:x.owner||'',old:x.old||null}; CO.push(c); }
+      if(c.dyn){ c.name=x.name||c.name; c.owner=x.owner||c.owner; c.town=x.town||c.town; c.old=x.old||c.old; }
+      if(x.site){ c.site=x.site; delete c.siteNote; }
+      if(x.voice) c.voice=x.voice;
+      c.updatedAt=x.updatedAt; c.done=x.done||[];
+    });
+    CO.sort(function(a,b){return a.name.toLowerCase().localeCompare(b.name.toLowerCase())});
+  }
   function statusIcons(c){
     var st=c.site?'Website live':(c.siteNote?'Website in design':'Website not published'), vt=c.voice?'Voice agent live':'Voice agent not linked yet';
     return '<span class="sicon'+(c.site?' on':'')+'" title="'+st+'"><span class="vh">'+st+'</span>'+I.globe+'</span>'+
@@ -555,14 +657,23 @@ html.gated,html.gated body{overflow:hidden}
     [].forEach.call(document.querySelectorAll('[data-view]'),function(a){a.classList.toggle('on',a.closest('.nav-links')&&a.dataset.view===NAVON)});
     $('list-title').textContent=showMine?'My companies':'Companies we’ve connected with';
     $('list-sub').textContent=showMine?'The '+(my.length===1?'company':my.length+' companies')+' you claimed. Open one for its links.':(MODE?'Tap every company you connected with so it glows.':'Every business we’ve reached so far, A to Z. Pick one to open its folder.');
-    $('grid').innerHTML=CO.filter(function(c){return !showMine||my.indexOf(c.id)>=0}).map(function(c){
+    var newOnes=MODE?[]:CO.filter(function(c){return isNew(c)&&(!showMine||my.indexOf(c.id)>=0)});
+    $('newgrid').hidden=!newOnes.length;
+    $('newgrid').innerHTML=newOnes.length?'<p class="new-h">Just checked off</p>'+newOnes.map(function(c){
+      return '<button type="button" class="litem folder-btn is-new" data-id="'+c.id+'" aria-label="New: open the '+esc(c.name)+' folder">'+
+        '<span class="new-pill">New</span>'+
+        '<img class="l-thumb" src="'+thumb(c)+'" alt="">'+
+        '<span class="l-main"><span class="l-text"><span class="l-name">'+esc(c.name)+'</span><span class="l-town">'+(c.owner?esc(c.role)+' '+esc(c.owner)+' · ':'')+esc(c.town||'')+'</span></span>'+
+        '<span class="l-chips">'+claimChip(c)+statusIcons(c)+'</span></span></button>';
+    }).join(''):'';
+    $('grid').innerHTML=CO.filter(function(c){return (!showMine||my.indexOf(c.id)>=0)&&(MODE||!isNew(c))}).map(function(c){
       var cl=CLAIMS[c.id], taken=MODE&&cl&&(!SESSION||cl.by!==SESSION.user), glow=MODE&&PICK[c.id];
       var cls='litem folder-btn'+(c.id===CUR&&!MODE?' sel':'')+(glow?' glow':'')+(taken?' taken':'');
       var label=MODE?(taken?esc(c.name)+' is claimed by '+esc(cl.name):(glow?'Unselect ':'Select ')+esc(c.name)):'Open the '+esc(c.name)+' folder';
       return '<button type="button" class="'+cls+'" data-id="'+c.id+'" aria-label="'+label+'"'+(MODE&&!taken?' aria-pressed="'+(glow?'true':'false')+'"':'')+(taken?' aria-disabled="true"':'')+'>'+
         '<span class="l-letter">'+esc(c.name.charAt(0).toUpperCase())+'</span>'+
-        '<img class="l-thumb" src="assets/'+c.id+'.jpg" alt="">'+
-        '<span class="l-main"><span class="l-text"><span class="l-name">'+esc(c.name)+'</span><span class="l-town">'+(c.owner?esc(c.role)+' '+esc(c.owner)+' · ':'')+esc(c.town)+'</span></span>'+
+        '<img class="l-thumb" src="'+thumb(c)+'" alt="">'+
+        '<span class="l-main"><span class="l-text"><span class="l-name">'+esc(c.name)+'</span><span class="l-town">'+(c.owner?esc(c.role)+' '+esc(c.owner)+' · ':'')+esc(c.town||'')+'</span></span>'+
         '<span class="l-chips">'+claimChip(c)+statusIcons(c)+'</span></span>'+
         '</button>';
     }).join('');
@@ -712,7 +823,7 @@ html.gated,html.gated body{overflow:hidden}
     $('o-town').textContent=c.town;
     $('o-name').textContent=c.name;
     $('o-owner').innerHTML=c.owner?'<span>'+esc(c.role)+'</span> '+esc(c.owner):'<span>Owner</span> not on file yet';
-    $('o-img').src='assets/'+c.id+'.jpg';
+    $('o-img').src=thumb(c);
     $('o-img').alt='First screen of the new '+c.name+' website';
     var site=c.site?
       '<div class="row"><span class="row-label">'+I.globe+'Updated website</span><a class="row-url" href="'+c.site+'" target="_blank" rel="noopener">'+esc(c.site.replace('https://',''))+'</a>'+
@@ -750,6 +861,7 @@ html.gated,html.gated body{overflow:hidden}
     if(co1){claimOne(co1.dataset.claimOne,co1);return}
     var rl=e.target.closest('[data-release]');
     if(rl){releaseClaim(rl.dataset.release);return}
+    if(f&&markSeen(f.dataset.id)){ renderList(); }
     if(f){open(f.dataset.id,true);try{history.replaceState(null,'','#'+f.dataset.id)}catch(_){}return}
     var cp=e.target.closest('[data-copy]');
     if(cp){copy(cp.dataset.copy,'Link copied')}
@@ -817,8 +929,8 @@ html.gated,html.gated body{overflow:hidden}
     return fetch(API+path,{method:opts.method||'GET',headers:h,body:opts.body?JSON.stringify(opts.body):undefined})
       .then(function(r){return r.json().catch(function(){return {}}).then(function(j){j._status=r.status;return j})});
   }
-  function applyClaims(j){ if(j&&j.claims){CLAIMS=j.claims; if(j.history) HISTORY=j.history; renderList(); if(CUR) open(CUR,false);} }
-  function refresh(){ return api('/claims').then(applyClaims).catch(function(){}); }
+  function applyClaims(j){ if(j&&j.claims){CLAIMS=j.claims; if(j.history) HISTORY=j.history; if(j.extra) mergeExtra(j.extra); renderList(); if(CUR) open(CUR,false);} }
+  function refresh(){ loadRequests(); return api('/claims').then(applyClaims).catch(function(){}); }
   function names(list){ list=list.map(function(id){return CO.filter(function(c){return c.id===id})[0].name});
     return list.length<2?list.join(''):list.slice(0,-1).join(', ')+' and '+list[list.length-1]; }
   function mine(){ return Object.keys(CLAIMS).filter(function(id){return CLAIMS[id].by===SESSION.user}); }
@@ -913,15 +1025,126 @@ html.gated,html.gated body{overflow:hidden}
   function releaseClaim(id){
     api('/admin/release',{method:'POST',body:{id:id}}).then(function(j){ if(j._status===200){applyClaims(j);toast('Claim released.')} else toast('Release did not go through. Try again.'); });
   }
+  /* REQUESTS */
+  var NEEDS=[['website','Website'],['voice','Voice agent'],['seo','SEO'],['chat','Website chat'],['booking','Booking page'],['email','Follow-up email'],['other','Other']];
+  var NEEDNAME={}; NEEDS.forEach(function(n){NEEDNAME[n[0]]=n[1]});
+  var RQ={mine:[],all:[],stats:null}, RQPICK={};
+  function hostOf(u){ try{ return new URL(u).hostname.replace(/^www\./,'').toLowerCase(); }catch(_){ return ''; } }
+  function matchCompany(u){
+    var h=hostOf(u); if(!h) return null;
+    return CO.filter(function(c){ return [c.old,c.site].some(function(x){ if(!x) return false; var hx=hostOf(x); if(hx!==h) return false; if(h.indexOf('github.io')<0) return true; try{return new URL(x).pathname.split('/')[1]===new URL(u).pathname.split('/')[1]}catch(_){return false} }); })[0]||null;
+  }
+  function fmtDate(t){ try{ return new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'}); }catch(_){ return ''; } }
+  function needChips(list,done){ return (list||[]).map(function(n){ var d=done&&done.indexOf(n)>=0; return '<span class="nchip'+(d?' done':'')+'">'+(d?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>':'')+esc(NEEDNAME[n]||n)+'</span>'; }).join(''); }
+  function setupRequests(){
+    var admin=SESSION&&SESSION.user==='admin';
+    $('req-user').hidden=admin; $('req-admin').hidden=!admin;
+    $('req-title').textContent='Requests';
+    $('req-sub').textContent=admin?'Everything Dan and Onarjae have asked for. Add the links, check off what is done, and it appears on their dashboard as new.':'Need something built for a company? Add its link, tick what it needs, and send it. Only you can see your requests.';
+    if(!admin&&!$('rq-needs').children.length){
+      $('rq-needs').innerHTML=NEEDS.map(function(n){return '<button type="button" class="rchip" data-need="'+n[0]+'" aria-pressed="false">'+n[1]+'</button>'}).join('');
+    }
+  }
+  function loadRequests(){
+    if(!SESSION) return;
+    if(SESSION.user==='admin') return api('/admin/requests').then(function(j){ if(j._status===200){ RQ.all=j.requests; RQ.stats=j; renderAdminRequests(); } }).catch(function(){});
+    return api('/requests').then(function(j){ if(j._status===200){ RQ.mine=j.requests; renderMyRequests(); } }).catch(function(){});
+  }
+  function reqCard(r,admin){
+    var co=r.companyId?CO.filter(function(c){return c.id===r.companyId})[0]:null;
+    var title=(co&&co.name)||r.company||hostOf(r.url)||r.url;
+    var status=r.status==='done'?'<span class="rstat done">Done '+fmtDate(r.doneAt)+'</span>':'<span class="rstat open">Open</span>';
+    var head='<div class="rc-top"><div class="rc-t"><b>'+esc(title)+'</b><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.url.replace(/^https:\/\//,''))+'</a></div>'+status+'</div>'+
+      '<div class="rc-meta">'+(admin?'From <b>'+esc(r.by==='rj'?'Onarjae':'Dan')+'</b> · ':'')+'Sent '+fmtDate(r.at)+'</div>'+
+      '<div class="rc-chips">'+needChips(r.needs,r.done)+'</div>'+(r.note?'<p class="rc-note">'+esc(r.note)+'</p>':'');
+    if(r.status==='done'){
+      var links=(r.site?'<a class="btn btn-light" href="'+esc(r.site)+'" target="_blank" rel="noopener">'+I.globe+'Website</a>':'')+(r.voice?'<a class="btn btn-light" href="'+esc(r.voice)+'" target="_blank" rel="noopener">'+I.phone+'Voice agent</a>':'');
+      return '<article class="rcard is-done">'+head+(links?'<div class="rc-links">'+links+'</div>':'')+(admin?'<div class="rc-links"><button type="button" class="btn btn-ghost" data-reopen="'+r.id+'">Reopen</button></div>':'')+'</article>';
+    }
+    if(!admin) return '<article class="rcard">'+head+'</article>';
+    var isNewCo=!r.companyId;
+    var picks=RQPICK[r.id]||(RQPICK[r.id]={});
+    return '<article class="rcard admin" data-req="'+r.id+'">'+head+
+      '<div class="rc-form">'+
+        (isNewCo?'<div class="req-grid three"><label class="req-field"><span>Company name</span><input data-f="company" value="'+esc(r.company||'')+'" placeholder="Company name"></label><label class="req-field"><span>Owner</span><input data-f="owner" placeholder="Owner name"></label><label class="req-field"><span>Town</span><input data-f="town" placeholder="Town, CT"></label></div>'
+          :'<p class="req-match">Updates <b>'+esc(co?co.name:r.companyId)+'</b> on the dashboard.</p>')+
+        '<div class="req-grid"><label class="req-field"><span>Website link</span><input data-f="site" type="url" placeholder="https://..." value="'+esc((co&&BASE[co.id]&&!BASE[co.id].site&&co.site)||'')+'"></label><label class="req-field"><span>Voice agent link</span><input data-f="voice" type="url" placeholder="https://..."></label></div>'+
+        '<div class="rc-check"><span>Check off what is done</span><div class="req-chips">'+r.needs.map(function(n){return '<button type="button" class="rchip" data-done="'+n+'" aria-pressed="'+(picks[n]?'true':'false')+'">'+esc(NEEDNAME[n]||n)+'</button>'}).join('')+'</div></div>'+
+        '<div class="req-actions"><button type="button" class="btn btn-dark" data-complete="'+r.id+'">Check off and add to dashboard</button><p class="req-err" data-err="'+r.id+'" role="alert"></p></div>'+
+      '</div></article>';
+  }
+  function renderMyRequests(){
+    $('rq-mine').innerHTML=RQ.mine.length?RQ.mine.map(function(r){return reqCard(r,false)}).join(''):'<p class="req-empty">No requests yet. Your first one shows up here once you send it.</p>';
+  }
+  var MOTIV=[[0,'Quiet for now. The next request is one good conversation away.'],[1,'It starts here. Every request is a business that said yes to a conversation.'],[5,'Momentum is building. The team is opening doors, so let’s deliver on every one.'],[10,'This is what growth looks like. Keep the promise to each owner who trusted us.'],[25,'A full pipeline. Every one of these is a family business counting on us to show up.']];
+  function renderAdminRequests(){
+    var st=RQ.stats||{total:0,open:0,done:0}, msg=MOTIV[0][1];
+    MOTIV.forEach(function(m){ if(st.total>=m[0]) msg=m[1]; });
+    var by={dan:0,rj:0}; RQ.all.forEach(function(r){ by[r.by]=(by[r.by]||0)+1; });
+    $('motiv').innerHTML='<div class="mv-num"><span class="mv-big">'+st.total+'</span><span class="mv-lbl">request'+(st.total===1?'':'s')+' asked for</span></div>'+
+      '<div class="mv-body"><p class="mv-msg">'+esc(msg)+'</p><div class="mv-stats"><span><b>'+st.open+'</b> waiting on you</span><span><b>'+st.done+'</b> delivered</span><span><b>'+by.dan+'</b> from Dan</span><span><b>'+by.rj+'</b> from Onarjae</span></div></div>';
+    var open=RQ.all.filter(function(r){return r.status!=='done'}), done=RQ.all.filter(function(r){return r.status==='done'});
+    $('rq-all').innerHTML=(open.length?open.map(function(r){return reqCard(r,true)}).join(''):'<p class="req-empty">Nothing waiting. New requests from Dan and Onarjae appear here.</p>')+
+      (done.length?'<h3 class="req-h">Delivered</h3>'+done.map(function(r){return reqCard(r,true)}).join(''):'');
+  }
+  function showMatch(){
+    var u=$('rq-url').value.trim(), m=matchCompany(u), el=$('rq-match');
+    if(m){ el.hidden=false; el.innerHTML='Already on the dashboard as <b>'+esc(m.name)+'</b>. This request will update it.'; if(!$('rq-name').value) $('rq-name').placeholder=m.name; }
+    else el.hidden=true;
+  }
+  document.addEventListener('input',function(e){ if(e.target&&e.target.id==='rq-url') showMatch(); });
+  document.addEventListener('click',function(e){
+    var ch=e.target.closest('#rq-needs .rchip');
+    if(ch){ var on=ch.getAttribute('aria-pressed')!=='true'; ch.setAttribute('aria-pressed',String(on)); return }
+    var dn=e.target.closest('[data-done]');
+    if(dn){ var card=dn.closest('[data-req]'), id=card.dataset.req, p=RQPICK[id]||(RQPICK[id]={}); p[dn.dataset.done]=!p[dn.dataset.done]; dn.setAttribute('aria-pressed',String(!!p[dn.dataset.done])); return }
+    var cp=e.target.closest('[data-complete]');
+    if(cp){ completeRequest(cp.dataset.complete,cp); return }
+    var ro=e.target.closest('[data-reopen]');
+    if(ro){ api('/admin/reopen',{method:'POST',body:{id:ro.dataset.reopen}}).then(function(j){ if(j._status===200){ toast('Request reopened.'); loadRequests(); } }); return }
+  });
+  function completeRequest(id,btn){
+    var card=document.querySelector('[data-req="'+id+'"]'), val=function(f){var el=card.querySelector('[data-f="'+f+'"]'); return el?el.value.trim():''};
+    var p=RQPICK[id]||{}, done=Object.keys(p).filter(function(k){return p[k]});
+    var err=card.querySelector('[data-err="'+id+'"]'); err.textContent='';
+    if(!done.length){ err.textContent='Check off at least one item that is done.'; return }
+    if(card.querySelector('[data-f="company"]')&&!val('company')){ err.textContent='Add the company name.'; return }
+    btn.disabled=true; btn.textContent='Adding…';
+    api('/admin/complete',{method:'POST',body:{id:id,company:val('company'),owner:val('owner'),town:val('town'),site:val('site'),voice:val('voice'),done:done}}).then(function(j){
+      btn.disabled=false; btn.textContent='Check off and add to dashboard';
+      if(j._status!==200){ err.textContent=j.error||'That did not go through. Try again.'; return }
+      delete RQPICK[id]; applyClaims(j); markSeen(j.companyId); renderList(); loadRequests();
+      toast('Checked off. It now shows as new on '+(j.request.by==='rj'?'Onarjae':'Dan')+'’s dashboard.');
+    }).catch(function(){ btn.disabled=false; btn.textContent='Check off and add to dashboard'; err.textContent='Could not reach the server. Try again.'; });
+  }
+  $('req-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var u=$('rq-url').value.trim(), needs=[].map.call(document.querySelectorAll('#rq-needs .rchip[aria-pressed="true"]'),function(b){return b.dataset.need});
+    var err=$('rq-err'); err.textContent='';
+    if(!/^https:\/\/\S+\.\S+/.test(u)){ if(/^[\w-]+(\.[\w-]+)+/.test(u)){ u='https://'+u; $('rq-url').value=u; } else { err.textContent='Add the company’s website link, like https://www.company.com'; $('rq-url').focus(); return } }
+    if(!needs.length){ err.textContent='Tick at least one thing the company needs.'; return }
+    var m=matchCompany(u), go=$('rq-go'); go.disabled=true; go.textContent='Sending…';
+    api('/requests',{method:'POST',body:{url:u,company:$('rq-name').value.trim()||(m?m.name:''),companyId:m?m.id:'',needs:needs,note:$('rq-note').value.trim()}}).then(function(j){
+      go.disabled=false; go.textContent='Submit request';
+      if(j._status===401){ signOut(); return }
+      if(j._status!==200){ err.textContent=j.error||'Your request did not go through. Try again.'; return }
+      RQ.mine=j.requests; renderMyRequests();
+      $('req-form').reset(); $('rq-match').hidden=true; [].forEach.call(document.querySelectorAll('#rq-needs .rchip'),function(b){b.setAttribute('aria-pressed','false')});
+      toast('Request sent. Starwell has it.');
+    }).catch(function(){ go.disabled=false; go.textContent='Submit request'; err.textContent='Could not reach the server. Check your connection and try again.'; });
+  });
+
   function setSession(s){
     SESSION=s; var g=$('gate');
+    [].forEach.call(document.querySelectorAll('.nav-req'),function(a){a.hidden=!s});
+    $('requests').hidden=!s;
     if(!s){ g.hidden=false; document.documentElement.classList.add('gated'); $('who').hidden=true; $('menu-out').hidden=true; $('claim-btn').hidden=true; return }
     g.hidden=true; document.documentElement.classList.remove('gated');
     $('who').hidden=false; $('who-name').textContent=s.user==='admin'?'Starwell admin':s.name;
     $('menu-out').hidden=false; $('menu-who').textContent=s.user==='admin'?'Starwell admin':s.name;
     $('who-i').innerHTML=s.user==='admin'?'<img src="assets/starwell-mark.png" alt="">':esc(s.name.charAt(0));
     var v=load('sw-view-'+s.user); VIEW=(v==='mine')?'mine':'all';
-    updateClaimBtn(); renderList(); if(CUR) open(CUR,false);
+    updateClaimBtn(); renderList(); if(CUR) open(CUR,false); setupRequests(); loadRequests();
   }
   function signOut(){ exitMode(true); VIEW='all'; NAVON='overview'; store('sw-session'); setSession(null); resetGate(); }
   $('who-out').addEventListener('click',signOut);
