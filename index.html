@@ -69,7 +69,7 @@ button{font:inherit;cursor:pointer}
 @media(min-width:640px){.brand-name{font-size:24px}}
 .hero-main{flex:1;display:flex;flex-direction:column;justify-content:space-between}
 .hero-copy{display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:32px}
-.hero h1{margin:0;font-family:var(--cooper);font-weight:400;font-size:2.2rem;line-height:1.12;letter-spacing:-.02em;color:var(--green);max-width:64rem;text-wrap:balance}
+.hero h1{text-decoration:underline;text-decoration-thickness:.045em;text-underline-offset:.14em;text-decoration-color:var(--green);text-decoration-skip-ink:auto;margin:0;font-family:var(--cooper);font-weight:400;font-size:2.2rem;line-height:1.12;letter-spacing:-.02em;color:var(--green);max-width:64rem;text-wrap:balance}
 .hero-sub{margin:16px 0 0;font-size:14px;color:var(--stone-600);max-width:26rem;line-height:1.625}
 .quote{margin:20px 0 0;max-width:34rem;width:100%}
 .q-text{margin:0;font-family:var(--cooper);font-size:1.05rem;line-height:1.55;color:var(--stone-700);text-wrap:pretty;transition:opacity 1.2s cubic-bezier(.25,.1,.25,1),filter 1.2s cubic-bezier(.25,.1,.25,1)}
@@ -380,13 +380,13 @@ button{font:inherit;cursor:pointer}
     'Providing value is the key to building lasting business relationships.',
     'Stop trying to convince people to buy from you. Just focus on providing value.',
     'The best rule in business and life: be valuable. Contribute value. Everything else, money, success, influence, is just the exhaust.',
-    '\u201CNever start a business just to make money. Start a business to make a difference.\u201D',
+    'Never start a business just to make money. Start a business to make a difference.',
     'For businesses to be successful, they need to constantly ask the question: how can we provide value to our customers? At the end of the day, that is what matters.',
     'Successful companies create value by providing products or services their customers value more highly than available alternatives. They do this while consuming fewer resources, leaving more resources available to satisfy other needs in society. Value creation involves making people\u2019s lives better. It is contributing to prosperity in society.',
     'A successful business should create value for others, not merely wealth for its owner.',
     'You don\u2019t build a business. You build people, and then people build the business.',
     'I never dreamed about success. I worked for it.'
-  ];
+  ].map(function(q){return '\u201C'+q+'\u201D'});
   (function(){
     var box=$('q-text'),typed=$('q-typed'),caret=box.querySelector('.q-caret');
     var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
