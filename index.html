@@ -331,6 +331,8 @@ html.gated,html.gated body{overflow:hidden}
 @media(min-width:768px){.litem.is-new{grid-template-columns:64px 96px minmax(0,1fr) auto}}
 .new-pill{justify-self:center;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--green);border-radius:99px;padding:4px 9px;box-shadow:0 0 0 3px rgba(255,255,255,.9)}
 .req-sec{padding-top:0}
+.rq-copy svg{width:16px;height:16px}
+.rq-copy{border-color:var(--stone-300)}
 .req-form{background:var(--white);border:1px solid var(--stone-200);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:16px;margin-bottom:36px}
 .req-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 @media(min-width:720px){.req-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.req-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -529,7 +531,7 @@ html.gated,html.gated body{overflow:hidden}
     <div class="sec-head"><div>
       <h2 id="req-title">Requests</h2>
       <p id="req-sub"></p>
-    </div></div>
+    </div><button type="button" class="btn btn-light rq-copy" id="rq-copy" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy all links</button></div>
     <div id="req-user" hidden>
       <form class="req-form" id="req-form" novalidate>
         <div class="req-grid">
@@ -1074,10 +1076,12 @@ html.gated,html.gated body{overflow:hidden}
       '</div></article>';
   }
   function renderMyRequests(){
+    setTimeout(syncCopyBtn,0);
     $('rq-mine').innerHTML=RQ.mine.length?RQ.mine.map(function(r){return reqCard(r,false)}).join(''):'<p class="req-empty">No requests yet. Your first one shows up here once you send it.</p>';
   }
   var MOTIV=[[0,'Quiet for now. The next request is one good conversation away.'],[1,'It starts here. Every request is a business that said yes to a conversation.'],[5,'Momentum is building. The team is opening doors, so let’s deliver on every one.'],[10,'This is what growth looks like. Keep the promise to each owner who trusted us.'],[25,'A full pipeline. Every one of these is a family business counting on us to show up.']];
   function renderAdminRequests(){
+    setTimeout(syncCopyBtn,0);
     var st=RQ.stats||{total:0,open:0,done:0}, msg=MOTIV[0][1];
     MOTIV.forEach(function(m){ if(st.total>=m[0]) msg=m[1]; });
     var by={dan:0,rj:0}; RQ.all.forEach(function(r){ by[r.by]=(by[r.by]||0)+1; });
@@ -1087,6 +1091,23 @@ html.gated,html.gated body{overflow:hidden}
     $('rq-all').innerHTML=(open.length?open.map(function(r){return reqCard(r,true)}).join(''):'<p class="req-empty">Nothing waiting. New requests from Dan and Onarjae appear here.</p>')+
       (done.length?'<h3 class="req-h">Delivered</h3>'+done.map(function(r){return reqCard(r,true)}).join(''):'');
   }
+  function reqList(){ return SESSION&&SESSION.user==='admin'?RQ.all:RQ.mine; }
+  function syncCopyBtn(){ var l=reqList()||[]; $('rq-copy').hidden=!l.length; }
+  function copyRequestLinks(){
+    var list=reqList()||[], n=0, groups={}, order=[], admin=SESSION.user==='admin';
+    list.forEach(function(r){
+      var co=r.companyId?CO.filter(function(c){return c.id===r.companyId})[0]:null;
+      var name=(co&&co.name)||r.company||hostOf(r.url)||r.url, key=r.companyId||hostOf(r.url)||name;
+      var g=groups[key]||(groups[key]={name:name,rows:[],seen:{},by:{},done:true}); if(order.indexOf(key)<0) order.push(key);
+      g.by[r.by==='rj'?'Onarjae':'Dan']=1; if(r.status!=='done') g.done=false;
+      function add(label,u){ if(!u||g.seen[u]) return; g.seen[u]=1; g.rows.push(label+': '+u); n++; }
+      add('Current website',r.url); add('New website',r.site||(co&&co.site)); add('Voice agent',r.voice||(co&&co.voice));
+    });
+    var blocks=order.map(function(k){var g=groups[k]; return g.rows.length?g.name+'  ·  '+(admin?'from '+Object.keys(g.by).join(' & ')+'  ·  ':'')+(g.done?'Done':'Open')+'\n'+g.rows.join('\n'):''}).filter(Boolean);
+    if(!n){ toast('No links to copy yet'); return; }
+    copy(blocks.join('\n\n'),'Copied '+n+' link'+(n===1?'':'s')+' from '+blocks.length+' compan'+(blocks.length===1?'y':'ies'));
+  }
+  $('rq-copy').addEventListener('click',copyRequestLinks);
   function showMatch(){
     var u=$('rq-url').value.trim(), m=matchCompany(u), el=$('rq-match');
     if(m){ el.hidden=false; el.innerHTML='Already on the dashboard as <b>'+esc(m.name)+'</b>. This request will update it.'; if(!$('rq-name').value) $('rq-name').placeholder=m.name; }
