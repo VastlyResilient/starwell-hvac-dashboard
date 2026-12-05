@@ -331,6 +331,30 @@ html.gated,html.gated body{overflow:hidden}
 @media(min-width:768px){.litem.is-new{grid-template-columns:64px 96px minmax(0,1fr) auto}}
 .new-pill{justify-self:center;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--green);border-radius:99px;padding:4px 9px;box-shadow:0 0 0 3px rgba(255,255,255,.9)}
 .req-sec{padding-top:0}
+/* notifications: one per finished request, newest on top */
+.nbadge{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:6px;padding:0 5px;border-radius:99px;background:var(--rust);color:#fff;font-size:11px;font-weight:700;line-height:1;vertical-align:1px}
+.burger{position:relative}
+.burger.has-note::after{content:"";position:absolute;top:4px;right:3px;width:9px;height:9px;border-radius:50%;background:var(--rust);box-shadow:0 0 0 2px #fff}
+.note-bar{margin:-14px 0 16px}
+.note-bar:has(#note-read[hidden]){display:none}
+.note-bar .btn{padding:7px 14px;font-size:13px}
+.note-list{display:flex;flex-direction:column;gap:12px}
+.note{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;background:var(--inner);border:1px solid var(--stone-200);border-radius:16px;padding:16px 18px}
+.note.is-new{background:var(--white);border-color:transparent;box-shadow:0 0 0 1px rgba(8,21,12,.08),0 10px 28px rgba(8,21,12,.10)}
+.note-ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--emerald-bg);color:var(--emerald-ink)}
+.note-ic svg{width:20px;height:20px}
+.note-b{display:flex;flex-direction:column;gap:8px;min-width:0}
+.note-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.note-top b{font-size:16px;line-height:1.35;color:var(--green);overflow-wrap:anywhere}
+.note-new{flex:none;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--rust);border-radius:99px;padding:4px 9px}
+.note-when{margin:0;font-size:13px;color:var(--stone-500)}
+.note-rows{margin:0;display:flex;flex-direction:column;gap:6px}
+.note-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--stone-600)}
+.note-row>span:first-child{font-weight:600;color:var(--stone-700);margin-right:2px}
+.note .nchip{background:var(--white)}
+.note.is-new .nchip{background:var(--inner)}
+.note .rc-links{margin-top:2px}
+@media(max-width:479px){.note{grid-template-columns:minmax(0,1fr)}.note-ic{display:none}}
 .rq-copy svg{width:16px;height:16px}
 .rq-copy{border-color:var(--stone-300)}
 .req-form{background:var(--white);border:1px solid var(--stone-200);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:16px;margin-bottom:36px}
@@ -430,6 +454,7 @@ html.gated,html.gated body{overflow:hidden}
       <a href="#overview" class="on" data-view="overview">Overview</a>
       <a href="#folders" data-view="all">Companies</a>
       <a href="#folders" data-view="mine" class="nav-mine" hidden>My companies</a>
+      <a href="#notifications" data-view="notifications" class="nav-note" hidden>Notifications<span class="nbadge" hidden></span></a>
       <a href="#requests" data-view="requests" class="nav-req" hidden>Requests</a>
     </nav>
     <div class="nav-right">
@@ -441,7 +466,7 @@ html.gated,html.gated body{overflow:hidden}
     </button>
     </div>
     <div class="menu wrap" id="menu" hidden>
-      <a href="#overview" data-view="overview">Overview</a><a href="#folders" data-view="all">Companies</a><a href="#folders" data-view="mine" class="nav-mine" hidden>My companies</a><a href="#requests" data-view="requests" class="nav-req" hidden>Requests</a>
+      <a href="#overview" data-view="overview">Overview</a><a href="#folders" data-view="all">Companies</a><a href="#folders" data-view="mine" class="nav-mine" hidden>My companies</a><a href="#notifications" data-view="notifications" class="nav-note" hidden>Notifications<span class="nbadge" hidden></span></a><a href="#requests" data-view="requests" class="nav-req" hidden>Requests</a>
       <button type="button" class="menu-out" id="menu-out" hidden>Sign out <b id="menu-who"></b></button>
     </div>
   </header>
@@ -526,6 +551,16 @@ html.gated,html.gated body{overflow:hidden}
     </div>
   </div></div>
 </section>
+<section class="sec req-sec" id="notifications" hidden>
+  <div class="wrap"><div class="inner">
+    <div class="sec-head"><div>
+      <h2>Notifications</h2>
+      <p id="note-sub"></p>
+    </div></div>
+    <div class="note-bar"><button type="button" class="btn btn-light rq-copy" id="note-read" hidden>Mark all as read</button></div>
+    <div class="note-list" id="note-list"></div>
+  </div></div>
+</section>
 <section class="sec req-sec" id="requests" hidden>
   <div class="wrap"><div class="inner">
     <div class="sec-head"><div>
@@ -590,6 +625,7 @@ html.gated,html.gated body{overflow:hidden}
   ];
   CO.sort(function(a,b){return a.name.toLowerCase().localeCompare(b.name.toLowerCase())});
   var I={
+    check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>',
     folder:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
     globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
     phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
@@ -1050,7 +1086,7 @@ html.gated,html.gated body{overflow:hidden}
   function loadRequests(){
     if(!SESSION) return;
     if(SESSION.user==='admin') return api('/admin/requests').then(function(j){ if(j._status===200){ RQ.all=j.requests; RQ.stats=j; renderAdminRequests(); } }).catch(function(){});
-    return api('/requests').then(function(j){ if(j._status===200){ RQ.mine=j.requests; renderMyRequests(); } }).catch(function(){});
+    return api('/requests').then(function(j){ if(j._status===200){ RQ.mine=j.requests; RQ.who=SESSION&&SESSION.user; renderMyRequests(); } }).catch(function(){});
   }
   function reqCard(r,admin){
     var co=r.companyId?CO.filter(function(c){return c.id===r.companyId})[0]:null;
@@ -1076,9 +1112,50 @@ html.gated,html.gated body{overflow:hidden}
       '</div></article>';
   }
   function renderMyRequests(){
-    setTimeout(syncCopyBtn,0);
+    setTimeout(syncCopyBtn,0); renderNotes();
     $('rq-mine').innerHTML=RQ.mine.length?RQ.mine.map(function(r){return reqCard(r,false)}).join(''):'<p class="req-empty">No requests yet. Your first one shows up here once you send it.</p>';
   }
+  /* NOTIFICATIONS: one per finished request (so one per company), newest first, for Dan and Onarjae only.
+     They come from the person's own requests, so nothing is shown that the server has not recorded. Read marks are kept per person on this device. */
+  var NOTE_FRESH={};
+  function noteKey(r){ return r.id+'@'+r.doneAt; }
+  function noteRead(){ return (SESSION&&load('sw-notes-'+SESSION.user))||{}; }
+  function noteList(){ if(!SESSION||SESSION.user==='admin'||RQ.who!==SESSION.user) return []; return RQ.mine.filter(function(r){return r.status==='done'&&r.doneAt}).sort(function(a,b){return a.doneAt<b.doneAt?1:(a.doneAt>b.doneAt?-1:0)}); }
+  function needLabel(n){ var m=NEEDS.filter(function(x){return x[0]===n})[0]; return m?m[1]:n; }
+  function fmtWhen(t){ try{ return new Date(t).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }catch(_){ return ''; } }
+  function noteCard(r,read){
+    var co=r.companyId?CO.filter(function(c){return c.id===r.companyId})[0]:null;
+    var name=(co&&co.name)||r.company||hostOf(r.url)||r.url, k=noteKey(r), fresh=!read[k]||NOTE_FRESH[k];
+    var done=r.done||[], left=(r.needs||[]).filter(function(n){return done.indexOf(n)<0});
+    var rows=(done.length?'<div class="note-row"><span>Finished</span>'+done.map(function(n){return '<span class="nchip done">'+I.check+esc(needLabel(n))+'</span>'}).join('')+'</div>':'')+
+      (left.length?'<div class="note-row"><span>Still to come</span>'+left.map(function(n){return '<span class="nchip">'+esc(needLabel(n))+'</span>'}).join('')+'</div>':'');
+    var links=(r.site?'<a class="btn btn-light" href="'+esc(r.site)+'" target="_blank" rel="noopener">'+I.globe+'Website</a>':'')+(r.voice?'<a class="btn btn-light" href="'+esc(r.voice)+'" target="_blank" rel="noopener">'+I.phone+'Voice agent</a>':'')+(co?'<button type="button" class="btn btn-light" data-note-open="'+esc(co.id)+'">Open folder</button>':'');
+    return '<article class="note'+(fresh?' is-new':'')+'" data-note="'+esc(k)+'"><span class="note-ic">'+I.check+'</span><div class="note-b">'+
+      '<div class="note-top"><b>'+esc(name)+' is ready</b>'+(fresh?'<span class="note-new">New</span>':'')+'</div>'+
+      '<p class="note-when">Finished '+esc(fmtWhen(r.doneAt))+' · you asked on '+esc(fmtDate(r.at))+'</p>'+
+      (rows?'<div class="note-rows">'+rows+'</div>':'')+(links?'<div class="rc-links">'+links+'</div>':'')+'</div></article>';
+  }
+  function renderNotes(){
+    var rep=!!(SESSION&&SESSION.user!=='admin');
+    [].forEach.call(document.querySelectorAll('.nav-note'),function(a){a.hidden=!rep});
+    $('notifications').hidden=!rep; if(!rep){ $('burger').classList.remove('has-note'); $('note-list').innerHTML=''; return; }
+    var list=noteList(), read=noteRead(), unread=list.filter(function(r){return !read[noteKey(r)]});
+    unread.forEach(function(r){ NOTE_FRESH[noteKey(r)]=1; });
+    [].forEach.call(document.querySelectorAll('.nbadge'),function(b){b.hidden=!unread.length; b.textContent=unread.length; b.setAttribute('aria-label',unread.length+' new');});
+    $('burger').classList.toggle('has-note',!!unread.length);
+    $('note-read').hidden=!unread.length;
+    $('note-sub').textContent=list.length?(unread.length?unread.length+' new. ':'')+'One note for each company we finished for you, newest first.':'When we finish a company you asked for, a note lands here.';
+    $('note-list').innerHTML=list.length?list.map(function(r){return noteCard(r,read)}).join(''):'<p class="req-empty">Nothing yet. Your first finished request shows up here.</p>';
+  }
+  function markNotes(keys){ if(!SESSION||SESSION.user==='admin') return; var read=noteRead(), ch=false; keys.forEach(function(k){ if(!read[k]){read[k]=Date.now(); ch=true;} }); if(ch){ store('sw-notes-'+SESSION.user,read); renderNotes(); } }
+  $('note-read').addEventListener('click',function(){ NOTE_FRESH={}; markNotes(noteList().map(noteKey)); });
+  $('note-list').addEventListener('click',function(e){
+    var n=e.target.closest('.note'); if(!n) return;
+    var o=e.target.closest('[data-note-open]'); if(o) open(o.dataset.noteOpen,true);
+    if(e.target.closest('a,button')){ delete NOTE_FRESH[n.dataset.note]; markNotes([n.dataset.note]); }
+  });
+  /* once the stack has been on screen for a moment the count clears; the New tags stay until the next visit */
+  if('IntersectionObserver' in window){ var noteT; new IntersectionObserver(function(en){ clearTimeout(noteT); if(en[0].isIntersecting) noteT=setTimeout(function(){ markNotes(noteList().map(noteKey)); },2500); },{threshold:.35}).observe($('note-list')); }
   var MOTIV=[[0,'Quiet for now. The next request is one good conversation away.'],[1,'It starts here. Every request is a business that said yes to a conversation.'],[5,'Momentum is building. The team is opening doors, so let’s deliver on every one.'],[10,'This is what growth looks like. Keep the promise to each owner who trusted us.'],[25,'A full pipeline. Every one of these is a family business counting on us to show up.']];
   function renderAdminRequests(){
     setTimeout(syncCopyBtn,0);
@@ -1159,13 +1236,13 @@ html.gated,html.gated body{overflow:hidden}
     SESSION=s; var g=$('gate');
     [].forEach.call(document.querySelectorAll('.nav-req'),function(a){a.hidden=!s});
     $('requests').hidden=!s;
-    if(!s){ g.hidden=false; document.documentElement.classList.add('gated'); $('who').hidden=true; $('menu-out').hidden=true; $('claim-btn').hidden=true; return }
+    if(!s){ NOTE_FRESH={}; renderNotes(); g.hidden=false; document.documentElement.classList.add('gated'); $('who').hidden=true; $('menu-out').hidden=true; $('claim-btn').hidden=true; return }
     g.hidden=true; document.documentElement.classList.remove('gated');
     $('who').hidden=false; $('who-name').textContent=s.user==='admin'?'Starwell admin':s.name;
     $('menu-out').hidden=false; $('menu-who').textContent=s.user==='admin'?'Starwell admin':s.name;
     $('who-i').innerHTML=s.user==='admin'?'<img src="assets/starwell-mark.png" alt="">':esc(s.name.charAt(0));
     var v=load('sw-view-'+s.user); VIEW=(v==='mine')?'mine':'all';
-    updateClaimBtn(); renderList(); if(CUR) open(CUR,false); setupRequests(); loadRequests();
+    updateClaimBtn(); renderList(); if(CUR) open(CUR,false); setupRequests(); renderNotes(); loadRequests();
   }
   function signOut(){ exitMode(true); VIEW='all'; NAVON='overview'; store('sw-session'); setSession(null); resetGate(); }
   $('who-out').addEventListener('click',signOut);
