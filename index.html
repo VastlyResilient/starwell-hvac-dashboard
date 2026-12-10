@@ -1338,11 +1338,18 @@ html.gated,html.gated body{overflow:hidden}
   }
   function nameOfReq(r){ var co=r.companyId?CO.filter(function(c){return c.id===r.companyId})[0]:null; return (co&&co.name)||r.company||hostOf(r.url)||r.url; }
   function renderAdminRequestsNow(){
-    var st=RQ.stats||{total:0,open:0,done:0}, msg=MOTIV[0][1];
-    MOTIV.forEach(function(m){ if(st.total>=m[0]) msg=m[1]; });
-    var by={dan:0,rj:0}; RQ.all.forEach(function(r){ by[r.by]=(by[r.by]||0)+1; });
-    $('motiv').innerHTML='<div class="mv-num"><span class="mv-big">'+st.total+'</span><span class="mv-lbl">request'+(st.total===1?'':'s')+' asked for</span></div>'+
-      '<div class="mv-body"><p class="mv-msg">'+esc(msg)+'</p><div class="mv-stats"><span><b>'+st.open+'</b> waiting on you</span><span><b>'+st.done+'</b> delivered</span><span><b>'+by.dan+'</b> from Dan</span><span><b>'+by.rj+'</b> from Onarjae</span></div></div>';
+    // the big number counts only requests still to do; it drops as each one is checked off
+    var openList=RQ.all.filter(function(r){return r.status!=='done'}), left=openList.length, delivered=RQ.all.length-left;
+    var msg=left?MOTIV[1][1]:'All caught up. Every request has been delivered.';
+    if(left) MOTIV.forEach(function(m){ if(m[0]&&left>=m[0]) msg=m[1]; });
+    var by={dan:0,rj:0}; openList.forEach(function(r){ by[r.by]=(by[r.by]||0)+1; });
+    var prev=+((document.querySelector('#motiv .mv-big')||{}).textContent||left);
+    $('motiv').innerHTML='<div class="mv-num"><span class="mv-big">'+prev+'</span><span class="mv-lbl">request'+(left===1?'':'s')+' still to do</span></div>'+
+      '<div class="mv-body"><p class="mv-msg">'+esc(msg)+'</p><div class="mv-stats">'+(left?'<span><b>'+by.dan+'</b> from Dan</span><span><b>'+by.rj+'</b> from Onarjae</span>':'')+'<span><b>'+delivered+'</b> delivered so far</span></div></div>';
+    (function(el,from,to){ if(from===to||isNaN(from)||matchMedia('(prefers-reduced-motion: reduce)').matches){ el.textContent=to; return }
+      var t0=performance.now(), dur=Math.min(900,180*Math.abs(to-from)+300);
+      (function step(t){ var k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3); el.textContent=Math.round(from+(to-from)*e); if(k<1) requestAnimationFrame(step); })(t0);
+    })(document.querySelector('#motiv .mv-big'),prev,left);
     var open=RQ.all.filter(function(r){return r.status!=='done'}).sort(byNewest('at')), done=RQ.all.filter(function(r){return r.status==='done'}).sort(byNewest('doneAt'));
     $('rq-all').innerHTML=(open.length?open.map(function(r){return reqCard(r,true)}).join(''):'<p class="req-empty">Nothing waiting. New requests from Dan and Onarjae appear here.</p>')+
       (done.length?'<h3 class="req-h">Delivered</h3>'+done.map(function(r){return reqCard(r,true)}).join(''):'');
