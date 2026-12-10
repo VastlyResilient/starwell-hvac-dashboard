@@ -395,6 +395,44 @@ html.gated,html.gated body{overflow:hidden}
 .rc-links{display:flex;gap:8px;flex-wrap:wrap}
 .rc-links .btn{padding:7px 14px;font-size:13px}
 .rc-form{display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--stone-200);padding-top:14px}
+.rcard.is-fresh{background:var(--white);border-color:transparent;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(8,21,12,.06),0 0 26px 6px rgba(255,255,255,.95),0 12px 32px rgba(8,21,12,.12);cursor:pointer}
+.rc-fresh{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--green);border-radius:99px;padding:4px 9px;margin-right:6px;vertical-align:2px}
+.rc-when{font-size:12px;color:var(--emerald-ink);font-weight:600}
+.rc-mail{border:1px solid var(--stone-200);border-radius:14px;background:var(--white);padding:12px 14px;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center}
+.rc-mail .att-i{width:36px;height:36px}
+.rc-mail b{display:block;font-size:14px;color:var(--stone-800)}
+.rc-mail small{display:block;font-size:12px;color:var(--stone-500);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc-mail .btn{padding:7px 14px;font-size:13px}
+@media(max-width:560px){.rc-mail{grid-template-columns:36px minmax(0,1fr)}.rc-mail .btn{grid-column:1/-1;justify-self:end}}
+.req-h2{margin-top:8px}
+.gm-none{color:var(--stone-500);font-style:italic}
+.req-banner{display:block;margin:0 0 18px;padding:12px 16px;border-radius:14px;background:var(--emerald-bg);color:var(--emerald-ink);font-size:14px}
+.req-banner b{color:var(--green)}
+.rc-files{display:flex;flex-direction:column;gap:8px}
+.rc-files-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13px;font-weight:600;color:var(--stone-700)}
+.rc-files-h small{font-weight:400;color:var(--stone-500)}
+.att{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:12px;background:var(--white);border:1px solid var(--stone-200);border-radius:14px;padding:10px 12px;min-width:0}
+.rcard.is-done .att{background:var(--white)}
+.att-i{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--emerald-bg);color:var(--emerald-ink)}
+.att-i svg{width:20px;height:20px}
+.att-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.att-t b{font-size:14px;color:var(--stone-800);overflow-wrap:anywhere}
+.att-t small{font-size:12px;color:var(--stone-500);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.att-t input{font:inherit;font-size:14px;font-weight:600;color:var(--stone-800);border:1px solid transparent;border-radius:8px;padding:4px 6px;margin:-4px -6px;background:transparent;min-width:0;width:100%}
+.att-t input:hover{border-color:var(--stone-200)}
+.att-t input:focus{outline:2px solid var(--green);outline-offset:0;background:var(--white)}
+.att-acts{display:flex;gap:6px;align-items:center}
+.att-acts .btn{padding:7px 12px;font-size:13px}
+.att-acts .btn svg{width:15px;height:15px}
+.att-x{background:none;border:0;padding:8px;border-radius:8px;color:var(--stone-500);display:grid;place-items:center}
+.att-x:hover{background:var(--inner);color:var(--red-ink)}
+.att-x svg{width:16px;height:16px}
+.att-bar{height:4px;border-radius:99px;background:var(--stone-200);overflow:hidden;margin-top:4px}
+.att-bar i{display:block;height:100%;background:var(--green);transition:width .2s}
+.att.up .att-i{background:var(--inner);color:var(--stone-500)}
+.att-add{align-self:flex-start;border:1px dashed var(--stone-300)!important;background:var(--white)!important;color:var(--stone-700)!important}
+.att-add svg{width:16px;height:16px}
+@media(max-width:560px){.att{grid-template-columns:36px minmax(0,1fr);}.att-i{width:36px;height:36px}.att-acts{grid-column:1/-1;justify-content:flex-end}}
 .rc-check>span{display:block;font-size:13px;font-weight:600;color:var(--stone-700);margin-bottom:8px}
 .motiv{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;background:var(--green);color:#f3ece2;border-radius:20px;padding:24px;margin-bottom:24px;position:relative;overflow:hidden}
 .motiv::before{content:"";position:absolute;right:-80px;top:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(closest-side,rgba(16,185,129,.25),transparent);pointer-events:none}
@@ -625,6 +663,13 @@ html.gated,html.gated body{overflow:hidden}
   ];
   CO.sort(function(a,b){return a.name.toLowerCase().localeCompare(b.name.toLowerCase())});
   var I={
+    mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+    clip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg>',
+    down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+    film:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg>',
+    doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+    pic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',
+    x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>',
     folder:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
     globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
@@ -678,6 +723,7 @@ html.gated,html.gated body{overflow:hidden}
       if(c.dyn){ c.name=x.name||c.name; c.owner=x.owner||c.owner; c.town=x.town||c.town; c.old=x.old||c.old; }
       if(x.site){ c.site=x.site; delete c.siteNote; }
       if(x.voice) c.voice=x.voice;
+      if(x.email) c.email=x.email; if(x.praise) c.praise=x.praise;
       c.updatedAt=x.updatedAt; c.done=x.done||[];
     });
     CO.sort(function(a,b){return a.name.toLowerCase().localeCompare(b.name.toLowerCase())});
@@ -815,16 +861,63 @@ html.gated,html.gated body{overflow:hidden}
     var pick=load('sw-sign-'+c.id); if(pick&&SIGNERS[pick]) return {key:pick,locked:false};
     return {key:(SESSION&&SIGNERS[SESSION.user])?SESSION.user:'dan',locked:false};
   }
+  /* Auto follow-up email for companies delivered through Requests (same Starwell rules: Carnegie warmth, Hormozi clarity, 120-170 words, facts only). */
+  function reqsFor(id){ if(!RQ) return []; return (RQ.all&&RQ.all.length?RQ.all:RQ.mine||[]).filter(function(r){return r.companyId===id&&r.status==='done'}).sort(byNewest('doneAt')); }
+  function cap(t){ return t.charAt(0).toUpperCase()+t.slice(1); }
+  function autoEmail(c){
+    var reqs=reqsFor(c.id), files=[]; reqs.forEach(function(r){ (r.files||[]).forEach(function(f){ files.push({f:f,seo:(r.needs||[]).indexOf('seo')>=0}); }); });
+    var vids=files.filter(function(x){return /video/i.test(x.f.type||'')||/\.(mp4|mov|m4v|webm)$/i.test(x.f.name)}), docs=files.filter(function(x){return vids.indexOf(x)<0});
+    var first=(c.owner||'').trim().split(/\s+/)[0]||'', town=(c.town||'').replace(/,.*$/,'').trim();
+    var items=[], n=0, many=(c.site?1:0)+(c.voice?1:0)+vids.length+docs.length>2;
+    if(c.site) items.push('**'+(++n)+'. Your new website:** '+c.site+'\n- **Easier to find:** Google and AI assistants like ChatGPT can clearly see what you do and where.\n- **Built to get the call:** Call and Book buttons on every screen.'+(many?'':'\n- **Clear on a phone:** each service has its own simple page, so a homeowner finds the answer fast.'));
+    if(c.voice) items.push('**'+(++n)+'. Your voice agent:** '+c.voice+'\n- '+VA);
+    vids.concat(docs).forEach(function(x){ var isV=vids.indexOf(x)>=0;
+      items.push('**'+(++n)+'. '+cap(x.f.label)+':** '+API+'/files/'+x.f.id+(isV&&x.seo?'\n- **Easier to find:** how Google and AI assistants like ChatGPT see your business.'+(many?'':'\n- **Plain words:** what it means for your calls, with no jargon.'):isV?'\n- **Short and clear:** easy to watch on your phone.':''));
+    });
+    if(!n) return null;
+    var base=EMAILS[c.id], m=base&&base.body.match(/^Hi [^\n]+\n\n([^\n]+)/);
+    var praise=(c.praise||'').trim().replace(/[.!]+$/,'');
+    var open=praise?'Thanks for taking my call. '+cap(praise)+' is rare'+(town?', and it shows how well you take care of '+town+' homeowners.':', and it shows how well you take care of your customers.')
+      :m?m[1]:'Thanks for taking my call. '+(town?'Homeowners in '+town+' count on '+c.name:'Your customers count on '+c.name)+', and your website should show that the moment it opens.';
+    var risk=n>1?'All of this is ready, with nothing to set up, and yours to keep either way at no cost. If anything feels off, tell me and I\u2019ll adjust it.':'It is ready now, there is nothing for you to set up, and it is yours to keep either way, at no cost. If anything doesn\u2019t feel right, tell me and I\u2019ll adjust it.';
+    var subj=c.site&&c.voice?'more booked calls from your new site and phone agent':c.site?'a website built to turn visitors into booked jobs':c.voice?'every call answered, even after hours':vids.length?'a quick look at how homeowners find you online':'the files we put together for you';
+    var subject=first?first+', '+subj:cap(subj);
+    var what=[c.site?'the new website':'',c.voice?'the voice agent':'',vids.length?(vids.length===1?'a video':vids.length+' videos'):'',docs.length?(docs.length===1?'a file':docs.length+' files'):''].filter(Boolean);
+    var whatTxt=what.length<2?what.join(''):what.slice(0,-1).join(', ')+' and '+what[what.length-1];
+    var notes=reqs.map(function(r){return r.note}).filter(Boolean);
+    var needs=[].concat.apply([],reqs.map(function(r){return r.needs||[]})).filter(function(v,i,a){return a.indexOf(v)===i}).map(function(k){return (NEEDNAME[k]||k).toLowerCase()});
+    var check=[];
+    if(!c.email) check.push('Add the owner\u2019s email address.'); else check.push('Confirm '+c.email+' is the address the owner reads.');
+    if(!first) check.push('Add the owner\u2019s first name to the greeting and subject.');
+    if(praise) check.push('Double-check the praise line: \u201C'+praise+'\u201D.');
+    if(files.length) check.push('Open each file link once to make sure it downloads.');
+    check.push('Confirm Thursday or Friday works for you.');
+    return {to:c.email||'',ready:true,auto:true,subject:subject,
+      body:(first?'Hi '+first+',':'Hi there,')+'\n\n'+open+'\n\n'+items.join('\n\n')+'\n\n'+risk+'\n\n'+(n>1?CLOSE2:CLOSE),
+      why:{open:praise?'It opens by thanking the owner and naming one true thing their customers already say about them, so it reads as respect, not a pitch.':m?'The opener keeps the specific compliment already written for '+c.name+', so the thanks stays personal and true.':'With no verified rating to quote yet, the opener credits the homeowners who rely on '+c.name+' instead of inventing a number. Add a true praise line to make it sharper.',
+        lead:'It leads with what was just delivered: '+whatTxt+'. Each item is numbered with its link on the same line, so the owner sees exactly what they get.',
+        fit:'Short benefits, no risk and one small ask (15 minutes, Thursday or Friday) make it easy to say yes'+(notes.length?', and it matches what we heard on the call.':'.'),
+        check:check},
+      know:[notes.length?notes.join(' '):'Help with '+(needs.length?needs.join(', '):'their online presence')+'.',
+        cap(whatTxt)+(c.site?', with Call and Book on every screen':'')+(c.voice?', and calls answered around the clock':'')+'.',
+        c.voice?'Fewer missed calls and more booked jobs, without adding office staff.':c.site?'More homeowners who find them online turn into calls and booked jobs.':'The owner sees clearly how customers find them and what to do next.']};
+  }
+  function emailFor(c){
+    var e0=EMAILS[c.id], a=null, fresh=reqsFor(c.id).length;
+    if(!e0||fresh){ a=autoEmail(c); }
+    if(e0&&a){ var stale=(c.site&&e0.body.indexOf(c.site)<0)||(c.voice&&e0.body.indexOf(c.voice)<0)||a.body.indexOf('/files/')>=0; if(!stale) a=null; else { a.to=a.to||e0.to; if(e0.to){ a.check=a.why.check=a.why.check.filter(function(x){return x.indexOf('Add the owner\u2019s email')<0}); } } }
+    return a||e0||null;
+  }
   function renderMail(c){
-    var e0=EMAILS[c.id], box=$('mail'); if(!e0){box.hidden=true;return}
+    var e0=emailFor(c), box=$('mail'); if(!e0){box.hidden=true;return}
     box.hidden=false;
     var sg=signerFor(c);
-    var e={to:e0.to,ready:e0.ready,subject:e0.subject,why:e0.why,body:e0.body.replace('Dan Rivera\nStarwell SI',SIGNERS[sg.key]+'\nStarwell SI')};
+    var e={to:e0.to,ready:e0.ready,auto:e0.auto,subject:e0.subject,why:e0.why,body:e0.body.replace('Dan Rivera\nStarwell SI',SIGNERS[sg.key]+'\nStarwell SI')};
     var words=bodyText(e.body).split(/\s+/).filter(Boolean).length;
     var gm='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(e.to)+'&su='+encodeURIComponent(e.subject)+'&body='+encodeURIComponent(bodyText(e.body));
     $('mail-draft').innerHTML=
       '<div class="gm-top"><span>'+(e.ready?'Draft':'Draft, not ready to send')+'</span><span class="gm-ctl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></div>'+
-      '<div class="gm-field"><span class="gm-k">To</span><span class="gm-chip">'+esc(c.owner||c.name)+' <small>&lt;'+esc(e.to)+'&gt;</small></span><span class="gm-confirm" title="Check this address before sending">'+I.review+'Confirm</span><button type="button" class="gm-copy" data-copy="'+esc(e.to)+'" aria-label="Copy email address">'+I.copy+'</button></div>'+
+      '<div class="gm-field"><span class="gm-k">To</span>'+(e.to?'<span class="gm-chip">'+esc(c.owner||c.name)+' <small>&lt;'+esc(e.to)+'&gt;</small></span><span class="gm-confirm" title="Check this address before sending">'+I.review+'Confirm</span><button type="button" class="gm-copy" data-copy="'+esc(e.to)+'" aria-label="Copy email address">'+I.copy+'</button>':'<span class="gm-chip gm-none">Add '+esc(c.owner?c.owner.split(' ')[0]+'\u2019s':'the owner\u2019s')+' email</span>')+'</div>'+
       '<div class="gm-field"><span class="gm-k">Subject</span><span class="gm-subj" id="gm-subj">'+esc(e.subject)+'</span><button type="button" class="gm-copy" id="gm-copy-subj" aria-label="Copy subject">'+I.copy+'<span>Copy</span></button></div>'+
       '<div class="gm-body"><button type="button" class="gm-copy gm-copy-body" id="gm-copy-body" aria-label="Copy email body">'+I.copy+'<span>Copy body</span></button><div class="gm-text">'+bodyHtml(e.body)+'</div></div>'+
       '<div class="gm-sign"><span class="gm-k">Sign off</span><span class="gm-names" role="radiogroup" aria-label="Sign off as">'+
@@ -842,7 +935,7 @@ html.gated,html.gated body{overflow:hidden}
       '<h4 class="why-k">'+esc(c.name)+'</h4>'+
       '<p class="why-intro">Carnegie warmth with Hormozi clarity: sincere thanks, short concrete benefits, no risk, and one small ask.</p>'+
       '<ol class="why-pts">'+[['open','The opening',w.open],['lead','What leads',w.lead],['fit','Why it fits',w.fit]].map(function(x){return '<li><span class="why-ic">'+IC[x[0]]+'</span><div><b>'+x[1]+'</b><p>'+esc(x[2])+'</p></div></li>'}).join('')+'</ol>'+
-      (function(){var k=KNOW[c.id]; if(!k) return '';
+      (function(){var k=e0.know||KNOW[c.id]; if(!k) return '';
         return '<div class="why-know"><p class="why-ck-h">Know the information</p>'+
           '<p class="know-intro">AI drafts the words, but the relationship is ours. Know what each owner needs, how we resolve it, and the difference it will make for their business.</p>'+
           '<dl class="know-list"><dt>What they need</dt><dd>'+esc(k[0])+'</dd><dt>How we resolve it</dt><dd>'+esc(k[1])+'</dd><dt>The impact</dt><dd>'+esc(k[2])+'</dd></dl></div>';})();
@@ -1088,18 +1181,75 @@ html.gated,html.gated body{overflow:hidden}
     if(SESSION.user==='admin') return api('/admin/requests').then(function(j){ if(j._status===200){ RQ.all=j.requests; RQ.stats=j; renderAdminRequests(); } }).catch(function(){});
     return api('/requests').then(function(j){ if(j._status===200){ RQ.mine=j.requests; RQ.who=SESSION&&SESSION.user; renderMyRequests(); } }).catch(function(){});
   }
+  var UPS={}; // reqId -> [{key,name,pct}]
+  function fmtSize(b){ if(b>=1073741824) return (b/1073741824).toFixed(1)+' GB'; if(b>=1048576) return (b/1048576).toFixed(b>=104857600?0:1)+' MB'; if(b>=1024) return Math.round(b/1024)+' KB'; return b+' B'; }
+  function fileIcon(f){ var t=(f.type||'')+' '+(f.name||''); return /video|\.(mp4|mov|m4v|webm)\b/i.test(t)?I.film:/image|\.(png|jpe?g|gif|webp|heic)\b/i.test(t)?I.pic:I.doc; }
+  function filesInner(r,admin){
+    var files=r.files||[], ups=UPS[r.id]||[], used=files.length+ups.length;
+    if(!admin&&!files.length) return '';
+    var rows=files.map(function(f){
+      var dl='<a class="btn btn-light" href="'+API+'/files/'+f.id+'" download="'+esc(f.name)+'" data-dl>'+I.down+'Download</a>';
+      return '<div class="att"><span class="att-i">'+fileIcon(f)+'</span><span class="att-t">'+
+        (admin?'<input value="'+esc(f.label)+'" data-label="'+f.id+'" aria-label="Label for '+esc(f.name)+'" maxlength="80">':'<b>'+esc(f.label)+'</b>')+
+        '<small>'+esc(f.name)+' · '+fmtSize(f.size)+'</small></span><span class="att-acts">'+dl+
+        (admin?'<button type="button" class="att-x" data-unattach="'+f.id+'" aria-label="Remove '+esc(f.label)+'" title="Remove">'+I.x+'</button>':'')+'</span></div>';
+    }).join('')+ups.map(function(u){
+      return '<div class="att up"><span class="att-i">'+I.clip+'</span><span class="att-t"><b>'+esc(u.name)+'</b><small>'+(u.pct?'Uploading… '+u.pct+'%':'Waiting to upload')+'</small><span class="att-bar"><i style="width:'+u.pct+'%"></i></span></span></div>';
+    }).join('');
+    return '<div class="rc-files-h"><span>'+(admin?'Attachments':'Files from Starwell')+'</span>'+(admin?'<small>'+used+' of 5 · up to 500 MB each</small>':'')+'</div>'+rows+
+      (admin&&used<5?'<label class="btn btn-light att-add">'+I.clip+(used?'Add another file':'Add files for '+(r.by==='rj'?'Onarjae':'Dan'))+'<input type="file" multiple hidden data-attach="'+r.id+'"></label>':'');
+  }
+  function filesBlock(r,admin){ var h=filesInner(r,admin); return h?'<div class="rc-files" data-files="'+r.id+'">'+h+'</div>':''; }
+  function findReq(id){ return RQ.all.filter(function(r){return r.id===id})[0]; }
+  function redrawFiles(id){ var r=findReq(id), el=document.querySelector('[data-files="'+id+'"]'); if(r&&el) el.innerHTML=filesInner(r,true); }
+  function putReq(nr){ RQ.all=RQ.all.map(function(r){return r.id===nr.id?nr:r}); }
+  function uploadFiles(id,list){
+    var r=findReq(id); if(!r) return;
+    var room=5-(r.files||[]).length-(UPS[id]||[]).length, picked=[].slice.call(list);
+    if(!room){ toast('This request already has 5 attachments.'); return }
+    if(picked.length>room){ toast('Only '+room+' more file'+(room===1?'':'s')+' fit. Added the first '+room+'.'); picked=picked.slice(0,room); }
+    var queue=[];
+    picked.forEach(function(file){
+      if(file.size>500*1024*1024){ toast(file.name+' is over 500 MB.'); return }
+      var u={key:Math.random().toString(36).slice(2),name:file.name,pct:0,file:file}; (UPS[id]=UPS[id]||[]).push(u); queue.push(u);
+    });
+    redrawFiles(id);
+    (function next(){ var u=queue.shift(); if(!u) return; var file=u.file;
+      var x=new XMLHttpRequest();
+      x.open('POST',API+'/admin/upload?req='+encodeURIComponent(id)+'&name='+encodeURIComponent(file.name)+'&label='+encodeURIComponent(file.name.replace(/\.[^.]+$/,'')));
+      x.setRequestHeader('content-type',file.type||'application/octet-stream');
+      var last=0; x.upload.onprogress=function(e){ if(e.lengthComputable){ u.pct=Math.min(99,Math.round(e.loaded/e.total*100)); var now=Date.now(); if(now-last>150){ last=now; redrawFiles(id); } } };
+      x.onloadend=function(){
+        UPS[id]=(UPS[id]||[]).filter(function(v){return v.key!==u.key});
+        var j={}; try{ j=JSON.parse(x.responseText) }catch(_){}
+        if(x.status===200&&j.request){ putReq(j.request); toast('Attached '+file.name+'. Rename the label if you like.'); }
+        else toast(j.error||('Could not upload '+file.name+'. Try again.'));
+        redrawFiles(id); next();
+      };
+      x.send(file);
+    })();
+  }
+  document.addEventListener('change',function(e){
+    var inp=e.target.closest&&e.target.closest('[data-attach]'); if(inp){ uploadFiles(inp.dataset.attach,inp.files); inp.value=''; return }
+    var lb=e.target.closest&&e.target.closest('[data-label]');
+    if(lb) api('/admin/file',{method:'POST',body:{id:lb.dataset.label,label:lb.value}}).then(function(j){ if(j._status===200){ putReq(j.request); toast('Label saved.'); } else toast(j.error||'Could not save the label.'); });
+  });
+  document.addEventListener('keydown',function(e){ var lb=e.target.closest&&e.target.closest('[data-label]'); if(lb&&e.key==='Enter'){ e.preventDefault(); lb.blur(); } });
   function reqCard(r,admin){
     var co=r.companyId?CO.filter(function(c){return c.id===r.companyId})[0]:null;
     var title=(co&&co.name)||r.company||hostOf(r.url)||r.url;
+    var fresh=!admin&&isFresh(r);
     var status=r.status==='done'?'<span class="rstat done">Done '+fmtDate(r.doneAt)+'</span>':'<span class="rstat open">Open</span>';
     var head='<div class="rc-top"><div class="rc-t"><b>'+esc(title)+'</b><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.url.replace(/^https:\/\//,''))+'</a></div>'+status+'</div>'+
-      '<div class="rc-meta">'+(admin?'From <b>'+esc(r.by==='rj'?'Onarjae':'Dan')+'</b> · ':'')+'Sent '+fmtDate(r.at)+'</div>'+
+      '<div class="rc-meta">'+(fresh?'<span class="rc-fresh">New</span>':'')+(admin?'From <b>'+esc(r.by==='rj'?'Onarjae':'Dan')+'</b> · ':'')+'Sent '+fmtDate(r.at)+(r.status==='done'&&r.doneAt?' · <span class="rc-when">Delivered '+ago(r.doneAt)+'</span>':'')+'</div>'+
       '<div class="rc-chips">'+needChips(r.needs,r.done)+'</div>'+(r.note?'<p class="rc-note">'+esc(r.note)+'</p>':'');
     if(r.status==='done'){
       var links=(r.site?'<a class="btn btn-light" href="'+esc(r.site)+'" target="_blank" rel="noopener">'+I.globe+'Website</a>':'')+(r.voice?'<a class="btn btn-light" href="'+esc(r.voice)+'" target="_blank" rel="noopener">'+I.phone+'Voice agent</a>':'');
-      return '<article class="rcard is-done">'+head+(links?'<div class="rc-links">'+links+'</div>':'')+(admin?'<div class="rc-links"><button type="button" class="btn btn-ghost" data-reopen="'+r.id+'">Reopen</button></div>':'')+'</article>';
+      var mco=r.companyId&&CO.filter(function(c){return c.id===r.companyId})[0], em=mco&&emailFor(mco);
+      var mail=em?'<div class="rc-mail"><span class="att-i">'+I.mail+'</span><span><b>Follow-up email is ready</b><small>'+esc(em.subject)+'</small></span><button type="button" class="btn btn-dark" data-goco="'+r.companyId+'" data-rq="'+r.id+'">Open the email</button></div>':'';
+      return '<article class="rcard is-done'+(fresh?' is-fresh':'')+'"'+(admin?' data-req="'+r.id+'"':' data-mine="'+r.id+'"')+'>'+head+(links?'<div class="rc-links">'+links+'</div>':'')+filesBlock(r,admin)+mail+(admin?'<div class="rc-links"><button type="button" class="btn btn-ghost" data-reopen="'+r.id+'">Reopen</button></div>':'')+'</article>';
     }
-    if(!admin) return '<article class="rcard">'+head+'</article>';
+    if(!admin) return '<article class="rcard">'+head+filesBlock(r,false)+'</article>';
     var isNewCo=!r.companyId;
     var picks=RQPICK[r.id]||(RQPICK[r.id]={});
     return '<article class="rcard admin" data-req="'+r.id+'">'+head+
@@ -1107,14 +1257,28 @@ html.gated,html.gated body{overflow:hidden}
         (isNewCo?'<div class="req-grid three"><label class="req-field"><span>Company name</span><input data-f="company" value="'+esc(r.company||'')+'" placeholder="Company name"></label><label class="req-field"><span>Owner</span><input data-f="owner" placeholder="Owner name"></label><label class="req-field"><span>Town</span><input data-f="town" placeholder="Town, CT"></label></div>'
           :'<p class="req-match">Updates <b>'+esc(co?co.name:r.companyId)+'</b> on the dashboard.</p>')+
         '<div class="req-grid"><label class="req-field"><span>Website link</span><input data-f="site" type="url" placeholder="https://..." value="'+esc((co&&BASE[co.id]&&!BASE[co.id].site&&co.site)||'')+'"></label><label class="req-field"><span>Voice agent link</span><input data-f="voice" type="url" placeholder="https://..."></label></div>'+
+        '<div class="req-grid"><label class="req-field"><span>Owner\u2019s email <em>(optional, for the follow-up email)</em></span><input data-f="email" type="email" placeholder="owner@company.com" value="'+esc((co&&co.email)||'')+'"></label><label class="req-field"><span>One true thing to praise <em>(optional)</em></span><input data-f="praise" placeholder="e.g. A 4.9 rating from 120 Google reviews" title="Finishes the sentence: ___ is rare, and it shows how well you take care of your homeowners." value="'+esc((co&&co.praise)||'')+'"></label></div>'+
+        filesBlock(r,true)+
         '<div class="rc-check"><span>Check off what is done</span><div class="req-chips">'+r.needs.map(function(n){return '<button type="button" class="rchip" data-done="'+n+'" aria-pressed="'+(picks[n]?'true':'false')+'">'+esc(NEEDNAME[n]||n)+'</button>'}).join('')+'</div></div>'+
         '<div class="req-actions"><button type="button" class="btn btn-dark" data-complete="'+r.id+'">Check off and add to dashboard</button><p class="req-err" data-err="'+r.id+'" role="alert"></p></div>'+
       '</div></article>';
   }
-  function renderMyRequests(){
-    setTimeout(syncCopyBtn,0); renderNotes();
-    $('rq-mine').innerHTML=RQ.mine.length?RQ.mine.map(function(r){return reqCard(r,false)}).join(''):'<p class="req-empty">No requests yet. Your first one shows up here once you send it.</p>';
+  /* "just delivered" shares the Notifications read state, so both tabs agree */
+  function isFresh(r){ return !!(SESSION&&SESSION.user!=='admin'&&r.status==='done'&&r.doneAt&&(!noteRead()[noteKey(r)]||NOTE_FRESH[noteKey(r)])); }
+  function seeReq(id){ var r=(RQ.mine||[]).filter(function(x){return x.id===id})[0]; if(!r||!isFresh(r)) return false; delete NOTE_FRESH[noteKey(r)]; markNotes([noteKey(r)]); paintMine(); renderNotes(); return true; }
+  function byNewest(k){ return function(a,b){ return String(b[k]||'').localeCompare(String(a[k]||'')); }; }
+  function ago(t){ var s=(Date.now()-new Date(t).getTime())/1000; if(!(s>=0)) return ''; if(s<90) return 'just now'; if(s<3600) return Math.round(s/60)+' min ago'; if(s<86400){ var h=Math.round(s/3600); return h+' hour'+(h===1?'':'s')+' ago'; } var d=Math.round(s/86400); return d===1?'yesterday':d<7?d+' days ago':fmtDate(t); }
+  var FRESH_TOLD={};
+  function renderMyRequests(){ paintMine(); setTimeout(syncCopyBtn,0); renderNotes(); remail(); }
+  function paintMine(){
+    var fresh=RQ.mine.filter(isFresh).sort(byNewest('doneAt')), open=RQ.mine.filter(function(r){return r.status!=='done'}).sort(byNewest('at')), done=RQ.mine.filter(function(r){return r.status==='done'&&!isFresh(r)}).sort(byNewest('doneAt'));
+    if(fresh.length&&SESSION&&!FRESH_TOLD[SESSION.user]){ FRESH_TOLD[SESSION.user]=1; setTimeout(function(){ toast(fresh.length===1?(nameOfReq(fresh[0])+' was just delivered. See Requests.'):(fresh.length+' requests were just delivered. See Requests.')); },900); }
+    $('rq-mine').innerHTML=!RQ.mine.length?'<p class="req-empty">No requests yet. Your first one shows up here once you send it.</p>':
+      (fresh.length?'<p class="req-banner"><b>'+fresh.length+'</b>'+(fresh.length===1?' request was just delivered. Open it to see the links, files and a ready email.':' requests were just delivered. Open each one to see the links, files and a ready email.')+'</p>'+fresh.map(function(r){return reqCard(r,false)}).join(''):'')+
+      (open.length?'<h3 class="req-h req-h2">Waiting on Starwell</h3>'+open.map(function(r){return reqCard(r,false)}).join(''):'')+
+      (done.length?'<h3 class="req-h req-h2">Delivered</h3>'+done.map(function(r){return reqCard(r,false)}).join(''):'');
   }
+  function remail(){ if(typeof CUR!=='undefined'&&CUR){ var c=CO.filter(function(x){return x.id===CUR})[0]; if(c) renderMail(c); } }
   /* NOTIFICATIONS: one per finished request (so one per company), newest first, for Dan and Onarjae only.
      They come from the person's own requests, so nothing is shown that the server has not recorded. Read marks are kept per person on this device. */
   var NOTE_FRESH={};
@@ -1129,7 +1293,7 @@ html.gated,html.gated body{overflow:hidden}
     var done=r.done||[], left=(r.needs||[]).filter(function(n){return done.indexOf(n)<0});
     var rows=(done.length?'<div class="note-row"><span>Finished</span>'+done.map(function(n){return '<span class="nchip done">'+I.check+esc(needLabel(n))+'</span>'}).join('')+'</div>':'')+
       (left.length?'<div class="note-row"><span>Still to come</span>'+left.map(function(n){return '<span class="nchip">'+esc(needLabel(n))+'</span>'}).join('')+'</div>':'');
-    var links=(r.site?'<a class="btn btn-light" href="'+esc(r.site)+'" target="_blank" rel="noopener">'+I.globe+'Website</a>':'')+(r.voice?'<a class="btn btn-light" href="'+esc(r.voice)+'" target="_blank" rel="noopener">'+I.phone+'Voice agent</a>':'')+(co?'<button type="button" class="btn btn-light" data-note-open="'+esc(co.id)+'">Open folder</button>':'');
+    var links=(r.site?'<a class="btn btn-light" href="'+esc(r.site)+'" target="_blank" rel="noopener">'+I.globe+'Website</a>':'')+(r.voice?'<a class="btn btn-light" href="'+esc(r.voice)+'" target="_blank" rel="noopener">'+I.phone+'Voice agent</a>':'')+(co?(emailFor(co)?'<button type="button" class="btn btn-dark" data-goco="'+esc(co.id)+'" data-rq="'+esc(r.id)+'">'+I.mail+'Open the email</button>':'')+'<button type="button" class="btn btn-light" data-note-open="'+esc(co.id)+'">Open folder</button>':'');
     return '<article class="note'+(fresh?' is-new':'')+'" data-note="'+esc(k)+'"><span class="note-ic">'+I.check+'</span><div class="note-b">'+
       '<div class="note-top"><b>'+esc(name)+' is ready</b>'+(fresh?'<span class="note-new">New</span>':'')+'</div>'+
       '<p class="note-when">Finished '+esc(fmtWhen(r.doneAt))+' · you asked on '+esc(fmtDate(r.at))+'</p>'+
@@ -1147,7 +1311,7 @@ html.gated,html.gated body{overflow:hidden}
     $('note-sub').textContent=list.length?(unread.length?unread.length+' new. ':'')+'One note for each company we finished for you, newest first.':'When we finish a company you asked for, a note lands here.';
     $('note-list').innerHTML=list.length?list.map(function(r){return noteCard(r,read)}).join(''):'<p class="req-empty">Nothing yet. Your first finished request shows up here.</p>';
   }
-  function markNotes(keys){ if(!SESSION||SESSION.user==='admin') return; var read=noteRead(), ch=false; keys.forEach(function(k){ if(!read[k]){read[k]=Date.now(); ch=true;} }); if(ch){ store('sw-notes-'+SESSION.user,read); renderNotes(); } }
+  function markNotes(keys){ if(!SESSION||SESSION.user==='admin') return; var read=noteRead(), ch=false; keys.forEach(function(k){ if(!read[k]){read[k]=Date.now(); ch=true;} }); if(ch){ store('sw-notes-'+SESSION.user,read); renderNotes(); if(RQ.who===SESSION.user) paintMine(); } }
   $('note-read').addEventListener('click',function(){ NOTE_FRESH={}; markNotes(noteList().map(noteKey)); });
   $('note-list').addEventListener('click',function(e){
     var n=e.target.closest('.note'); if(!n) return;
@@ -1159,14 +1323,30 @@ html.gated,html.gated body{overflow:hidden}
   var MOTIV=[[0,'Quiet for now. The next request is one good conversation away.'],[1,'It starts here. Every request is a business that said yes to a conversation.'],[5,'Momentum is building. The team is opening doors, so let’s deliver on every one.'],[10,'This is what growth looks like. Keep the promise to each owner who trusted us.'],[25,'A full pipeline. Every one of these is a family business counting on us to show up.']];
   function renderAdminRequests(){
     setTimeout(syncCopyBtn,0);
+    // keep what the admin is typing when the list refreshes
+    var keep={}, act=document.activeElement, focusKey=null, sel=null;
+    [].forEach.call(document.querySelectorAll('#rq-all [data-req] [data-f], #rq-all [data-label]'),function(el){
+      var k=el.dataset.label?'l:'+el.dataset.label:el.closest('[data-req]').dataset.req+':'+el.dataset.f; keep[k]=el.value;
+      if(el===act){ focusKey=k; try{ sel=[el.selectionStart,el.selectionEnd] }catch(_){} }
+    });
+    renderAdminRequestsNow();
+    [].forEach.call(document.querySelectorAll('#rq-all [data-req] [data-f], #rq-all [data-label]'),function(el){
+      var k=el.dataset.label?'l:'+el.dataset.label:el.closest('[data-req]').dataset.req+':'+el.dataset.f;
+      if(k in keep) el.value=keep[k];
+      if(k===focusKey){ el.focus(); try{ if(sel) el.setSelectionRange(sel[0],sel[1]) }catch(_){} }
+    });
+  }
+  function nameOfReq(r){ var co=r.companyId?CO.filter(function(c){return c.id===r.companyId})[0]:null; return (co&&co.name)||r.company||hostOf(r.url)||r.url; }
+  function renderAdminRequestsNow(){
     var st=RQ.stats||{total:0,open:0,done:0}, msg=MOTIV[0][1];
     MOTIV.forEach(function(m){ if(st.total>=m[0]) msg=m[1]; });
     var by={dan:0,rj:0}; RQ.all.forEach(function(r){ by[r.by]=(by[r.by]||0)+1; });
     $('motiv').innerHTML='<div class="mv-num"><span class="mv-big">'+st.total+'</span><span class="mv-lbl">request'+(st.total===1?'':'s')+' asked for</span></div>'+
       '<div class="mv-body"><p class="mv-msg">'+esc(msg)+'</p><div class="mv-stats"><span><b>'+st.open+'</b> waiting on you</span><span><b>'+st.done+'</b> delivered</span><span><b>'+by.dan+'</b> from Dan</span><span><b>'+by.rj+'</b> from Onarjae</span></div></div>';
-    var open=RQ.all.filter(function(r){return r.status!=='done'}), done=RQ.all.filter(function(r){return r.status==='done'});
+    var open=RQ.all.filter(function(r){return r.status!=='done'}).sort(byNewest('at')), done=RQ.all.filter(function(r){return r.status==='done'}).sort(byNewest('doneAt'));
     $('rq-all').innerHTML=(open.length?open.map(function(r){return reqCard(r,true)}).join(''):'<p class="req-empty">Nothing waiting. New requests from Dan and Onarjae appear here.</p>')+
       (done.length?'<h3 class="req-h">Delivered</h3>'+done.map(function(r){return reqCard(r,true)}).join(''):'');
+    remail();
   }
   function reqList(){ return SESSION&&SESSION.user==='admin'?RQ.all:RQ.mine; }
   function syncCopyBtn(){ var l=reqList()||[]; $('rq-copy').hidden=!l.length; }
@@ -1179,6 +1359,7 @@ html.gated,html.gated body{overflow:hidden}
       g.by[r.by==='rj'?'Onarjae':'Dan']=1; if(r.status!=='done') g.done=false;
       function add(label,u){ if(!u||g.seen[u]) return; g.seen[u]=1; g.rows.push(label+': '+u); n++; }
       add('Current website',r.url); add('New website',r.site||(co&&co.site)); add('Voice agent',r.voice||(co&&co.voice));
+      (r.files||[]).forEach(function(f){ add('File · '+f.label,API+'/files/'+f.id); });
     });
     var blocks=order.map(function(k){var g=groups[k]; return g.rows.length?g.name+'  ·  '+(admin?'from '+Object.keys(g.by).join(' & ')+'  ·  ':'')+(g.done?'Done':'Open')+'\n'+g.rows.join('\n'):''}).filter(Boolean);
     if(!n){ toast('No links to copy yet'); return; }
@@ -1198,6 +1379,15 @@ html.gated,html.gated body{overflow:hidden}
     if(dn){ var card=dn.closest('[data-req]'), id=card.dataset.req, p=RQPICK[id]||(RQPICK[id]={}); p[dn.dataset.done]=!p[dn.dataset.done]; dn.setAttribute('aria-pressed',String(!!p[dn.dataset.done])); return }
     var cp=e.target.closest('[data-complete]');
     if(cp){ completeRequest(cp.dataset.complete,cp); return }
+    var gc=e.target.closest('[data-goco]');
+    if(gc){ if(gc.dataset.rq) seeReq(gc.dataset.rq); if(markSeen(gc.dataset.goco)) renderList(); open(gc.dataset.goco,true); try{history.replaceState(null,'','#'+gc.dataset.goco)}catch(_){}
+      setTimeout(function(){ var m=$('mail'); if(m&&!m.hidden) m.scrollIntoView({behavior:'smooth',block:'start'}); },450); return }
+    var fc=e.target.closest('[data-mine]');
+    if(fc){ seeReq(fc.dataset.mine); }
+    var ux=e.target.closest('[data-unattach]');
+    if(ux){ var fid=ux.dataset.unattach, rid=ux.closest('[data-files]').dataset.files, rr=findReq(rid), f=(rr.files||[]).filter(function(v){return v.id===fid})[0];
+      if(!confirm('Remove “'+(f?f.label:'this file')+'”? '+(rr.by==='rj'?'Onarjae':'Dan')+' will no longer be able to download it.')) return;
+      ux.disabled=true; api('/admin/file',{method:'POST',body:{id:fid,remove:true}}).then(function(j){ if(j._status===200){ putReq(j.request); redrawFiles(rid); toast('Attachment removed.'); } else { ux.disabled=false; toast(j.error||'Could not remove it.'); } }); return }
     var ro=e.target.closest('[data-reopen]');
     if(ro){ api('/admin/reopen',{method:'POST',body:{id:ro.dataset.reopen}}).then(function(j){ if(j._status===200){ toast('Request reopened.'); loadRequests(); } }); return }
   });
@@ -1208,7 +1398,7 @@ html.gated,html.gated body{overflow:hidden}
     if(!done.length){ err.textContent='Check off at least one item that is done.'; return }
     if(card.querySelector('[data-f="company"]')&&!val('company')){ err.textContent='Add the company name.'; return }
     btn.disabled=true; btn.textContent='Adding…';
-    api('/admin/complete',{method:'POST',body:{id:id,company:val('company'),owner:val('owner'),town:val('town'),site:val('site'),voice:val('voice'),done:done}}).then(function(j){
+    api('/admin/complete',{method:'POST',body:{id:id,company:val('company'),owner:val('owner'),town:val('town'),site:val('site'),voice:val('voice'),email:val('email'),praise:val('praise'),done:done}}).then(function(j){
       btn.disabled=false; btn.textContent='Check off and add to dashboard';
       if(j._status!==200){ err.textContent=j.error||'That did not go through. Try again.'; return }
       delete RQPICK[id]; applyClaims(j); markSeen(j.companyId); renderList(); loadRequests();
