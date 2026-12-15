@@ -415,7 +415,7 @@ html.gated,html.gated body{overflow:hidden}
 .push-acts .btn{padding:7px 14px;font-size:13px}
 @media(max-width:560px){.push{grid-template-columns:36px minmax(0,1fr)}.push-acts{grid-column:1/-1;justify-content:flex-start}}
 .modal-acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-@media(display-mode:standalone){.nav{padding-top:max(20px,env(safe-area-inset-top,0px))}body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--green);z-index:70;pointer-events:none}}
+@media(display-mode:standalone){.nav{padding-top:calc(env(safe-area-inset-top,0px) + 14px)}.menu{top:calc(env(safe-area-inset-top,0px) + 68px)}body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--green);z-index:70;pointer-events:none}}
 .rc-mail{border:1px solid var(--stone-200);border-radius:14px;background:var(--white);padding:12px 14px;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center}
 .rc-mail .att-i{width:36px;height:36px}
 .rc-mail b{display:block;font-size:14px;color:var(--stone-800)}
