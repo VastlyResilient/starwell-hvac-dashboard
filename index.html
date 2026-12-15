@@ -1461,11 +1461,12 @@ html.gated,html.gated body{overflow:hidden}
   var PHONE=IOS||/Android|Mobi/i.test(UA), DEV=PHONE?'phone':'computer';
   var STANDALONE=!!((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true);
   var PUSHABLE=('serviceWorker' in navigator)&&('PushManager' in window)&&('Notification' in window);
-  var PUSHKEY=null, PENDING_GO=null, INSTALL_EVT=null, PUSH_BUSY=false;
+  var PUSHKEY=null, SWREG=null, PENDING_GO=null, INSTALL_EVT=null, PUSH_BUSY=false;
   (function(){ var q=null; try{ q=new URLSearchParams(location.search).get('go'); }catch(_){}
     if(q){ PENDING_GO=q; try{ history.replaceState(null,'',location.pathname+location.hash); }catch(_){} } })();
   if('serviceWorker' in navigator){
     navigator.serviceWorker.register('sw.js').catch(function(){});
+    navigator.serviceWorker.ready.then(function(r){ SWREG=r; }).catch(function(){});
     navigator.serviceWorker.addEventListener('message',function(e){
       if(!e.data||typeof e.data.go!=='string') return;
       PENDING_GO=e.data.go||'requests'; Promise.resolve(loadRequests()).then(function(){ runGo(); });
@@ -1485,8 +1486,9 @@ html.gated,html.gated body{overflow:hidden}
     var b=$('push'); if(!b) return;
     if(!SESSION){ b.hidden=true; return; }
     var inst=INSTALL_EVT?'<button type="button" class="btn btn-light" data-push="install">Install the app</button>':'';
-    if(IOS&&!STANDALONE){ pushCard('app off','Get StarWell as an app on this '+(/iPad/.test(UA)?'iPad':'iPhone'),'In Safari, tap the Share button, then <b style="display:inline">Add to Home Screen</b>. Open StarWell from your Home Screen, sign in, and turn on pings to get one '+pushWhat()+'.',''); return; }
+    if(IOS&&!STANDALONE){ pushCard('app off','Get StarWell as an app on this '+(/iPad/.test(UA)?'iPad':'iPhone'),'In Safari, tap Share (it may be under \u2022\u2022\u2022), then <b style="display:inline">Add to Home Screen</b> (under View More if you don\u2019t see it). Open StarWell from your Home Screen, sign in, and turn on pings to get one '+pushWhat()+'.',''); return; }
     if(!PUSHABLE){ b.hidden=true; return; }
+    if(PUSHKEY===null) pushKey().catch(function(){});
     if(Notification.permission==='denied'){ pushCard('off','Pings are blocked on this '+DEV,(IOS?'Open Settings, then Notifications, then StarWell, and allow notifications.':'Allow notifications for this site in your browser settings, then come back here.'),inst); return; }
     currentSub().then(function(sub){
       if(!SESSION) return;
@@ -1495,22 +1497,34 @@ html.gated,html.gated body{overflow:hidden}
       else pushCard('off','Get a ping on this '+DEV,'One short note '+pushWhat()+'. Nothing else.',inst+'<button type="button" class="btn btn-dark" data-push="on">'+I.bell+'Turn on pings</button>');
     });
   }
+  function pushFail(e){
+    PUSH_BUSY=false; paintPush();
+    var denied=e&&(e.name==='NotAllowedError'||/denied|permission/i.test(e.message||''));
+    toast(denied?(Notification.permission==='denied'?'Pings are blocked. You can allow them in Settings.':'Pings were not turned on. Tap Turn on pings to try again.'):((e&&e.friendly)||'Pings could not be turned on. Try again.'));
+  }
+  function pushDone(sub){
+    return saveSub(sub).then(function(j){
+      PUSH_BUSY=false;
+      if(j._status!==200){ var er=new Error(); er.friendly=j.error; throw er; }
+      store('sw-push',SESSION.user); paintPush(); toast('Pings are on for this '+DEV+'.');
+    });
+  }
+  // iPhones only allow the sign-up during the tap itself, so the key and the app's worker are loaded beforehand
   function pushOn(){
     if(!SESSION||!PUSHABLE||PUSH_BUSY) return; PUSH_BUSY=true;
     var btn=document.querySelector('[data-push="on"]'); if(btn){ btn.disabled=true; btn.textContent='Turning on…'; }
-    var asked;
-    try{ asked=Notification.requestPermission(); }catch(_){ asked=null; }
-    Promise.resolve(asked||new Promise(function(res){ Notification.requestPermission(res); })).then(function(p){
-      if(p!=='granted'){ PUSH_BUSY=false; paintPush(); if(p==='denied') toast('Pings are blocked. You can allow them in Settings.'); return; }
-      return Promise.all([pushKey(),navigator.serviceWorker.ready]).then(function(a){
-        if(!a[0]) throw new Error('Pings are not set up on the server yet.');
-        return a[1].pushManager.getSubscription().then(function(s){ return s||a[1].pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(a[0])}); });
-      }).then(saveSub).then(function(j){
-        PUSH_BUSY=false;
-        if(j._status!==200) throw new Error(j.error||'');
-        store('sw-push',SESSION.user); paintPush(); toast('Pings are on for this '+DEV+'.');
-      });
-    }).catch(function(e){ PUSH_BUSY=false; paintPush(); toast((e&&e.message)||'Pings could not be turned on. Try again.'); });
+    if(SWREG&&PUSHKEY){
+      var p; try{ p=SWREG.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(PUSHKEY)}); }catch(e){ p=Promise.reject(e); }
+      p.then(pushDone).catch(pushFail); return;
+    }
+    var asked; try{ asked=Notification.requestPermission(); }catch(_){ asked=null; }
+    Promise.resolve(asked||new Promise(function(res){ Notification.requestPermission(res); })).then(function(perm){
+      if(perm!=='granted'){ var er=new Error('denied'); er.name='NotAllowedError'; throw er; }
+      return Promise.all([pushKey(),navigator.serviceWorker.ready]);
+    }).then(function(a){
+      if(!a[0]){ var er=new Error(); er.friendly='Pings are not set up on the server yet.'; throw er; }
+      return a[1].pushManager.getSubscription().then(function(x){ return x||a[1].pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(a[0])}); });
+    }).then(pushDone).catch(pushFail);
   }
   function pushOff(){
     currentSub().then(function(sub){
