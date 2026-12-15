@@ -336,6 +336,19 @@ html.gated,html.gated body{overflow:hidden}
 .new-h{margin:0 0 2px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--stone-500)}
 .litem.is-new{position:relative;background:var(--white);border:0;border-radius:16px;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(8,21,12,.06),0 0 26px 6px rgba(255,255,255,.95),0 12px 32px rgba(8,21,12,.12);grid-template-columns:56px 72px minmax(0,1fr)}
 @media(min-width:768px){.litem.is-new{grid-template-columns:64px 96px minmax(0,1fr) auto}}
+.sortbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-14px 0 18px}
+.sortbar>span{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--stone-500);margin-right:4px}
+.sortbar button{font:inherit;font-size:13px;font-weight:600;color:var(--stone-700);background:none;border:1px solid var(--stone-200);border-radius:99px;padding:6px 12px;cursor:pointer;transition:background .2s,color .2s}
+.sortbar button.on{background:var(--green);border-color:var(--green);color:#fff}
+.new-item{position:relative}
+.new-item .litem.is-new{grid-template-columns:84px 72px minmax(0,1fr)}
+@media(min-width:768px){.new-item .litem.is-new{grid-template-columns:96px 96px minmax(0,1fr) auto}}
+.new-marks{position:absolute;left:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;width:70px;z-index:1}
+@media(min-width:768px){.new-marks{left:14px;width:76px}}
+.new-mark{display:flex;flex-direction:column;align-items:center;gap:1px;font:inherit;border:0;cursor:pointer;color:#fff;background:var(--green);border-radius:12px;padding:5px 6px;box-shadow:0 0 0 3px rgba(255,255,255,.9)}
+.new-mark b{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.2}
+.new-mark small{font-size:11px;font-weight:600;opacity:.9;line-height:1.2}
+.new-mark:hover{filter:brightness(1.15)}
 .new-pill{justify-self:center;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--green);border-radius:99px;padding:4px 9px;box-shadow:0 0 0 3px rgba(255,255,255,.9)}
 .req-sec{padding-top:0}
 /* notifications: one per finished request, newest on top */
@@ -576,6 +589,7 @@ html.gated,html.gated body{overflow:hidden}
       </button>
     </div>
     <div class="claimbar" id="claimbar" hidden><span><b>Claim mode.</b> <span id="claimbar-msg">Claiming gives each company one owner who sees its setup through and takes care of it, so nothing slips. Tap every company you connected with, then press Claim at the top.</span></span><button type="button" class="btn btn-light" id="claim-cancel">Cancel</button></div>
+    <div class="sortbar" id="sortbar" role="group" aria-label="Sort companies"><span>Sort</span><button type="button" data-sort="az">A to Z</button><button type="button" data-sort="old">Oldest first</button><button type="button" data-sort="new">Newest first</button></div>
     <div class="newgrid" id="newgrid" hidden></div>
     <div class="list fu" id="grid"></div>
   </div></div>
@@ -733,8 +747,11 @@ html.gated,html.gated body{overflow:hidden}
   var VIEW='all', NAVON='overview', HISTORY=[], EXTRA={};
   function thumb(c){ return c.dyn?'assets/new-company.jpg':'assets/'+c.id+'.jpg'; }
   function seenMap(){ return (SESSION&&load('sw-seen-'+SESSION.user))||{}; }
-  function isNew(c){ return !!(SESSION&&c.updatedAt&&seenMap()[c.id]!==c.updatedAt); }
-  function markSeen(id){ var c=CO.filter(function(x){return x.id===id})[0]; if(!c||!c.updatedAt||!SESSION) return false; var m=seenMap(); if(m[id]===c.updatedAt) return false; m[id]=c.updatedAt; store('sw-seen-'+SESSION.user,m); return true; }
+  // admin: one New mark per company and member who asked for it, kept on the server, cleared only by tapping the mark
+  function adminNew(c){ if(!RQ||!RQ.all) return []; var sn=RQ.seen||{}; return RQ.all.filter(function(r){return r.companyId===c.id&&r.status==='done'&&r.doneAt&&sn[r.id]!==r.doneAt}); }
+  function isAdmin(){ return !!(SESSION&&SESSION.user==='admin'); }
+  function isNew(c){ if(isAdmin()) return adminNew(c).length>0; return !!(SESSION&&c.updatedAt&&seenMap()[c.id]!==c.updatedAt); }
+  function markSeen(id){ if(isAdmin()) return false; var c=CO.filter(function(x){return x.id===id})[0]; if(!c||!c.updatedAt||!SESSION) return false; var m=seenMap(); if(m[id]===c.updatedAt) return false; m[id]=c.updatedAt; store('sw-seen-'+SESSION.user,m); return true; }
   var BASE={}; CO.forEach(function(c){ BASE[c.id]={site:c.site,voice:c.voice}; });
   function mergeExtra(extra){
     EXTRA=extra||{};
@@ -754,24 +771,47 @@ html.gated,html.gated body{overflow:hidden}
     return '<span class="sicon'+(c.site?' on':'')+'" title="'+st+'"><span class="vh">'+st+'</span>'+I.globe+'</span>'+
            '<span class="sicon'+(c.voice?' on':'')+'" title="'+vt+'"><span class="vh">'+vt+'</span>'+I.phone+'</span>';
   }
+  var BASEORDER={}; CO.forEach(function(c){ BASEORDER[c.id]=c; });
+  var SORT=load('sw-sort')||'az';
+  function addedKey(c){
+    // built-in companies keep the order they were built in; added ones use the day they first landed
+    if(!c.dyn){ var i=['wtech22','cisco','active-air','essential-air','hvac-restorations','irie','newera','mvp-plumbing','masters'].indexOf(c.id); return '0'+String(i<0?99:i).padStart(2,'0'); }
+    return '1'+((EXTRA[c.id]&&EXTRA[c.id].addedAt)||c.updatedAt||(CLAIMS[c.id]&&CLAIMS[c.id].at)||'');
+  }
+  function sorted(list){
+    var l=list.slice(), az=function(a,b){return a.name.toLowerCase().localeCompare(b.name.toLowerCase())};
+    if(SORT==='az') return l.sort(az);
+    return l.sort(function(a,b){ var x=addedKey(a), y=addedKey(b); return (x<y?-1:x>y?1:az(a,b))*(SORT==='new'?-1:1); });
+  }
   function renderList(){
+    [].forEach.call(document.querySelectorAll('[data-sort]'),function(b){ b.classList.toggle('on',b.dataset.sort===SORT); b.setAttribute('aria-pressed',b.dataset.sort===SORT?'true':'false'); });
     $('grid').classList.toggle('claiming',MODE);
     var my=SESSION?Object.keys(CLAIMS).filter(function(id){return CLAIMS[id].by===SESSION.user}):[];
     var showMine=VIEW==='mine'&&!MODE&&my.length>0;
     [].forEach.call(document.querySelectorAll('.nav-mine'),function(a){a.hidden=!my.length||!SESSION||SESSION.user==='admin'});
     [].forEach.call(document.querySelectorAll('[data-view]'),function(a){a.classList.toggle('on',a.closest('.nav-links')&&a.dataset.view===NAVON)});
     $('list-title').textContent=showMine?'My companies':'Companies we’ve connected with';
-    $('list-sub').textContent=showMine?'The '+(my.length===1?'company':my.length+' companies')+' you claimed. Open one for its links.':(MODE?'Tap every company you connected with so it glows.':'Every business we’ve reached so far, A to Z. Pick one to open its folder.');
-    var newOnes=MODE?[]:CO.filter(function(c){return isNew(c)&&(!showMine||my.indexOf(c.id)>=0)});
+    $('list-sub').textContent=showMine?'The '+(my.length===1?'company':my.length+' companies')+' you claimed. Open one for its links.':(MODE?'Tap every company you connected with so it glows.':'Every business we’ve reached so far, '+({az:'A to Z',old:'oldest first',new:'newest first'})[SORT]+'. Pick one to open its folder.');
+    var newOnes=MODE?[]:sorted(CO).filter(function(c){return isNew(c)&&(!showMine||my.indexOf(c.id)>=0)});
     $('newgrid').hidden=!newOnes.length;
     $('newgrid').innerHTML=newOnes.length?'<p class="new-h">Just checked off</p>'+newOnes.map(function(c){
+      if(isAdmin()){
+        // one mark per member who asked; only tapping the mark clears it
+        var who={}; adminNew(c).forEach(function(r){ (who[r.by]=who[r.by]||[]).push(r.id); });
+        return '<div class="new-item"><span class="new-marks">'+Object.keys(who).map(function(by){ var nm=by==='rj'?'Onarjae':'Dan';
+            return '<button type="button" class="new-mark" data-seen="'+who[by].join(',')+'" title="Tap to clear" aria-label="Clear the New mark for '+esc(c.name)+', asked for by '+nm+'"><b>New</b><small>'+nm+'</small></button>'; }).join('')+'</span>'+
+          '<button type="button" class="litem folder-btn is-new" data-id="'+c.id+'" aria-label="Open the '+esc(c.name)+' folder"><span></span>'+
+          '<img class="l-thumb" src="'+thumb(c)+'" alt="">'+
+          '<span class="l-main"><span class="l-text"><span class="l-name">'+esc(c.name)+'</span><span class="l-town">'+(c.owner?esc(c.role)+' '+esc(c.owner)+' · ':'')+esc(c.town||'')+'</span></span>'+
+          '<span class="l-chips">'+claimChip(c)+statusIcons(c)+'</span></span></button></div>';
+      }
       return '<button type="button" class="litem folder-btn is-new" data-id="'+c.id+'" aria-label="New: open the '+esc(c.name)+' folder">'+
         '<span class="new-pill">New</span>'+
         '<img class="l-thumb" src="'+thumb(c)+'" alt="">'+
         '<span class="l-main"><span class="l-text"><span class="l-name">'+esc(c.name)+'</span><span class="l-town">'+(c.owner?esc(c.role)+' '+esc(c.owner)+' · ':'')+esc(c.town||'')+'</span></span>'+
         '<span class="l-chips">'+claimChip(c)+statusIcons(c)+'</span></span></button>';
     }).join(''):'';
-    $('grid').innerHTML=CO.filter(function(c){return (!showMine||my.indexOf(c.id)>=0)&&(MODE||!isNew(c))}).map(function(c){
+    $('grid').innerHTML=sorted(CO).filter(function(c){return (!showMine||my.indexOf(c.id)>=0)&&(MODE||!isNew(c))}).map(function(c){
       var cl=CLAIMS[c.id], taken=MODE&&cl&&(!SESSION||cl.by!==SESSION.user), glow=MODE&&PICK[c.id];
       var cls='litem folder-btn'+(c.id===CUR&&!MODE?' sel':'')+(glow?' glow':'')+(taken?' taken':'');
       var label=MODE?(taken?esc(c.name)+' is claimed by '+esc(cl.name):(glow?'Unselect ':'Select ')+esc(c.name)):'Open the '+esc(c.name)+' folder';
@@ -995,6 +1035,13 @@ html.gated,html.gated body{overflow:hidden}
     if(scroll){$('open-folder').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
   }
   document.addEventListener('click',function(e){
+    var sb=e.target.closest('[data-sort]');
+    if(sb){ SORT=sb.dataset.sort; store('sw-sort',SORT); renderList(); return }
+    var nm=e.target.closest('[data-seen]');
+    if(nm){ var ids=nm.dataset.seen.split(','); RQ.seen=RQ.seen||{};
+      ids.forEach(function(id){ var r=findReq(id); if(r) RQ.seen[id]=r.doneAt; }); renderList();
+      api('/admin/seen',{method:'POST',body:{ids:ids}}).then(function(j){ if(j._status===200&&j.seen){ RQ.seen=j.seen; renderList(); } else { ids.forEach(function(id){ delete RQ.seen[id]; }); renderList(); toast('That did not save. Try again.'); } }).catch(function(){ ids.forEach(function(id){ delete RQ.seen[id]; }); renderList(); toast('Could not reach the server. Try again.'); });
+      return }
     var f=e.target.closest('.folder-btn');
     if(f&&MODE){
       var id=f.dataset.id, cl=CLAIMS[id];
@@ -1200,7 +1247,7 @@ html.gated,html.gated body{overflow:hidden}
   }
   function loadRequests(){
     if(!SESSION) return;
-    if(SESSION.user==='admin') return api('/admin/requests').then(function(j){ if(j._status===200){ RQ.all=j.requests; RQ.stats=j; renderAdminRequests(); } }).catch(function(){});
+    if(SESSION.user==='admin') return api('/admin/requests').then(function(j){ if(j._status===200){ RQ.all=j.requests; RQ.seen=j.seen||{}; RQ.stats=j; renderAdminRequests(); renderList(); } }).catch(function(){});
     return api('/requests').then(function(j){ if(j._status===200){ RQ.mine=j.requests; RQ.who=SESSION&&SESSION.user; renderMyRequests(); } }).catch(function(){});
   }
   var UPS={}; // reqId -> [{key,name,pct}]
