@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="assets/starwell-mark.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/app-180.png">
+<meta name="theme-color" content="#08150C">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="StarWell">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="canonical" href="https://vastlyresilient.github.io/starwell-hvac-dashboard/">
 <meta name="description" content="Website and voice agent links for every HVAC company StarWell has connected with.">
 <meta property="og:type" content="website">
@@ -398,6 +405,17 @@ html.gated,html.gated body{overflow:hidden}
 .rcard.is-fresh{background:var(--white);border-color:transparent;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(8,21,12,.06),0 0 26px 6px rgba(255,255,255,.95),0 12px 32px rgba(8,21,12,.12);cursor:pointer}
 .rc-fresh{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--green);border-radius:99px;padding:4px 9px;margin-right:6px;vertical-align:2px}
 .rc-when{font-size:12px;color:var(--emerald-ink);font-weight:600}
+.push{margin:0 0 22px;border:1px solid var(--stone-200);border-radius:14px;background:var(--white);padding:12px 14px;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center}
+.push .att-i{width:36px;height:36px}
+.push .att-i svg{width:18px;height:18px}
+.push.off .att-i{background:var(--inner);color:var(--stone-600)}
+.push b{display:block;font-size:14px;color:var(--stone-800)}
+.push small{display:block;font-size:12.5px;line-height:1.45;color:var(--stone-500);text-wrap:pretty}
+.push-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.push-acts .btn{padding:7px 14px;font-size:13px}
+@media(max-width:560px){.push{grid-template-columns:36px minmax(0,1fr)}.push-acts{grid-column:1/-1;justify-content:flex-start}}
+.modal-acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@media(display-mode:standalone){.nav{padding-top:max(20px,env(safe-area-inset-top,0px))}body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--green);z-index:70;pointer-events:none}}
 .rc-mail{border:1px solid var(--stone-200);border-radius:14px;background:var(--white);padding:12px 14px;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center}
 .rc-mail .att-i{width:36px;height:36px}
 .rc-mail b{display:block;font-size:14px;color:var(--stone-800)}
@@ -605,6 +623,7 @@ html.gated,html.gated body{overflow:hidden}
       <h2 id="req-title">Requests</h2>
       <p id="req-sub"></p>
     </div><button type="button" class="btn btn-light rq-copy" id="rq-copy" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy all links</button></div>
+    <div class="push" id="push" hidden></div>
     <div id="req-user" hidden>
       <form class="req-form" id="req-form" novalidate>
         <div class="req-grid">
@@ -626,7 +645,7 @@ html.gated,html.gated body{overflow:hidden}
   </div></div>
 </section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div class="modal" id="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title"><span class="modal-mark"><img src="assets/starwell-mark.png" alt=""></span><h2 id="modal-title"></h2><p id="modal-body"></p><button type="button" class="btn btn-dark" id="modal-ok"></button></div></div>
+<div class="modal" id="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title"><span class="modal-mark"><img src="assets/starwell-mark.png" alt=""></span><h2 id="modal-title"></h2><p id="modal-body"></p><div class="modal-acts"><button type="button" class="btn btn-light" id="modal-no" hidden>Not now</button><button type="button" class="btn btn-dark" id="modal-ok"></button></div></div></div>
 <div class="gate" id="gate" hidden>
   <div class="gate-card">
     <span class="gate-mark"><img src="assets/starwell-mark.png" alt=""></span>
@@ -663,6 +682,8 @@ html.gated,html.gated body{overflow:hidden}
   ];
   CO.sort(function(a,b){return a.name.toLowerCase().localeCompare(b.name.toLowerCase())});
   var I={
+    bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
+    share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',
     mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
     clip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg>',
     down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
@@ -1123,8 +1144,9 @@ html.gated,html.gated body{overflow:hidden}
     showModal(m[0].replace('{name}',SESSION.name).replace('{co}',co), m[1].replace('{name}',SESSION.name).replace('{co}',co), 'Thank you', null);
   }
   var modalNext=null;
-  function showModal(title,body,btn,next){ $('modal-title').textContent=title; $('modal-body').textContent=body; $('modal-ok').textContent=btn; modalNext=next; $('modal').hidden=false; $('modal-ok').focus(); }
+  function showModal(title,body,btn,next,no){ $('modal-no').hidden=!no; $('modal-title').textContent=title; $('modal-body').textContent=body; $('modal-ok').textContent=btn; modalNext=next; $('modal').hidden=false; $('modal-ok').focus(); }
   $('modal-ok').addEventListener('click',function(){ $('modal').hidden=true; var n=modalNext; modalNext=null; if(n) n(); });
+  $('modal-no').addEventListener('click',function(){ $('modal').hidden=true; modalNext=null; });
   function commit(){
     var want=Object.keys(PICK).filter(function(k){return PICK[k]}), have=mine();
     var add=want.filter(function(id){return have.indexOf(id)<0}), remove=have.filter(function(id){return want.indexOf(id)<0});
@@ -1271,7 +1293,9 @@ html.gated,html.gated body{overflow:hidden}
   var FRESH_TOLD={};
   function renderMyRequests(){ paintMine(); setTimeout(syncCopyBtn,0); renderNotes(); remail(); }
   function paintMine(){
-    var fresh=RQ.mine.filter(isFresh).sort(byNewest('doneAt')), open=RQ.mine.filter(function(r){return r.status!=='done'}).sort(byNewest('at')), done=RQ.mine.filter(function(r){return r.status==='done'&&!isFresh(r)}).sort(byNewest('doneAt'));
+    var fresh=RQ.mine.filter(isFresh).sort(byNewest('doneAt'));
+    setBadge(fresh.length);
+    var open=RQ.mine.filter(function(r){return r.status!=='done'}).sort(byNewest('at')), done=RQ.mine.filter(function(r){return r.status==='done'&&!isFresh(r)}).sort(byNewest('doneAt'));
     if(fresh.length&&SESSION&&!FRESH_TOLD[SESSION.user]){ FRESH_TOLD[SESSION.user]=1; setTimeout(function(){ toast(fresh.length===1?(nameOfReq(fresh[0])+' was just delivered. See Requests.'):(fresh.length+' requests were just delivered. See Requests.')); },900); }
     $('rq-mine').innerHTML=!RQ.mine.length?'<p class="req-empty">No requests yet. Your first one shows up here once you send it.</p>':
       (fresh.length?'<p class="req-banner"><b>'+fresh.length+'</b>'+(fresh.length===1?' request was just delivered. Open it to see the links, files and a ready email.':' requests were just delivered. Open each one to see the links, files and a ready email.')+'</p>'+fresh.map(function(r){return reqCard(r,false)}).join(''):'')+
@@ -1340,6 +1364,7 @@ html.gated,html.gated body{overflow:hidden}
   function renderAdminRequestsNow(){
     // the big number counts only requests still to do; it drops as each one is checked off
     var openList=RQ.all.filter(function(r){return r.status!=='done'}), left=openList.length, delivered=RQ.all.length-left;
+    setBadge(left);
     var msg=left?MOTIV[1][1]:'All caught up. Every request has been delivered.';
     if(left) MOTIV.forEach(function(m){ if(m[0]&&left>=m[0]) msg=m[1]; });
     var by={dan:0,rj:0}; openList.forEach(function(r){ by[r.by]=(by[r.by]||0)+1; });
@@ -1429,19 +1454,133 @@ html.gated,html.gated body{overflow:hidden}
     }).catch(function(){ go.disabled=false; go.textContent='Submit request'; err.textContent='Could not reach the server. Check your connection and try again.'; });
   });
 
+  /* APP + PINGS: the dashboard installs to the Home Screen and sends pings.
+     Starwell admin gets one when Dan or Onarjae sends a request; Dan and Onarjae get one when their request is delivered. */
+  var UA=navigator.userAgent||'';
+  var IOS=/iPad|iPhone|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var PHONE=IOS||/Android|Mobi/i.test(UA), DEV=PHONE?'phone':'computer';
+  var STANDALONE=!!((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true);
+  var PUSHABLE=('serviceWorker' in navigator)&&('PushManager' in window)&&('Notification' in window);
+  var PUSHKEY=null, PENDING_GO=null, INSTALL_EVT=null, PUSH_BUSY=false;
+  (function(){ var q=null; try{ q=new URLSearchParams(location.search).get('go'); }catch(_){}
+    if(q){ PENDING_GO=q; try{ history.replaceState(null,'',location.pathname+location.hash); }catch(_){} } })();
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+    navigator.serviceWorker.addEventListener('message',function(e){
+      if(!e.data||typeof e.data.go!=='string') return;
+      PENDING_GO=e.data.go||'requests'; Promise.resolve(loadRequests()).then(function(){ runGo(); });
+    });
+  }
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); INSTALL_EVT=e; paintPush(); });
+  window.addEventListener('appinstalled',function(){ INSTALL_EVT=null; paintPush(); });
+  function setBadge(n){ try{ if(!navigator.setAppBadge) return; (n>0?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(function(){}); }catch(_){} }
+  function b64u(k){ var p='='.repeat((4-k.length%4)%4), r=atob((k+p).replace(/-/g,'+').replace(/_/g,'/')), a=new Uint8Array(r.length); for(var i=0;i<r.length;i++) a[i]=r.charCodeAt(i); return a; }
+  function pushKey(){ return PUSHKEY?Promise.resolve(PUSHKEY):api('/push/key').then(function(j){ PUSHKEY=j.key||''; return PUSHKEY; }); }
+  function currentSub(){ if(!PUSHABLE) return Promise.resolve(null); return navigator.serviceWorker.ready.then(function(r){ return r.pushManager.getSubscription(); }).catch(function(){ return null; }); }
+  function saveSub(sub){ return api('/push/subscribe',{method:'POST',body:{sub:sub.toJSON(),as:SESSION&&SESSION.user==='admin'?'admin':'',device:(IOS?'iPhone':/Android/i.test(UA)?'Android':'Computer')}}); }
+  function pushWhat(){ return SESSION&&SESSION.user==='admin'?'when Dan or Onarjae sends a request':'when Starwell delivers one of your requests'; }
+  function pushCard(cls,title,sub,acts){ var b=$('push'); b.className='push '+cls; b.hidden=false;
+    b.innerHTML='<span class="att-i">'+(cls.indexOf('app')===0?I.share:I.bell)+'</span><span><b>'+title+'</b><small>'+sub+'</small></span>'+(acts?'<div class="push-acts">'+acts+'</div>':''); }
+  function paintPush(){
+    var b=$('push'); if(!b) return;
+    if(!SESSION){ b.hidden=true; return; }
+    var inst=INSTALL_EVT?'<button type="button" class="btn btn-light" data-push="install">Install the app</button>':'';
+    if(IOS&&!STANDALONE){ pushCard('app off','Get StarWell as an app on this '+(/iPad/.test(UA)?'iPad':'iPhone'),'In Safari, tap the Share button, then <b style="display:inline">Add to Home Screen</b>. Open StarWell from your Home Screen, sign in, and turn on pings to get one '+pushWhat()+'.',''); return; }
+    if(!PUSHABLE){ b.hidden=true; return; }
+    if(Notification.permission==='denied'){ pushCard('off','Pings are blocked on this '+DEV,(IOS?'Open Settings, then Notifications, then StarWell, and allow notifications.':'Allow notifications for this site in your browser settings, then come back here.'),inst); return; }
+    currentSub().then(function(sub){
+      if(!SESSION) return;
+      if(sub&&Notification.permission==='granted'&&load('sw-push')===SESSION.user)
+        pushCard('on','Pings are on for this '+DEV,'You get one '+pushWhat()+'. Tap it to go straight there.','<button type="button" class="btn btn-light" data-push="test">Send a test</button><button type="button" class="btn btn-light" data-push="off">Turn off</button>');
+      else pushCard('off','Get a ping on this '+DEV,'One short note '+pushWhat()+'. Nothing else.',inst+'<button type="button" class="btn btn-dark" data-push="on">'+I.bell+'Turn on pings</button>');
+    });
+  }
+  function pushOn(){
+    if(!SESSION||!PUSHABLE||PUSH_BUSY) return; PUSH_BUSY=true;
+    var btn=document.querySelector('[data-push="on"]'); if(btn){ btn.disabled=true; btn.textContent='Turning on…'; }
+    var asked;
+    try{ asked=Notification.requestPermission(); }catch(_){ asked=null; }
+    Promise.resolve(asked||new Promise(function(res){ Notification.requestPermission(res); })).then(function(p){
+      if(p!=='granted'){ PUSH_BUSY=false; paintPush(); if(p==='denied') toast('Pings are blocked. You can allow them in Settings.'); return; }
+      return Promise.all([pushKey(),navigator.serviceWorker.ready]).then(function(a){
+        if(!a[0]) throw new Error('Pings are not set up on the server yet.');
+        return a[1].pushManager.getSubscription().then(function(s){ return s||a[1].pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(a[0])}); });
+      }).then(saveSub).then(function(j){
+        PUSH_BUSY=false;
+        if(j._status!==200) throw new Error(j.error||'');
+        store('sw-push',SESSION.user); paintPush(); toast('Pings are on for this '+DEV+'.');
+      });
+    }).catch(function(e){ PUSH_BUSY=false; paintPush(); toast((e&&e.message)||'Pings could not be turned on. Try again.'); });
+  }
+  function pushOff(){
+    currentSub().then(function(sub){
+      if(!sub) return;
+      return api('/push/unsubscribe',{method:'POST',body:{endpoint:sub.endpoint}}).catch(function(){}).then(function(){ return sub.unsubscribe(); });
+    }).then(function(){ store('sw-push'); paintPush(); toast('Pings are off for this '+DEV+'.'); });
+  }
+  function pushTest(btn){
+    btn.disabled=true; btn.textContent='Sending…';
+    currentSub().then(function(sub){
+      if(!sub) throw new Error();
+      return api('/push/test',{method:'POST',body:{endpoint:sub.endpoint}});
+    }).then(function(j){ btn.disabled=false; btn.textContent='Send a test';
+      if(j._status===200) toast('Test sent. It should arrive in a few seconds.');
+      else if(j._status===404){ store('sw-push'); paintPush(); toast('Pings were not on for this '+DEV+'. Turn them on again.'); }
+      else toast(j.error||'The test did not go through.');
+    }).catch(function(){ btn.disabled=false; btn.textContent='Send a test'; toast('The test did not go through.'); });
+  }
+  // after sign-in: if this device already allows pings, file it under whoever is signed in now
+  function pushSync(){
+    paintPush();
+    if(!SESSION||!PUSHABLE) return;
+    if(Notification.permission==='granted'){
+      currentSub().then(function(sub){ if(!sub||!SESSION) return; return saveSub(sub).then(function(j){ if(j._status===200){ store('sw-push',SESSION.user); paintPush(); } }); }).catch(function(){});
+    }else if(Notification.permission==='default'&&STANDALONE&&!load('sw-push-asked-'+SESSION.user)){
+      var who=SESSION.user;
+      setTimeout(function(){ if(!SESSION||SESSION.user!==who||!$('modal').hidden) return; store('sw-push-asked-'+who,1);
+        showModal('Want a ping?','StarWell can send this phone one short note '+pushWhat()+'. Tap it and you land right on it.','Turn on pings',pushOn,true); },1400);
+    }
+  }
+  function pushForget(){
+    var u=load('sw-push'); store('sw-push');
+    if(u) currentSub().then(function(sub){ if(sub) api('/push/unsubscribe',{method:'POST',body:{endpoint:sub.endpoint}}).catch(function(){}); });
+  }
+  document.addEventListener('click',function(e){
+    var p=e.target.closest('[data-push]'); if(!p) return;
+    var a=p.dataset.push;
+    if(a==='on') pushOn(); else if(a==='off') pushOff(); else if(a==='test') pushTest(p);
+    else if(a==='install'&&INSTALL_EVT){ INSTALL_EVT.prompt(); INSTALL_EVT.userChoice.then(function(){ INSTALL_EVT=null; paintPush(); }); }
+  });
+  // a tapped ping lands here: "requests" or "mail:<company>:<request>"
+  function runGo(tries){
+    if(!PENDING_GO||!SESSION) return;
+    var g=PENDING_GO, t=tries||0;
+    if(g.indexOf('mail:')===0){
+      var parts=g.split(':'), co=parts[1], rq=parts[2];
+      if(!CO.some(function(c){return c.id===co})){ if(t<10){ setTimeout(function(){ runGo(t+1); },700); return; } PENDING_GO=null; goRequests(); return; }
+      PENDING_GO=null; if(rq) seeReq(rq); if(markSeen(co)) renderList(); open(co,true); try{history.replaceState(null,'','#'+co)}catch(_){}
+      setTimeout(function(){ var m=$('mail'); if(m&&!m.hidden) m.scrollIntoView({behavior:'smooth',block:'start'}); },450);
+      return;
+    }
+    PENDING_GO=null; goRequests();
+  }
+  function goRequests(){ setTimeout(function(){ var el=$('requests'); if(el&&!el.hidden) el.scrollIntoView({behavior:'smooth',block:'start'}); },300); }
+
   function setSession(s){
     SESSION=s; var g=$('gate');
     [].forEach.call(document.querySelectorAll('.nav-req'),function(a){a.hidden=!s});
     $('requests').hidden=!s;
-    if(!s){ NOTE_FRESH={}; renderNotes(); g.hidden=false; document.documentElement.classList.add('gated'); $('who').hidden=true; $('menu-out').hidden=true; $('claim-btn').hidden=true; return }
+    if(!s){ NOTE_FRESH={}; renderNotes(); paintPush(); setBadge(0); g.hidden=false; document.documentElement.classList.add('gated'); $('who').hidden=true; $('menu-out').hidden=true; $('claim-btn').hidden=true; return }
     g.hidden=true; document.documentElement.classList.remove('gated');
     $('who').hidden=false; $('who-name').textContent=s.user==='admin'?'Starwell admin':s.name;
     $('menu-out').hidden=false; $('menu-who').textContent=s.user==='admin'?'Starwell admin':s.name;
     $('who-i').innerHTML=s.user==='admin'?'<img src="assets/starwell-mark.png" alt="">':esc(s.name.charAt(0));
     var v=load('sw-view-'+s.user); VIEW=(v==='mine')?'mine':'all';
-    updateClaimBtn(); renderList(); if(CUR) open(CUR,false); setupRequests(); renderNotes(); loadRequests();
+    updateClaimBtn(); renderList(); if(CUR) open(CUR,false); setupRequests(); renderNotes();
+    var lr=loadRequests(); if(PENDING_GO) Promise.resolve(lr).then(function(){ runGo(); });
+    pushSync();
   }
-  function signOut(){ exitMode(true); VIEW='all'; NAVON='overview'; store('sw-session'); setSession(null); resetGate(); }
+  function signOut(){ pushForget(); exitMode(true); VIEW='all'; NAVON='overview'; store('sw-session'); setSession(null); resetGate(); }
   $('who-out').addEventListener('click',signOut);
   $('menu-out').addEventListener('click',function(){ $('menu').hidden=true; $('burger').setAttribute('aria-expanded','false'); signOut(); });
   var pickUser=null;
