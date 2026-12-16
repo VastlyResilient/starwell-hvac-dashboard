@@ -1470,7 +1470,7 @@ html.gated,html.gated body{overflow:hidden}
     $('go-list').innerHTML=GOQ.code?GOQ.items.map(goCard).join(''):'';
   }
   function goLoad(){ if(!goOn()||!GOQ.code) return; return goApi('/go/list').then(function(j){ if(j._status===200){ GOQ.items=j.items||[]; goPaint(); } else if(j._status===401){ GOQ.code=''; store('sw-go-code'); $('go-err').textContent=j.error||''; goPaint(); } }).catch(function(){}); }
-  function goSetup(){ GOQ.code=goOn()?(load('sw-go-code')||''):''; GOQ.items=[]; $('go-err').textContent=''; goPaint(); goLoad(); }
+  function goSetup(){ GOQ.code=goOn()?'open':''; /* no GO code since December 16, 2026: 'open' only marks GO as unlocked */ GOQ.items=[]; $('go-err').textContent=''; goPaint(); goLoad(); }
   $('go-lock').addEventListener('submit',function(e){ e.preventDefault(); var c=$('go-code').value.trim(); if(!c) return; $('go-err').textContent=''; GOQ.code=c;
     goApi('/go/list').then(function(j){ if(j._status===200){ store('sw-go-code',c); $('go-code').value=''; GOQ.items=j.items||[]; goPaint(); $('go-text').focus(); } else { GOQ.code=''; $('go-err').textContent=j.error||'That did not work. Try again.'; goPaint(); } }).catch(function(){ GOQ.code=''; $('go-err').textContent='Could not reach the server. Check the connection and try again.'; goPaint(); }); });
   $('go-form').addEventListener('submit',function(e){ e.preventDefault(); var t=$('go-text').value.trim(), b=$('go-btn'); if(!t||GOQ.busy) return; GOQ.busy=true; b.disabled=true; $('go-err').textContent='';
