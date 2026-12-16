@@ -387,6 +387,16 @@ html.gated,html.gated body{overflow:hidden}
 .go-detail{margin:0;font-size:14px;line-height:1.45;color:rgba(255,255,255,.85)}
 .go-item.is-ready .go-detail{color:var(--stone-600)}
 .go-acts{display:flex;flex-wrap:wrap;gap:8px}
+.go-prog{display:flex;flex-direction:column;gap:6px}
+.go-prog-row{display:flex;justify-content:space-between;gap:12px;font-size:12px;font-weight:600;color:rgba(255,255,255,.75)}
+.go-bar{position:relative;height:8px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
+.go-bar i{position:absolute;inset:0;border-radius:99px;background:var(--emerald);transform-origin:left center;transform:scaleX(var(--p,0));transition:transform .6s ease}
+.go-bar.live::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:goSheen 1.8s steps(54) infinite}
+@keyframes goSheen{from{transform:translateX(-100%)}to{transform:translateX(434%)}}
+.go-item.is-ready .go-prog-row{color:var(--emerald-ink)}
+.go-item.is-ready .go-bar{background:var(--emerald-bg)}
+.go-link{margin:0;font-size:15px;line-height:1.4;font-weight:600;overflow-wrap:anywhere}
+.go-link a{color:var(--emerald-ink);text-decoration:underline;text-underline-offset:3px}
 .go-acts .btn{padding:9px 16px}
 .go-x{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:12px;font-size:13px;padding:8px 14px}
 /* notifications: one per finished request, newest on top */
@@ -1456,11 +1466,15 @@ html.gated,html.gated body{overflow:hidden}
   function goApi(path,body){ body=body||{}; body.code=GOQ.code; return api(path,{method:'POST',body:body}); }
   function goName(g){ return g.company||hostOf(g.url)||g.text||'Company'; }
   function goTime(t){ try{ return new Date(t).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }catch(_){ return ''; } }
+  /* progress bar: filled by the build's real stage, never by a timer. No bar for needs-you or failed, where the stage reached is not known. */
+  var GOSTEP={queued:0,starting:1,researching:2,building:3,checking:4,ready:5};
+  function goBar(g,live){ var n=GOSTEP[g.stage]; if(n==null) return ''; var p=n===0?.04:n/5;
+    return '<div class="go-prog"><div class="go-prog-row"><span>'+(n===5?'Done':n===0?'In line':'Step '+n+' of 5')+'</span><span>'+Math.round(n*20)+'%</span></div><div class="go-bar'+(live?' live':'')+'" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(n*20)+'" aria-label="Build progress"><i style="--p:'+p+'"></i></div></div>'; }
   function goCard(g){
     var ready=g.stage==='ready'&&g.site, live=['starting','researching','building','checking'].indexOf(g.stage)>=0;
     var old=g.url?'<a href="'+esc(g.url)+'" target="_blank" rel="noopener">'+esc(g.url.replace(/^https:\/\//,'').replace(/\/$/,''))+'</a> · ':(g.stage==='queued'?'Finding their website · ':'');
     return '<article class="go-item'+(ready?' is-ready':'')+'" data-go="'+esc(g.id)+'"><div class="go-top"><b>'+esc(goName(g))+'</b><span class="go-stage s-'+esc(g.stage)+(live?' live':'')+'">'+esc(GOSTAGE[g.stage]||g.stage)+'</span></div>'+
-      '<p class="go-meta">'+old+'Pasted '+esc(goTime(g.at))+'</p>'+(g.detail?'<p class="go-detail">'+esc(g.detail)+'</p>':'')+
+      '<p class="go-meta">'+old+'Pasted '+esc(goTime(g.at))+'</p>'+goBar(g,live)+(g.site?'<p class="go-link"><a href="'+esc(g.site)+'" target="_blank" rel="noopener">'+esc(g.site.replace(/^https:\/\//,''))+'</a></p>':'')+(g.detail?'<p class="go-detail">'+esc(g.detail)+'</p>':'')+
       ((g.site||g.stage==='queued')?'<div class="go-acts">'+(g.site?'<a class="btn '+(ready?'btn-dark':'btn-light')+'" href="'+esc(g.site)+'" target="_blank" rel="noopener">'+I.globe+'Open the new site</a><button type="button" class="btn btn-light" data-go-copy="'+esc(g.site)+'">Copy link</button>':'')+(g.stage==='queued'?'<button type="button" class="go-x" data-go-x="'+esc(g.id)+'">Remove</button>':'')+'</div>':'')+'</article>';
   }
   function goPaint(){
