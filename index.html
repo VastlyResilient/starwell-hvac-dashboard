@@ -351,6 +351,44 @@ html.gated,html.gated body{overflow:hidden}
 .new-mark:hover{filter:brightness(1.15)}
 .new-pill{justify-self:center;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--green);border-radius:99px;padding:4px 9px;box-shadow:0 0 0 3px rgba(255,255,255,.9)}
 .req-sec{padding-top:0}
+/* GO: paste a company, a build starts on the laptop */
+.nav-links a.nav-go,.menu a.nav-go{background:var(--green);color:#fff!important;font-weight:700;letter-spacing:.06em;border-radius:99px;padding:6px 16px}
+.nav-links a.nav-go.on::after{display:none}
+.menu a.nav-go{align-self:flex-start;font-size:15px;padding:9px 22px}
+.go-sec{padding-bottom:0}
+.go-card{background:var(--green);color:#fff;border-radius:24px;padding:22px 18px;display:flex;flex-direction:column;gap:16px}
+@media(min-width:640px){.go-card{padding:32px}}
+.go-head h2{margin:0;font-family:var(--cooper-m);font-weight:500;font-size:2.25rem;line-height:1.1;letter-spacing:.02em}
+.go-head p{margin:8px 0 0;font-size:15px;line-height:1.5;color:rgba(255,255,255,.78);max-width:40rem}
+.go-form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media(min-width:640px){.go-form{grid-template-columns:minmax(0,1fr) auto}}
+.go-form input{font:inherit;font-size:20px;line-height:1.3;padding:18px 18px;border-radius:16px;border:2px solid transparent;background:#fff;color:var(--stone-800);min-width:0;width:100%}
+@media(min-width:640px){.go-form input{font-size:24px;padding:20px 22px}}
+.go-form input:focus{outline:3px solid var(--emerald);outline-offset:2px}
+.go-btn{font:inherit;font-size:22px;font-weight:800;letter-spacing:.08em;padding:16px 40px;border-radius:16px;border:0;background:var(--emerald);color:var(--green);min-height:64px}
+.go-btn:hover{background:#34d399}
+.go-btn:disabled{opacity:.6;cursor:default}
+.go-lock .go-btn{font-size:16px;letter-spacing:.02em;padding:16px 26px}
+.go-hint{margin:0;font-size:13px;color:rgba(255,255,255,.7)}
+.go-hint:empty,.go-sec .req-err:empty{display:none}
+.go-sec .req-err{color:#fecaca;font-size:14px}
+.go-list{display:flex;flex-direction:column;gap:10px}
+.go-list:empty{display:none}
+.go-item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.go-item.is-ready{background:#fff;color:var(--stone-800);border-color:#fff}
+.go-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.go-top b{font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+.go-meta{margin:0;font-size:13px;color:rgba(255,255,255,.65);overflow-wrap:anywhere}
+.go-item.is-ready .go-meta{color:var(--stone-500)}
+.go-stage{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:4px 10px;background:rgba(255,255,255,.16);color:#fff;white-space:nowrap}
+.go-stage.s-ready{background:var(--emerald-bg);color:var(--emerald-ink)}
+.go-stage.s-needs-you,.go-stage.s-failed{background:#fef3e0;color:#8a5300}
+.go-stage.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--emerald);margin-right:6px;vertical-align:1px}
+.go-detail{margin:0;font-size:14px;line-height:1.45;color:rgba(255,255,255,.85)}
+.go-item.is-ready .go-detail{color:var(--stone-600)}
+.go-acts{display:flex;flex-wrap:wrap;gap:8px}
+.go-acts .btn{padding:9px 16px}
+.go-x{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:12px;font-size:13px;padding:8px 14px}
 /* notifications: one per finished request, newest on top */
 .nbadge{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:6px;padding:0 5px;border-radius:99px;background:var(--rust);color:#fff;font-size:11px;font-weight:700;line-height:1;vertical-align:1px}
 .burger{position:relative}
@@ -525,6 +563,7 @@ html.gated,html.gated body{overflow:hidden}
       <a href="#folders" data-view="mine" class="nav-mine" hidden>My companies</a>
       <a href="#notifications" data-view="notifications" class="nav-note" hidden>Notifications<span class="nbadge" hidden></span></a>
       <a href="#requests" data-view="requests" class="nav-req" hidden>Requests</a>
+      <a href="#go" data-view="go" class="nav-go" hidden>GO</a>
     </nav>
     <div class="nav-right">
       <div class="who" id="who" hidden><span class="who-i" id="who-i"></span><span class="who-name"><b id="who-name"></b></span><button type="button" class="who-out" id="who-out">Sign out</button></div>
@@ -535,7 +574,7 @@ html.gated,html.gated body{overflow:hidden}
     </button>
     </div>
     <div class="menu wrap" id="menu" hidden>
-      <a href="#overview" data-view="overview">Overview</a><a href="#folders" data-view="all">Companies</a><a href="#folders" data-view="mine" class="nav-mine" hidden>My companies</a><a href="#notifications" data-view="notifications" class="nav-note" hidden>Notifications<span class="nbadge" hidden></span></a><a href="#requests" data-view="requests" class="nav-req" hidden>Requests</a>
+      <a href="#overview" data-view="overview">Overview</a><a href="#folders" data-view="all">Companies</a><a href="#folders" data-view="mine" class="nav-mine" hidden>My companies</a><a href="#notifications" data-view="notifications" class="nav-note" hidden>Notifications<span class="nbadge" hidden></span></a><a href="#requests" data-view="requests" class="nav-req" hidden>Requests</a><a href="#go" data-view="go" class="nav-go" hidden>GO</a>
       <button type="button" class="menu-out" id="menu-out" hidden>Sign out <b id="menu-who"></b></button>
     </div>
   </header>
@@ -574,6 +613,25 @@ html.gated,html.gated body{overflow:hidden}
       </div>
     </div>
   </div>
+</section>
+
+<section class="sec go-sec" id="go" hidden>
+  <div class="wrap"><div class="inner">
+    <div class="go-card">
+      <div class="go-head"><h2>GO</h2><p>Paste a company’s website, or type its name. A new site starts building on the laptop, and its link shows up here when it is ready.</p></div>
+      <form class="go-form" id="go-form" novalidate hidden>
+        <input id="go-text" type="text" inputmode="url" enterkeyhint="go" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="company.com or company name" aria-label="Company website or name" maxlength="200">
+        <button type="submit" class="go-btn" id="go-btn">GO</button>
+      </form>
+      <form class="go-form go-lock" id="go-lock" novalidate hidden>
+        <input id="go-code" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="GO code" aria-label="GO code">
+        <button type="submit" class="go-btn" id="go-unlock">Unlock</button>
+      </form>
+      <p class="go-hint" id="go-hint"></p>
+      <p class="req-err" id="go-err" role="alert"></p>
+      <div class="go-list" id="go-list"></div>
+    </div>
+  </div></div>
 </section>
 
 <section class="sec" id="folders">
@@ -1129,7 +1187,7 @@ html.gated,html.gated body{overflow:hidden}
       .then(function(r){return r.json().catch(function(){return {}}).then(function(j){j._status=r.status;return j})});
   }
   function applyClaims(j){ if(j&&j.claims){CLAIMS=j.claims; if(j.history) HISTORY=j.history; if(j.extra) mergeExtra(j.extra); renderList(); if(CUR) open(CUR,false);} }
-  function refresh(){ loadRequests(); return api('/claims').then(applyClaims).catch(function(){}); }
+  function refresh(){ loadRequests(); goLoad(); return api('/claims').then(applyClaims).catch(function(){}); }
   function names(list){ list=list.map(function(id){return CO.filter(function(c){return c.id===id})[0].name});
     return list.length<2?list.join(''):list.slice(0,-1).join(', ')+' and '+list[list.length-1]; }
   function mine(){ return Object.keys(CLAIMS).filter(function(id){return CLAIMS[id].by===SESSION.user}); }
@@ -1391,6 +1449,39 @@ html.gated,html.gated body{overflow:hidden}
   });
   /* once the stack has been on screen for a moment the count clears; the New tags stay until the next visit */
   if('IntersectionObserver' in window){ var noteT; new IntersectionObserver(function(en){ clearTimeout(noteT); if(en[0].isIntersecting) noteT=setTimeout(function(){ markNotes(noteList().map(noteKey)); },2500); },{threshold:.35}).observe($('note-list')); }
+  /* GO: Starwell admin pastes a company; the laptop starts a build. Every call carries the GO code, asked once per device. */
+  var GOQ={code:'',items:[],busy:false};
+  var GOSTAGE={queued:'Waiting to start',starting:'Starting',researching:'Reading their site',building:'Building',checking:'Checking',ready:'Ready','needs-you':'Needs you',failed:'Could not build'};
+  function goOn(){ return !!(SESSION&&SESSION.user==='admin'); }
+  function goApi(path,body){ body=body||{}; body.code=GOQ.code; return api(path,{method:'POST',body:body}); }
+  function goName(g){ return g.company||hostOf(g.url)||g.text||'Company'; }
+  function goTime(t){ try{ return new Date(t).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }catch(_){ return ''; } }
+  function goCard(g){
+    var ready=g.stage==='ready'&&g.site, live=['starting','researching','building','checking'].indexOf(g.stage)>=0;
+    var old=g.url?'<a href="'+esc(g.url)+'" target="_blank" rel="noopener">'+esc(g.url.replace(/^https:\/\//,'').replace(/\/$/,''))+'</a> · ':(g.stage==='queued'?'Finding their website · ':'');
+    return '<article class="go-item'+(ready?' is-ready':'')+'" data-go="'+esc(g.id)+'"><div class="go-top"><b>'+esc(goName(g))+'</b><span class="go-stage s-'+esc(g.stage)+(live?' live':'')+'">'+esc(GOSTAGE[g.stage]||g.stage)+'</span></div>'+
+      '<p class="go-meta">'+old+'Pasted '+esc(goTime(g.at))+'</p>'+(g.detail?'<p class="go-detail">'+esc(g.detail)+'</p>':'')+
+      ((g.site||g.stage==='queued')?'<div class="go-acts">'+(g.site?'<a class="btn '+(ready?'btn-dark':'btn-light')+'" href="'+esc(g.site)+'" target="_blank" rel="noopener">'+I.globe+'Open the new site</a><button type="button" class="btn btn-light" data-go-copy="'+esc(g.site)+'">Copy link</button>':'')+(g.stage==='queued'?'<button type="button" class="go-x" data-go-x="'+esc(g.id)+'">Remove</button>':'')+'</div>':'')+'</article>';
+  }
+  function goPaint(){
+    var on=goOn(); [].forEach.call(document.querySelectorAll('.nav-go'),function(a){a.hidden=!on}); $('go').hidden=!on; if(!on) return;
+    $('go-form').hidden=!GOQ.code; $('go-lock').hidden=!!GOQ.code;
+    $('go-hint').textContent=GOQ.code?'Three sites build at a time and the rest wait their turn. Each build also has its own chat in the Claude app.':'Enter the GO code once on this device. It keeps strangers from starting builds.';
+    $('go-list').innerHTML=GOQ.code?GOQ.items.map(goCard).join(''):'';
+  }
+  function goLoad(){ if(!goOn()||!GOQ.code) return; return goApi('/go/list').then(function(j){ if(j._status===200){ GOQ.items=j.items||[]; goPaint(); } else if(j._status===401){ GOQ.code=''; store('sw-go-code'); $('go-err').textContent=j.error||''; goPaint(); } }).catch(function(){}); }
+  function goSetup(){ GOQ.code=goOn()?(load('sw-go-code')||''):''; GOQ.items=[]; $('go-err').textContent=''; goPaint(); goLoad(); }
+  $('go-lock').addEventListener('submit',function(e){ e.preventDefault(); var c=$('go-code').value.trim(); if(!c) return; $('go-err').textContent=''; GOQ.code=c;
+    goApi('/go/list').then(function(j){ if(j._status===200){ store('sw-go-code',c); $('go-code').value=''; GOQ.items=j.items||[]; goPaint(); $('go-text').focus(); } else { GOQ.code=''; $('go-err').textContent=j.error||'That did not work. Try again.'; goPaint(); } }).catch(function(){ GOQ.code=''; $('go-err').textContent='Could not reach the server. Check the connection and try again.'; goPaint(); }); });
+  $('go-form').addEventListener('submit',function(e){ e.preventDefault(); var t=$('go-text').value.trim(), b=$('go-btn'); if(!t||GOQ.busy) return; GOQ.busy=true; b.disabled=true; $('go-err').textContent='';
+    goApi('/go',{text:t}).then(function(j){ GOQ.busy=false; b.disabled=false;
+      if(j._status===200){ $('go-text').value=''; GOQ.items=j.items||GOQ.items; goPaint(); toast(j.already?goName(j.item)+' is already on the list':'Started: '+goName(j.item)); }
+      else { if(j._status===401){ GOQ.code=''; store('sw-go-code'); goPaint(); } $('go-err').textContent=j.error||'That did not go through. Try again.'; }
+    }).catch(function(){ GOQ.busy=false; b.disabled=false; $('go-err').textContent='Could not reach the server. Nothing was started. Try again.'; }); });
+  $('go-list').addEventListener('click',function(e){
+    var c=e.target.closest('[data-go-copy]'); if(c){ copy(c.dataset.goCopy,'Link copied'); return; }
+    var x=e.target.closest('[data-go-x]'); if(x){ x.disabled=true; goApi('/go/remove',{id:x.dataset.goX}).then(function(j){ if(j._status===200){ GOQ.items=j.items||[]; goPaint(); } else { $('go-err').textContent=j.error||''; goLoad(); } }).catch(function(){ x.disabled=false; }); }
+  });
   var MOTIV=[[0,'Quiet for now. The next request is one good conversation away.'],[1,'It starts here. Every request is a business that said yes to a conversation.'],[5,'Momentum is building. The team is opening doors, so let’s deliver on every one.'],[10,'This is what growth looks like. Keep the promise to each owner who trusted us.'],[25,'A full pipeline. Every one of these is a family business counting on us to show up.']];
   function renderAdminRequests(){
     setTimeout(syncCopyBtn,0);
@@ -1623,6 +1714,7 @@ html.gated,html.gated body{overflow:hidden}
       setTimeout(function(){ var m=$('mail'); if(m&&!m.hidden) m.scrollIntoView({behavior:'smooth',block:'start'}); },450);
       return;
     }
+    if(g==='go'){ PENDING_GO=null; if(goOn()){ goLoad(); $('go').scrollIntoView({behavior:'smooth',block:'start'}); } return; }
     PENDING_GO=null; goRequests();
   }
   function goRequests(){ setTimeout(function(){ var el=$('requests'); if(el&&!el.hidden) el.scrollIntoView({behavior:'smooth',block:'start'}); },300); }
@@ -1631,13 +1723,13 @@ html.gated,html.gated body{overflow:hidden}
     SESSION=s; var g=$('gate');
     [].forEach.call(document.querySelectorAll('.nav-req'),function(a){a.hidden=!s});
     $('requests').hidden=!s;
-    if(!s){ NOTE_FRESH={}; renderNotes(); paintPush(); setBadge(0); g.hidden=false; document.documentElement.classList.add('gated'); $('who').hidden=true; $('menu-out').hidden=true; $('claim-btn').hidden=true; return }
+    if(!s){ NOTE_FRESH={}; renderNotes(); goSetup(); paintPush(); setBadge(0); g.hidden=false; document.documentElement.classList.add('gated'); $('who').hidden=true; $('menu-out').hidden=true; $('claim-btn').hidden=true; return }
     g.hidden=true; document.documentElement.classList.remove('gated');
     $('who').hidden=false; $('who-name').textContent=s.user==='admin'?'Starwell admin':s.name;
     $('menu-out').hidden=false; $('menu-who').textContent=s.user==='admin'?'Starwell admin':s.name;
     $('who-i').innerHTML=s.user==='admin'?'<img src="assets/starwell-mark.png" alt="">':esc(s.name.charAt(0));
     var v=load('sw-view-'+s.user); VIEW=(v==='mine')?'mine':'all';
-    updateClaimBtn(); renderList(); if(CUR) open(CUR,false); setupRequests(); renderNotes();
+    updateClaimBtn(); renderList(); if(CUR) open(CUR,false); setupRequests(); renderNotes(); goSetup();
     var lr=loadRequests(); if(PENDING_GO) Promise.resolve(lr).then(function(){ runGo(); });
     pushSync();
   }
